@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Future Project — Modern Climate</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#080808;color:#f4f3ef;font-family:Helvetica,Arial,sans-serif}
+    body{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1rem,3vw,2.5rem)}
+    a{color:inherit;text-decoration:none}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+    header a,footer a{padding:.72rem 1rem;border:1px solid rgba(244,243,239,.45);border-radius:999px}
+    main{display:grid;align-content:center;justify-items:center;text-align:center;padding:6rem 0}
+    .number{display:grid;place-items:center;width:min(42vw,22rem);aspect-ratio:3/4;border:1px solid rgba(244,243,239,.42);border-radius:1.25rem;background:radial-gradient(circle at 30% 26%,rgba(244,243,239,.11),transparent 32%),repeating-radial-gradient(circle at 50% 50%,transparent 0 3rem,rgba(244,243,239,.1) 3.06rem 3.12rem),#171717;font-size:clamp(5rem,14vw,11rem);font-weight:700;letter-spacing:-.08em}
+    h1{margin:1.5rem 0 .55rem;font-size:clamp(2.5rem,7vw,7rem);line-height:.84;letter-spacing:-.065em;text-transform:uppercase}
+    p{max-width:36rem;margin:.25rem auto;color:rgba(244,243,239,.66);font-size:clamp(.85rem,1.4vw,1.1rem);line-height:1.45}
+  </style>
+<link rel="stylesheet" href="mc-site-v36.css?v=36"/>
+</head>
+<body>
+  <header><span>Modern Climate</span><a href="index.html#work">Back to work</a></header>
+  <main>
+    <div class="number" data-project-number>04</div>
+    <h1>Future project</h1>
+    <p>This case-study placeholder is ready to be replaced with the finished project story, imagery, results, and live destination.</p>
+  </main>
+  <footer><span>Case study placeholder</span><a href="index.html#work">View all work</a></footer>
+  <script>
+    const number = new URLSearchParams(window.location.search).get('project') || '04';
+    document.querySelector('[data-project-number]').textContent = number;
+    document.title = `Future Project ${number} — Modern Climate`;
+  </script>
+<script defer src="mc-site-v36.js?v=36"></script>
+</body>
+</html>

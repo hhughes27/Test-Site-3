@@ -1,0 +1,179 @@
+/* Modern Climate V36: careful refinements on the existing V35 system. */
+/* Work: editorial left / right composition; hold two readable lines. */
+body #work .work-head {
+  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  align-items:end!important;column-gap:clamp(12px,1.35vw,25px)!important;
+  padding-top:clamp(48px,6.5vw,122px)!important;
+  padding-bottom:clamp(28px,3.3vw,58px)!important;
+  margin-bottom:clamp(55px,7vw,108px)!important;
+}
+body #work .work-head h2.mc-work-refreshed-head {
+  grid-column:2/10!important;grid-row:1!important;
+  align-self:end!important;justify-self:start!important;
+  font-family:Helvetica,'Helvetica Neue',Arial,sans-serif!important;
+  font-size:clamp(48px,5.05vw,106px)!important;
+  line-height:.88!important;letter-spacing:-.047em!important;
+  margin:0!important;padding:0!important;white-space:nowrap!important;
+}
+body #work .work-head h2.mc-work-refreshed-head>.mc-work-line {
+  display:block!important;white-space:nowrap!important;
+}
+body #work .work-head-side {
+  grid-column:10/13!important;grid-row:1!important;
+  justify-self:stretch!important;align-self:end!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:clamp(15px,1.5vw,24px)!important;padding:0 0 .1em 0!important;
+  margin:0!important;min-width:0!important;
+}
+body #work .work-head-side>p {
+  max-width:28rem!important;line-height:1.5!important;
+  font-size:clamp(14px,.92vw,18px)!important;
+  margin:0!important;
+}
+body #work .work-head-side .work-all-button{margin:0!important}
+/* Keep alternate endpoint in exactly the base word's width, regardless of typeface. */
+.mc-work-morph{display:inline-block!important;position:relative!important;vertical-align:baseline!important}
+.mc-work-morph .mc-work-base{position:relative!important;display:inline-block!important}
+.mc-work-morph .mc-work-alt {
+  display:block!important;position:absolute!important;left:0!important;top:0!important;
+  font-size:1.18em!important;line-height:inherit!important;
+  transform-origin:left 75%!important;
+  transform:translate3d(0,var(--mc-alt-y,-.035em),0) scale(var(--mc-alt-fit-x,1),var(--mc-alt-fit-y,1.03))!important;
+  will-change:opacity,filter!important;
+}
+/* Color inversion must follow the OPEN nav over light sections. */
+body.mc-static-header.menu-open .globe-menu-toggle,
+body.mc-static-header.menu-open.on-ignite-blue .globe-menu-toggle {
+  color:#101010!important;background:rgba(247,246,242,.96)!important;
+  border-color:rgba(0,0,0,.38)!important;mix-blend-mode:normal!important;
+  box-shadow:0 5px 25px rgba(0,0,0,.10)!important;
+}
+body.mc-static-header.menu-open .globe-menu-toggle svg,
+body.mc-static-header.menu-open.on-ignite-blue .globe-menu-toggle svg{
+  stroke:#101010!important;color:#101010!important;
+}
+/* Exactly 4.5% larger text; do not change the MC symbol next to it. */
+body.mc-static-header .mc-static-header-logo>span{
+  font-size:104.5%!important;line-height:1.05!important;
+  transform:none!important;transform-origin:left center!important;
+}
+body.mc-static-header .mc-static-header-logo>img{
+  flex:0 0 31px!important;width:31px!important;height:38px!important;
+}
+/* The GIFs start on a verified static Helvetica frame and only activate in view. */
+.footer-gif-wordmark .footer-morph-gif{image-rendering:auto!important;visibility:visible!important}
+/* Capability cards: two-line headlines, restrained overview on the RIGHT. */
+#capabilities .discipline-panel{
+  display:grid!important;grid-template-columns:minmax(0,1.75fr) minmax(225px,.7fr)!important;
+  gap:clamp(24px,3vw,62px)!important;align-items:center!important;
+  min-height:clamp(26rem,34vw,33rem)!important;
+}
+#capabilities .discipline-panel .discipline-copy{min-height:0!important;min-width:0!important}
+#capabilities .discipline-panel .discipline-copy h3{
+  font-family:Helvetica,'Helvetica Neue',Arial,sans-serif!important;
+  font-size:clamp(34px,4vw,70px)!important;line-height:.99!important;
+  letter-spacing:-.047em!important;margin:clamp(32px,3vw,50px) 0 25px!important;
+  max-width:none!important;white-space:nowrap!important;
+}
+#capabilities .discipline-panel .mc-capability-teaser {max-width:33rem!important;margin-bottom:27px!important}
+#capabilities .mc-cap-brief{
+  align-self:center;display:flex;flex-direction:column;gap:0;
+  border-top:1px solid rgba(0,0,0,.32);color:#101010;
+  padding:0!important;min-width:0;
+}
+#capabilities .mc-cap-brief-head{
+  font:700 11px/1.3 Helvetica,Arial,sans-serif!important;
+  letter-spacing:.12em;color:#66645f;margin:19px 0 14px;
+}
+#capabilities .mc-cap-brief-item{
+  display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;
+  gap:13px;padding:17px 0;border-bottom:1px solid rgba(0,0,0,.16);
+  font:500 clamp(15px,1.15vw,20px)/1.25 Helvetica,Arial,sans-serif!important;
+  letter-spacing:-.024em;
+}
+#capabilities .mc-cap-brief-icon{
+  width:25px;height:25px;display:grid;place-items:center;
+  font:400 22px/1 Arial,sans-serif;color:#383732;
+}
+/* Air: preserve the one-line title, put its CTA to the right at the same height. */
+body .clear-air-section .clear-air-content {
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;column-gap:clamp(22px,3vw,62px)!important;
+}
+body .clear-air-section .clear-air-content h2#clear-air-title {
+  grid-column:1!important;grid-row:1!important;
+  font-size:clamp(35px,5.3vw,108px)!important;
+  letter-spacing:-.048em!important;line-height:1.06!important;
+  width:auto!important;white-space:nowrap!important;
+}
+body .clear-air-section .clear-air-content .clear-air-cta {
+  grid-column:2!important;grid-row:1!important;
+  justify-self:end!important;align-self:center!important;
+  margin:0!important;transform:none!important;
+}
+/* Blueprint world: white hairline construction grid slowly wipes down as you scroll. */
+#mc-footer-secret .mc-secret-scene{isolation:isolate!important}
+#mc-footer-secret .mc-blueprint-grid{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(to right,rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.18) 1px,transparent 1px);
+  background-size:clamp(55px,7.1vw,112px) clamp(55px,7.1vw,112px);
+  background-position:50% 0;
+  opacity:var(--mc-grid-opacity,0);
+  clip-path:inset(0 0 var(--mc-grid-clip,100%) 0);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,black 16%,black 85%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,black 16%,black 85%,transparent 100%);
+}
+#mc-footer-secret .mc-secret-phrase-left{top:16%!important;left:6.5%!important;z-index:13!important}
+/* Cracks are physically parented to the moving 3D object, not a separate scroll layer. */
+body .mc-flight-active .mc-secret-impact{
+  position:absolute!important;left:50%!important;right:auto!important;
+  top:auto!important;bottom:-.28rem!important;
+  width:clamp(145px,16vw,235px)!important;max-width:none!important;
+  height:auto!important;
+  transform:translateX(-50%) scale(var(--mc-impact-scale,.82))!important;
+  transform-origin:center top!important;
+  opacity:var(--mc-impact-opacity,0)!important;
+  pointer-events:none!important;z-index:9!important;
+}
+body .mc-flight-active{overflow:visible!important}
+@media(max-width:1150px){
+  body #work .work-head h2.mc-work-refreshed-head {grid-column:1/10!important;font-size:clamp(43px,5.15vw,76px)!important}
+  body #work .work-head-side {grid-column:10/13!important}
+  #capabilities .discipline-panel .discipline-copy h3{font-size:clamp(31px,3.8vw,51px)!important}
+}
+@media(max-width:800px){
+ body #work .work-head{grid-template-columns:1fr!important;padding-top:35px!important;row-gap:26px!important}
+ body #work .work-head h2.mc-work-refreshed-head{grid-column:1!important;grid-row:1!important;font-size:clamp(32px,7vw,58px)!important;line-height:.96!important}
+ body #work .work-head-side{grid-column:1!important;grid-row:2!important;max-width:420px!important}
+ #capabilities .discipline-panel{grid-template-columns:1fr!important;gap:22px!important}
+ #capabilities .discipline-panel .discipline-copy h3{font-size:clamp(31px,7vw,54px)!important}
+ #capabilities .mc-cap-brief{margin-top:8px}
+ body .clear-air-section .clear-air-content{grid-template-columns:1fr!important;gap:17px!important}
+ body .clear-air-section .clear-air-content h2#clear-air-title{grid-column:1!important;grid-row:1!important;font-size:clamp(27px,7.5vw,56px)!important}
+ body .clear-air-section .clear-air-content .clear-air-cta{grid-column:1!important;grid-row:2!important;justify-self:start!important}
+}
+@media(max-width:470px){
+  body #work .work-head h2.mc-work-refreshed-head{font-size:clamp(28px,7.15vw,37px)!important}
+  #capabilities .discipline-panel .discipline-copy h3{font-size:clamp(27px,6.7vw,42px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #mc-footer-secret .mc-blueprint-grid{clip-path:none!important;opacity:.2!important}
+}
+/* Long two-line capability lockups need more room than the Brand title. */
+#capabilities .discipline-panel[data-discipline-panel="demand"] .discipline-copy h3,
+#capabilities .discipline-panel[data-discipline-panel="tech"] .discipline-copy h3 {
+  font-size:clamp(28px,3.12vw,56px)!important;
+  letter-spacing:-.05em!important;
+}
+@media(max-width:800px){
+ #capabilities .discipline-panel[data-discipline-panel="demand"] .discipline-copy h3,
+ #capabilities .discipline-panel[data-discipline-panel="tech"] .discipline-copy h3 {
+   font-size:clamp(22px,6.1vw,45px)!important;
+ }
+}
+
+@media(max-width:470px){
+ #capabilities .discipline-panel[data-discipline-panel="demand"] .discipline-copy h3{
+   font-size:clamp(18px,5vw,23px)!important;
+ }
+}

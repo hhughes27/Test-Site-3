@@ -1,0 +1,54 @@
+
+/* V32: content/navigation and momentum archive. Existing site style/animations remain untouched. */
+.work-head .mc-work-refreshed-head{font-family:Helvetica,'Helvetica Neue',Arial,sans-serif!important;font-size:clamp(62px,7.6vw,142px)!important;font-weight:750!important;line-height:.90!important;letter-spacing:-.08em!important;max-width:1100px!important}
+.work-head .mc-work-refreshed-head>span{display:block!important;white-space:normal!important}
+.work-head .mc-work-refreshed-head>span:last-child{color:#272727}
+.work-head-side>p{max-width:420px!important}
+.work-browser-head #work-browser-title{font-family:Helvetica,Arial,sans-serif!important;font-size:clamp(42px,5.4vw,88px)!important;letter-spacing:-.08em!important;line-height:.95!important}
+.work-list-rows .work-list-row>small{white-space:normal;line-height:1.4;max-width:230px;font-size:10px;letter-spacing:.025em}
+.work-grid-card small{font-size:11px!important;white-space:nowrap}
+.mc-typographic-work-art{position:absolute;inset:0;background:#1d1d1b;color:white;display:flex;align-items:end;justify-content:start;padding:clamp(18px,3vw,50px)}
+.mc-typographic-work-art strong{font-size:clamp(40px,4.2vw,72px);line-height:.9;letter-spacing:-.065em;word-break:normal;max-width:90%}
+.mc-typographic-preview{display:flex;flex-direction:column;justify-content:end;gap:1.2rem;background:#1c1c1b!important;color:white;padding:clamp(20px,3vw,60px)}
+.mc-typographic-preview strong{font-size:clamp(40px,6vw,90px);letter-spacing:-.085em;line-height:.9}
+.mc-typographic-preview small{font-size:12px;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+/* Section panels are deliberately removed from document flow. They are only opened from navigation. */
+dialog.mc-content-panel{position:fixed!important;inset:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;overflow-y:auto!important;overflow-x:hidden;background:#f1f0ea;color:#111;overscroll-behavior:contain}
+.mc-content-panel::backdrop{background:rgba(0,0,0,.75)}
+.mc-content-shell{min-height:100%;font-family:Helvetica,'Helvetica Neue',Arial,sans-serif}
+.mc-content-panel-head{height:90px;position:sticky;z-index:3;top:0;background:rgba(13,13,13,.96);color:#fff;padding:0 clamp(22px,5.5vw,96px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.16)}
+.mc-content-mark{display:flex;align-items:center;gap:11px;color:white;font-size:20px;font-weight:800;letter-spacing:-.06em;text-decoration:none}.mc-content-mark img{width:25px;height:35px;object-fit:contain}
+.mc-panel-close{font-family:inherit;cursor:pointer;background:transparent;border:1px solid #777;color:#fff;padding:12px 20px;border-radius:30px;font-size:13px}
+.mc-panel-close:hover{background:white;color:#111}
+.mc-panel-eyebrow{font-size:11px;line-height:1.4;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.mc-panel-hero{min-height:clamp(620px,83svh,1050px);background:#0b0b0b;color:#f3f2ed;padding:clamp(90px,12vw,160px) clamp(25px,5.6vw,100px) clamp(70px,9vw,120px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.mc-panel-hero h2{font-size:clamp(70px,10.8vw,180px);line-height:.87;letter-spacing:-.083em;font-weight:750;margin:0}
+.mc-panel-hero>p{font-size:clamp(20px,2.4vw,37px);letter-spacing:-.05em;line-height:1.16;max-width:780px;margin:0}
+.mc-panel-chapter{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(35px,6vw,110px);padding:clamp(80px,11vw,150px) clamp(25px,5.6vw,100px)}
+.mc-panel-chapter.is-dark{background:#0d0d0d;color:#f3f1ed}.mc-panel-chapter.is-light{background:#f0eee7;color:#111}
+.mc-panel-chapter h3{margin:0 0 40px;font-weight:750;letter-spacing:-.075em;line-height:.93;font-size:clamp(50px,6.6vw,110px)}
+.mc-panel-chapter p{margin:0;max-width:800px;font-size:clamp(20px,2.3vw,35px);letter-spacing:-.045em;line-height:1.25}
+.mc-panel-bottom{background:#2862f5;color:white;padding:clamp(70px,8vw,140px) clamp(25px,5.6vw,100px);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
+.mc-panel-bottom button,.mc-panel-bottom a{color:white;background:none;border:none;border-bottom:1px solid white;padding:8px 0;font-size:clamp(18px,2vw,32px);font-weight:750;letter-spacing:-.05em;cursor:pointer;text-decoration:none}
+/* In-site contact overlay: a form, not a mailto or decorative popup. */
+dialog.mc-contact-dialog-v32{border:1px solid rgba(255,255,255,.22)!important;outline:none!important;border-radius:18px!important;padding:0!important;background:#f3f1e9!important;color:#0e0e0e!important;width:min(970px,calc(100% - 32px))!important;max-width:970px!important;max-height:min(94dvh,950px)!important;overflow:auto!important;box-shadow:0 40px 120px rgba(0,0,0,.35);inset:0;margin:auto}
+.mc-contact-dialog-v32::backdrop{background:rgba(0,0,0,.70);backdrop-filter:blur(10px)}
+.mc-contact-dialog-v32 .mc-contact-shell{display:block!important;min-height:0!important;background:transparent!important;color:#0b0b0b!important;padding:clamp(24px,4.5vw,64px)!important;max-width:none!important;width:auto!important}
+.mc-contact-head{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.mc-contact-dialog-v32 .mc-contact-close{border:1px solid #bbb;background:none;color:#111;padding:11px 16px;font-size:13px;font-weight:700;border-radius:25px;cursor:pointer}
+.mc-contact-dialog-v32 h2{font-family:Helvetica,Arial,sans-serif!important;font-size:clamp(54px,7.4vw,112px)!important;letter-spacing:-.085em!important;line-height:.85!important;margin:32px 0 19px!important;font-weight:750!important}
+.mc-contact-deck{font-size:clamp(16px,1.8vw,22px);letter-spacing:-.04em;line-height:1.2;max-width:650px;margin:0 0 34px!important}
+.mc-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 25px}
+.mc-contact-grid label{display:flex;flex-direction:column;gap:9px;font-size:10px;line-height:1.4;font-weight:800;letter-spacing:.12em}
+.mc-contact-grid label.full{grid-column:1/-1}
+.mc-contact-dialog-v32 input,.mc-contact-dialog-v32 textarea,.mc-contact-dialog-v32 select{font-family:Helvetica,Arial,sans-serif;box-sizing:border-box;width:100%;background:transparent;color:#111;border:0;border-bottom:1px solid #9e9d96;border-radius:0;font-size:17px;line-height:1.4;letter-spacing:-.03em;padding:12px 0;outline-offset:5px;min-height:44px;resize:vertical}
+.mc-contact-dialog-v32 textarea{max-height:170px}
+.mc-contact-dialog-v32 input:focus,.mc-contact-dialog-v32 select:focus,.mc-contact-dialog-v32 textarea:focus{border-bottom:2px solid #2862f5}
+.mc-contact-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px}
+.mc-contact-submit{background:#2862f5;border:none;border-radius:40px;color:white;min-width:170px;font:750 15px Helvetica,Arial,sans-serif;display:flex;gap:32px;justify-content:space-between;align-items:center;cursor:pointer;padding:17px 23px}
+.mc-contact-submit[disabled]{opacity:.56;cursor:wait}
+.mc-contact-status{font-size:12px;line-height:1.4;color:#5b5b56;max-width:360px;margin:0!important}
+.mc-contact-status[data-state="error"]{color:#a12c21}.mc-contact-status[data-state="sent"]{color:#165636}
+.mc-honeypot{position:absolute!important;width:1px!important;height:1px!important;clip:rect(0 0 0 0)!important;overflow:hidden!important}
+@media(max-width:800px){.work-head .mc-work-refreshed-head{font-size:clamp(44px,9.5vw,74px)!important}.mc-panel-hero h2{font-size:clamp(57px,13vw,99px)}.mc-panel-chapter{grid-template-columns:1fr}.mc-contact-grid{grid-template-columns:1fr}.mc-contact-actions{flex-direction:column;align-items:stretch}.mc-contact-dialog-v32{max-height:96dvh!important}.mc-contact-dialog-v32 .mc-contact-shell{padding:26px!important}}
+@media(prefers-reduced-motion:reduce){.mc-content-panel,.mc-contact-dialog-v32{scroll-behavior:auto!important}}

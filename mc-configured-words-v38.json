@@ -1,0 +1,128 @@
+{
+  "work": {
+    "version": 2,
+    "word": "work",
+    "fonts": [
+      {
+        "id": "adobe-redaction-50-400-italic",
+        "name": "ADOBE · redaction-50 · 400 italic",
+        "family": "\"redaction-50\"",
+        "weight": 400,
+        "style": "italic",
+        "localFamily": ""
+      },
+      {
+        "id": "adobe-sloop-script-one-700-normal",
+        "name": "ADOBE · sloop-script-one · 700",
+        "family": "\"sloop-script-one\"",
+        "weight": 700,
+        "style": "normal",
+        "localFamily": ""
+      },
+      {
+        "id": "adobe-casserole-script-400-normal",
+        "name": "ADOBE · casserole-script · 400",
+        "family": "\"casserole-script\"",
+        "weight": 400,
+        "style": "normal",
+        "localFamily": ""
+      },
+      {
+        "id": "helvetica",
+        "name": "KEEP · Helvetica Bold",
+        "family": "Helvetica,\"Helvetica Neue\",Arial,sans-serif",
+        "weight": 700,
+        "style": "normal",
+        "localFamily": ""
+      }
+    ],
+    "cases": [
+      "upper",
+      "upper",
+      "lower",
+      "upper"
+    ],
+    "sizes": [
+      96,
+      85,
+      97,
+      98
+    ],
+    "kerns": [
+      -28,
+      -35,
+      14,
+      0
+    ],
+    "rises": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "effect": {
+      "speed": 0.95,
+      "ink": 17,
+      "roundness": 85,
+      "growth": 90,
+      "spacing": 18
+    }
+  },
+  "air": {
+    "version": 2,
+    "word": "air",
+    "fonts": [
+      {
+        "id": "helvetica",
+        "name": "KEEP · Helvetica Bold",
+        "family": "Helvetica,\"Helvetica Neue\",Arial,sans-serif",
+        "weight": 700,
+        "style": "normal",
+        "localFamily": ""
+      },
+      {
+        "id": "adobe-pf-pixelscript-400-normal",
+        "name": "ADOBE · pf-pixelscript · 400",
+        "family": "\"pf-pixelscript\"",
+        "weight": 400,
+        "style": "normal",
+        "localFamily": ""
+      },
+      {
+        "id": "adobe-casserole-script-400-normal",
+        "name": "ADOBE · casserole-script · 400",
+        "family": "\"casserole-script\"",
+        "weight": 400,
+        "style": "normal",
+        "localFamily": ""
+      }
+    ],
+    "cases": [
+      "lower",
+      "lower",
+      "lower"
+    ],
+    "sizes": [
+      109,
+      96,
+      103
+    ],
+    "kerns": [
+      -4,
+      -25,
+      0
+    ],
+    "rises": [
+      0,
+      -15,
+      0
+    ],
+    "effect": {
+      "speed": 0.95,
+      "ink": 17,
+      "roundness": 85,
+      "growth": 90,
+      "spacing": 18
+    }
+  }
+}

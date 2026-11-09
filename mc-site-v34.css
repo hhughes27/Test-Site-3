@@ -1,0 +1,39 @@
+/* V34 / full-site consolidation: subtle interactive cue on the approved footer emblem.
+   The SVG and original 3D model are unchanged; no new emblem is created. */
+.site-footer .mc-footer-easter-trigger {
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.site-footer .mc-footer-easter-icon {
+  display:block!important;
+  transform-origin:50% 65%;
+  animation:mc-footer-cue-bob 3.7s cubic-bezier(.45,.05,.55,.95) infinite!important;
+  will-change:transform;
+  filter:drop-shadow(0 1px 2px rgba(11,34,104,.12));
+}
+.site-footer .mc-footer-easter-trigger:hover .mc-footer-easter-icon,
+.site-footer .mc-footer-easter-trigger:focus-visible .mc-footer-easter-icon {
+  animation:mc-footer-cue-hover .7s ease-in-out infinite alternate!important;
+}
+@keyframes mc-footer-cue-bob {
+  0%,32%,100%{transform:translateY(0) scale(1)}
+  43%{transform:translateY(5px) scale(1.02)}
+  55%{transform:translateY(0) scale(1)}
+  63%{transform:translateY(2px) scale(1)}
+  72%{transform:translateY(0) scale(1)}
+}
+@keyframes mc-footer-cue-hover {
+  from{transform:translateY(0)}
+  to{transform:translateY(5px)}
+}
+/* The visual 'click me' label stays invisible, but the aria-label still explains the control. */
+.site-footer .mc-footer-easter-hint,
+.site-footer .mc-footer-easter-trigger:hover .mc-footer-easter-hint,
+.site-footer .mc-footer-easter-trigger:focus-visible .mc-footer-easter-hint{display:none!important;opacity:0!important;visibility:hidden!important}
+/* Prevent a hidden scene button from taking clicks after activation. */
+.site-footer.mc-secret-is-open .mc-footer-easter-trigger {pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){
+ .site-footer .mc-footer-easter-icon{animation:none!important}
+ .site-footer .mc-footer-easter-trigger:hover .mc-footer-easter-icon,
+ .site-footer .mc-footer-easter-trigger:focus-visible .mc-footer-easter-icon {animation:none!important}
+}

@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "word": "work",
+  "fonts": [
+    {
+      "id": "adobe-darka-400-normal",
+      "name": "ADOBE \u00b7 darka \u00b7 400",
+      "family": "\"darka\"",
+      "weight": 400,
+      "style": "normal",
+      "localFamily": ""
+    },
+    {
+      "id": "adobe-redaction-50-400-italic",
+      "name": "ADOBE \u00b7 redaction-50 \u00b7 400 italic",
+      "family": "\"redaction-50\"",
+      "weight": 400,
+      "style": "italic",
+      "localFamily": ""
+    },
+    {
+      "id": "adobe-louvette-pixel-300-normal",
+      "name": "ADOBE \u00b7 louvette-pixel \u00b7 300",
+      "family": "\"louvette-pixel\"",
+      "weight": 300,
+      "style": "normal",
+      "localFamily": ""
+    },
+    {
+      "id": "adobe-redaction-50-400-italic",
+      "name": "ADOBE \u00b7 redaction-50 \u00b7 400 italic",
+      "family": "\"redaction-50\"",
+      "weight": 400,
+      "style": "italic",
+      "localFamily": ""
+    }
+  ],
+  "cases": [
+    "upper",
+    "upper",
+    "lower",
+    "lower"
+  ],
+  "sizes": [
+    118,
+    89,
+    85,
+    98
+  ],
+  "kerns": [
+    -4,
+    -12,
+    -28,
+    0
+  ],
+  "rises": [
+    15,
+    0,
+    0,
+    0
+  ],
+  "effect": {
+    "speed": 0.95,
+    "ink": 17,
+    "roundness": 85,
+    "growth": 90,
+    "spacing": 18
+  }
+}

@@ -1,0 +1,157 @@
+/* V33 — targeted typography and dark frosted-glass contact treatment.
+   This layer deliberately leaves the existing home scroll, content panels,
+   case-study pages, and 3D footer untouched. */
+
+/* Work preview: true Helvetica and deliberate, readable headline spacing. */
+body #work .work-head h2.mc-work-refreshed-head {
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(56px, 7.15vw, 132px) !important;
+  line-height: .985 !important;
+  letter-spacing: -.046em !important;
+  font-kerning: normal !important;
+  font-feature-settings: 'kern' 1 !important;
+  text-wrap: balance;
+  max-width: 1160px !important;
+}
+body #work .work-head h2.mc-work-refreshed-head > span {
+  display: block !important;
+  letter-spacing: inherit !important;
+  white-space: normal !important;
+}
+/* Archive title receives the same restrained type metrics. */
+body #work-browser .work-browser-head #work-browser-title {
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1 !important;
+  font-kerning: normal !important;
+}
+
+/* In-site inquiry: dark editorial glass, not an opaque pale form. */
+dialog.mc-contact-dialog-v32 {
+  box-sizing: border-box;
+  color-scheme: dark !important;
+  background: linear-gradient(145deg,rgba(39,47,63,.85) 0%,rgba(17,21,30,.91) 39%,rgba(9,12,18,.91) 100%) !important;
+  color: #f5f5f2 !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(30px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%) !important;
+  box-shadow: 0 42px 130px rgba(0,0,0,.65), inset 0 1px rgba(255,255,255,.09) !important;
+  width: min(960px,calc(100vw - 40px)) !important;
+  max-width: 960px !important;
+  max-height: min(94dvh, 910px) !important;
+  scrollbar-color: rgba(255,255,255,.3) transparent;
+}
+dialog.mc-contact-dialog-v32::backdrop {
+  background: rgba(3,5,10,.55) !important;
+  backdrop-filter: blur(17px) saturate(.75) !important;
+  -webkit-backdrop-filter: blur(17px) saturate(.75) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  color: #f5f5f2 !important;
+  padding: clamp(28px,4.5vw,62px) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-head .mc-panel-eyebrow {
+  color: #b4bfce !important;
+  letter-spacing: .16em !important;
+}
+.mc-contact-dialog-v32 .mc-contact-close {
+  color: #e9ebf1 !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  background: rgba(255,255,255,.045) !important;
+  transition: background .2s ease, border-color .2s ease;
+}
+.mc-contact-dialog-v32 .mc-contact-close:hover,
+.mc-contact-dialog-v32 .mc-contact-close:focus-visible {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.85) !important;
+}
+.mc-contact-dialog-v32 h2#mc-contact-title {
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(52px, 6.6vw, 94px) !important;
+  line-height: .975 !important;
+  letter-spacing: -.044em !important;
+  font-kerning: normal !important;
+  font-feature-settings: 'kern' 1 !important;
+  color: #fff !important;
+  margin: clamp(24px,3vw,35px) 0 clamp(16px,2vw,24px) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-deck {
+  color: rgba(244,246,250,.75) !important;
+  font-size: clamp(16px,1.65vw,21px) !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.3 !important;
+  margin-bottom: clamp(26px,3.1vw,38px) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-grid {gap: clamp(17px,2.3vw,25px) clamp(20px,3vw,32px)}
+.mc-contact-dialog-v32 .mc-contact-grid label {
+  color: rgba(240,243,248,.73) !important;
+  letter-spacing: .12em !important;
+}
+.mc-contact-dialog-v32 input,
+.mc-contact-dialog-v32 textarea,
+.mc-contact-dialog-v32 select {
+  color: #fff !important;
+  background: transparent !important;
+  caret-color: #a9c0ff;
+  border-bottom: 1px solid rgba(255,255,255,.33) !important;
+  font-size: 17px !important;
+  letter-spacing: -.015em !important;
+  transition: border-color .2s ease;
+}
+.mc-contact-dialog-v32 input::placeholder,
+.mc-contact-dialog-v32 textarea::placeholder {color: rgba(236,241,248,.48) !important;opacity:1}
+.mc-contact-dialog-v32 select {color-scheme: dark !important}
+.mc-contact-dialog-v32 select option {background: #121825; color: #fff}
+.mc-contact-dialog-v32 input:focus,
+.mc-contact-dialog-v32 textarea:focus,
+.mc-contact-dialog-v32 select:focus {
+  border-color: #a5bdff !important;
+  border-bottom-width: 2px !important;
+  outline: none !important;
+}
+.mc-contact-dialog-v32 input:focus-visible,
+.mc-contact-dialog-v32 textarea:focus-visible,
+.mc-contact-dialog-v32 select:focus-visible,
+.mc-contact-dialog-v32 button:focus-visible {outline: 2px solid #a5bdff !important;outline-offset: 4px !important}
+.mc-contact-dialog-v32 .mc-contact-actions {margin-top: clamp(25px,3.2vw,38px)}
+.mc-contact-dialog-v32 .mc-contact-submit {
+  background: #2862f5 !important;
+  color: #fff !important;
+  box-shadow: 0 10px 30px rgba(20,57,138,.22);
+}
+.mc-contact-dialog-v32 .mc-contact-submit:hover {background: #3974ff !important}
+.mc-contact-dialog-v32 .mc-contact-status {color: rgba(239,243,249,.59) !important}
+.mc-contact-dialog-v32 .mc-contact-status[data-state='error'] {color: #ffbbb3 !important}
+.mc-contact-dialog-v32 .mc-contact-status[data-state='sent'] {color: #b4f4cb !important}
+@media(max-width:800px) {
+  body #work .work-head h2.mc-work-refreshed-head {font-size: clamp(43px,8.9vw,72px) !important;line-height: 1.01 !important;letter-spacing: -.047em !important}
+  dialog.mc-contact-dialog-v32 {width: calc(100vw - 20px) !important;max-height: min(95dvh, 920px) !important;border-radius: 14px !important}
+  .mc-contact-dialog-v32 .mc-contact-shell {padding: 26px !important}
+  .mc-contact-dialog-v32 h2#mc-contact-title {font-size: clamp(46px,10.4vw,70px) !important;letter-spacing: -.041em !important;line-height: .985 !important}
+}
+/* Keep the compact dismiss control legible on narrow devices. */
+.mc-contact-dialog-v32 .mc-contact-close {
+  white-space: nowrap !important;
+  flex: 0 0 auto;
+  min-width: 91px;
+  text-align: center;
+}
+@media(max-width: 480px) {
+  .mc-contact-dialog-v32 .mc-contact-head {gap: 10px !important}
+  .mc-contact-dialog-v32 .mc-contact-head .mc-panel-eyebrow {
+    font-size: 9px !important;
+    letter-spacing: .10em !important;
+    max-width: 185px;
+  }
+  .mc-contact-dialog-v32 .mc-contact-close {
+    font-size: 12px !important;
+    padding: 10px 12px !important;
+  }
+}

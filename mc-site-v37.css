@@ -1,0 +1,46 @@
+/* Modern Climate V37 — isolated regression fixes. Original model and artwork retained. */
+/* Exactly one capability card at a time. V36's display:grid!important had overridden the original state rule. */
+body #capabilities.discipline-system .discipline-stage > .discipline-panel:not(.is-active) {display:none!important;visibility:hidden!important}
+body #capabilities.discipline-system .discipline-stage > .discipline-panel.is-active {display:grid!important;visibility:visible!important}
+/* If hidden attribute exists, respect it independently of the older tab script. */
+body #capabilities.discipline-system .discipline-stage > .discipline-panel[hidden] {display:none!important}
+/* A single 3D logo, never a translucent blue outline behind it. */
+body.falling-logo-3d-ready #mc-secret-faller .mc-secret-anvil-fallback,
+body.falling-logo-3d-ready #mc-secret-faller.mc-flight-active .mc-secret-anvil-fallback {display:none!important;opacity:0!important;visibility:hidden!important}
+body.falling-logo-3d-ready #mc-secret-faller.mc-flight-active .mc-secret-anvil-canvas{display:block!important;opacity:1!important;visibility:visible!important}
+/* Larger, optically centered 515 building. Source PNG includes substantial transparent margins. */
+#mc-footer-secret .mc-secret-building {
+ left:43%!important;
+ bottom:7.8%!important;
+ width:min(74vw,calc((100svh - 115px)*1.8))!important;
+ max-width:calc(100vw - 1rem)!important;
+ max-height:82svh!important;
+ object-fit:contain!important;
+ transform:translateX(-50%)!important;
+}
+/* Hairline blueprint graph: small cells + faint major construction lines. */
+#mc-footer-secret .mc-blueprint-grid {
+ background-image:
+  linear-gradient(to right,rgba(255,255,255,.11) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(255,255,255,.11) 1px,transparent 1px),
+  linear-gradient(to right,rgba(255,255,255,.10) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(255,255,255,.10) 1px,transparent 1px)!important;
+ background-size:42px 42px,42px 42px,168px 168px,168px 168px!important;
+ opacity:var(--mc-grid-opacity,0)!important;
+}
+/* The fracture originates at the anvil's grounded base; never appears above/beside a different landing coordinate. */
+body #mc-secret-faller.mc-flight-active .mc-secret-impact{
+ top:calc(100% - 5px)!important;bottom:auto!important;left:50%!important;
+ width:clamp(95px,11vw,175px)!important;
+ transform:translate(-50%,0) scale(var(--mc-impact-scale,.82))!important;
+ transform-origin:center top!important;
+}
+/* More visible building, but less monumental anvil. */
+body #mc-secret-faller.mc-flight-active .mc-secret-anvil-canvas{filter:none!important}
+@media(max-width:900px){
+ #mc-footer-secret .mc-secret-building{left:45%!important;bottom:17%!important;width:90vw!important;max-height:62svh!important}
+}
+@media(max-width:650px){
+ #mc-footer-secret .mc-secret-building{left:50%!important;bottom:28%!important;width:97vw!important;max-height:43svh!important}
+ #mc-footer-secret .mc-blueprint-grid{clip-path:inset(0 0 var(--mc-grid-clip,100%) 0)!important;opacity:var(--mc-grid-opacity,0)!important}
+}

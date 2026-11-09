@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Climate — Custom Word Morph Editor</title>
+  <!-- Adobe's original Web Project embed. No font file is bundled. -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin="">
+  <link id="adobeKitCSS" rel="stylesheet" href="https://use.typekit.net/uts1rvt.css">
+  <style>
+    :root{color-scheme:dark;--bg:#101010;--fg:#f7f3ea;--mid:#989994;--line:#353535;--panel:#171717;--blue:#e7ecfa;font-family:Helvetica,Arial,system-ui,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg)}
+    body{padding:0 22px}
+    main{width:min(1180px,100%);margin:auto;padding:32px 0 56px}
+    .top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding:0 0 23px;border-bottom:1px solid var(--line)}
+    .eyebrow{font-weight:750;font-size:11px;letter-spacing:.17em;color:#dcd9d3}
+    h1{font-size:clamp(25px,3.5vw,43px);letter-spacing:-.055em;line-height:1.1;margin:12px 0 0;font-weight:750}
+    .top p{font-size:13px;line-height:1.6;margin:2px 0 0;max-width:370px;color:#acaeae}
+    .showcase{padding:12px 0 0;position:relative}
+    .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 0;color:#a8aaa8;font-size:10px;letter-spacing:.14em;font-weight:750}
+    .stage{position:relative;border:1px solid #292929;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 100%,#1d1d1d 0%,#101010 65%);display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:1100/365;min-height:220px}
+    .stage-viewport{position:relative;width:100%;max-width:1100px;aspect-ratio:1600/435;overflow:hidden;flex:none}
+    .stage-viewport canvas,.stage-viewport svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .stage-viewport canvas{contain:layout paint}
+    .live-words{overflow:visible;pointer-events:none}
+    .live-words text{fill:#f7f3ea;paint-order:stroke;user-select:text}
+    .preset-bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:18px 0 -3px}
+    .preset-bar .preset-label{color:#969896;font-weight:750;font-size:10px;letter-spacing:.15em;margin-right:6px}
+    .preset-bar button{padding:9px 16px;min-height:35px;color:#b5b4ae;border-color:#3e3e3e}
+    .preset-bar button.active{background:#ebe8e1;border-color:#ebe8e1;color:#111}
+    .word-creator{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin:19px 0 0;padding:14px 16px;background:#191c1e;border:1px solid #555e64;border-radius:12px}
+    .word-creator label{font-weight:800;font-size:11px;letter-spacing:.13em;color:#d7d9d5}
+    .word-creator input{flex:1;min-width:145px;max-width:300px;padding:12px 13px;border:1px solid #6a7274;border-radius:9px;background:#0e0f10;color:#fff;font-size:23px;font-family:Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.025em}
+    .word-creator input:focus-visible{outline:2px solid #e4e0d6;outline-offset:2px}
+    .word-creator small{flex-basis:100%;font-size:11px;line-height:1.5;color:#aab2b6}
+    .word-creator #wordFeedback{font-size:11px;color:#e9be80}
+    .export-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0 0;padding:14px 16px;border:1px solid #4b5660;border-radius:12px;background:#151a1f}
+    .export-bar strong{font-size:11px;letter-spacing:.13em;margin-right:auto}
+    .export-bar button{font-size:11px;padding:9px 14px}
+    .export-bar span{font-size:11px;color:#aab4bd;width:100%}
+    .frame-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .frame-tools button{font-size:11px;padding:9px 12px}
+    .stage-grid{position:absolute;inset:0;pointer-events:none;display:none;opacity:.6}
+    .stage-grid.show{display:block}
+    .stage-grid .slot-guide{height:100%;border-left:1px dashed #646464;position:absolute}
+    .footnotes{margin-top:11px;font-size:11px;color:#9c9b98}
+    .local-input{display:none;width:100%;margin-top:7px;padding:8px 9px;border:1px solid #515151;border-radius:7px;background:#202020;color:#faf6ed;font-size:12px}
+    .local-input.shown{display:block}
+    .adobe-panel{padding:17px 18px;margin-top:18px;border:1px solid #4d5865;background:linear-gradient(130deg,#171c22,#131313 75%);border-radius:12px}
+    .adobe-top{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .adobe-top h3{font-size:15px;letter-spacing:-.025em;margin:0}
+    .adobe-tag{background:#283442;color:#d4e5ff;border:1px solid #45607a;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:.06em}
+    .adobe-panel p{font-size:12px;line-height:1.6;color:#afbac4;margin:9px 0 11px}
+    .adobe-panel .adobe-state{font-size:11px;color:#d4e5ec;margin:7px 0 10px;line-height:1.55}
+    .adobe-faces{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+    .adobe-faces .face{font-size:11px;border:1px solid #4d555b;padding:10px 12px;border-radius:10px;color:#e3e5e6;background:#1e252b;display:flex;flex-direction:column;gap:6px;min-width:130px}
+    .adobe-faces .face b{font-size:24px;line-height:1.15;font-weight:inherit;color:#f8f5ef}
+    .adobe-faces .face small{color:#b6bdc3;font-size:10px}
+    .adobe-audit{padding:11px 12px;background:#0d1216;border:1px solid #42505c;border-radius:9px;font-size:12px;color:#d9e3ec;line-height:1.65;margin:10px 0 12px}
+    .adobe-audit strong{color:#fcf7e9}
+    .adobe-url{color:#9bb9d5;text-decoration:underline;text-underline-offset:2px}
+    .adobe-state.good{color:#bce8c5}.adobe-state.bad{color:#ffceab}
+
+    .adobe-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .adobe-buttons button{font-size:11px;padding:8px 13px;min-height:34px}
+    
+    .kit-paste{display:block;width:100%;min-height:94px;box-sizing:border-box;resize:vertical;color:#f3f1e9;background:#0d1115;border:1px solid #52606a;border-radius:8px;padding:11px;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:10px 0}
+    .kit-diagnostic{font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;max-height:220px;min-height:65px;background:#0d1115;border:1px solid #435161;border-radius:8px;padding:12px;color:#d4e1eb;margin-top:10px}
+
+    .requested-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 17px}
+    .requested-face{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:49px;padding:8px 12px;border-radius:8px;border:1px solid #41474d;background:#101318}
+    .requested-face strong{font-size:12px;display:block;font-weight:700;color:#edeae2}
+    .requested-face small{font-size:10px;display:block;color:#a3b5bf;margin-top:4px;overflow-wrap:anywhere}
+    .requested-face em{flex:none;font-size:10px;font-style:normal;color:#e9a3a3;font-weight:700}
+    .requested-face.ok em{color:#90e0b4}
+    @media(max-width:700px){.requested-grid{grid-template-columns:1fr}}
+    .adobe-panel details{margin-top:13px;border-top:1px solid #39434a;padding-top:12px}
+    .adobe-panel summary{font-size:11px;font-weight:700;cursor:pointer;color:#c1d2e1}
+    .adobe-manual{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+    .adobe-manual input,.adobe-manual select{background:#232b31;border:1px solid #52606a;border-radius:6px;padding:9px;color:#f6f7f7;font-size:12px;min-width:0}
+    .adobe-manual input[type=text]{flex:1;min-width:165px}
+    .adobe-manual input[type=number]{width:90px}
+    .adobe-manual button{font-size:11px;min-height:35px}
+    @media(max-width:570px){.adobe-buttons button{flex:1}.adobe-manual input[type=text]{flex-basis:100%}}
+    .myfonts{padding:15px 17px;margin-top:19px;border:1px solid #353535;background:#151515;border-radius:12px}
+    .myfonts summary{font-size:12px;font-weight:750;cursor:pointer;color:#e5e3dd}
+    .myfonts p{color:#a7a8a3;font-size:12px;line-height:1.6;max-width:950px;margin:10px 0 12px}
+    .myfonts input[type=file]{max-width:100%;font-size:12px;color:#e5e3dd}
+    .myfonts .import-status{font-size:11px;color:#c1bdb2;margin-top:8px;line-height:1.5}
+    .local-label{font-size:10px;color:#aaa;margin-top:6px}
+    .status-warning{color:#edbe89!important}
+    .control-pair.ink-pair{min-width:155px;margin-left:0}
+    .control-pair.round-pair{min-width:155px;margin-left:0}
+    .control-pair.ink-pair output{min-width:32px}
+    .control-pair.growth-pair{min-width:228px;margin-left:0}
+    .control-pair.growth-pair label{font-size:11px}
+    .control-pair.growth-pair output{min-width:42px}
+    .player{row-gap:12px}
+    @media(max-width:620px){.preset-bar{gap:6px}.preset-bar .preset-label{width:100%}.stage-viewport{min-height:140px}.control-pair.ink-pair,.control-pair.round-pair,.control-pair.growth-pair{min-width:100%}}
+    .hint{font-size:11px;color:#969690;padding:0 16px 15px;text-align:center;letter-spacing:.03em}
+    .fail{font-size:13px;color:#f4b2a0;display:none;text-align:center;padding:16px}
+    .player{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:19px 0 20px;border-bottom:1px solid var(--line)}
+    button{font:inherit;cursor:pointer;border-radius:99px;border:1px solid #6b6b68;background:transparent;color:var(--fg);font-weight:750;font-size:12px;padding:10px 18px;min-height:39px}
+    button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+    .control-pair{margin-left:auto;display:flex;align-items:center;gap:13px;min-width:235px}
+    input[type=range]{accent-color:#f4f0ea;cursor:pointer;width:100%;min-width:0}
+    .control-pair label{font-size:12px;color:var(--mid);white-space:nowrap}
+    output{font-weight:750;color:var(--fg);min-width:42px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+    .fps{color:#9c9c97;font-size:11px;min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+    .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:30px 0 15px}
+    h2{margin:0;font-size:19px;letter-spacing:-.025em}
+    .section-head p{margin:0;font-size:12px;color:#a6a5a1;line-height:1.5}
+    .composer{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+    .slot{min-width:0;background:var(--panel);border:1px solid #393939;border-radius:12px;padding:13px 11px 11px}
+    .slot .slot-top{display:flex;justify-content:space-between;align-items:center;color:#c0c0bd;font-size:11px;letter-spacing:.13em;margin-bottom:10px}
+    .slot .glyph{font-size:25px;font-weight:900;color:#f5f0e6}
+    .slot select{display:block;width:100%;background:#262626;border:1px solid #4a4a4a;color:var(--fg);font-size:12px;padding:9px 25px 9px 9px;border-radius:8px;outline-offset:3px;min-width:0}
+    .slot .pair-row{display:flex;gap:7px;margin-top:10px;align-items:center}
+    .slot .pair-row label{color:#a7a6a0;font-size:10px;white-space:nowrap}
+    .slot .pair-row input{width:100%;min-width:0;background:#252525;border:1px solid #4a4a4a;border-radius:6px;color:#f6f1e8;padding:7px;font-size:12px}
+    .slot .pair-row .size-field{width:56px;flex:none}
+    .slot .pair-row .kern-field{width:58px;flex:none}
+    .slot .pair-row .rise-field{width:59px;flex:none}
+    .slot .pair-row .reset-rise{padding:5px 8px;min-height:30px;border-radius:7px;font-size:10px;border-color:#555;color:#d6d4ce;flex:none}
+    .slot .rise-row{gap:5px}
+    .slot .case-select{margin-top:7px!important;font-size:11px!important}
+    .slot .fit{font-size:10px;line-height:1.35;color:#999;margin-top:9px;font-variant-numeric:tabular-nums;min-height:27px}
+    .slot .fit.warn{color:#eebf95}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 0}
+    .compare-card{border:1px solid #303030;border-radius:13px;background:#131313;overflow:hidden;padding:15px 18px}
+    .compare-card .label{font-size:10px;color:#a3a3a0;letter-spacing:.13em;font-weight:700}
+    .compare-card canvas{width:100%;height:auto;aspect-ratio:1600/435;margin-top:7px;display:block}
+    .tech{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+    .chip{border-radius:40px;border:1px solid #424242;font-size:10px;font-weight:700;letter-spacing:.05em;color:#c4c2bc;padding:7px 11px}
+    .bottom{margin-top:18px;font-size:12px;line-height:1.7;color:#9d9e9b;max-width:970px}
+    .bottom strong{color:#e6e2d9}
+    .note{display:block;color:#b9b4a7;font-size:11px;margin-top:8px}
+    @media(max-width:860px){.composer{grid-template-columns:repeat(3,minmax(0,1fr))}.top{display:block}.top p{margin-top:12px}.stage{min-height:250px;aspect-ratio:auto}.section-head{display:block}.section-head p{margin-top:7px}}
+    @media(max-width:570px){body{padding:0 13px}main{padding-top:23px}.composer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compare{grid-template-columns:1fr}.player{gap:8px}.control-pair{min-width:100%;margin-left:0}.frame-tools{width:100%}.frame-tools button{flex:1}.stage{min-height:180px}.slot{padding:10px 8px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><div class="eyebrow">MODERN CLIMATE / LETTER SYSTEM</div><h1 id="labTitle">work — Rounded Living Ink</h1></div>
+    <p>Lowercase Helvetica anchors the word. Letterforms stay live, proportional and tightly spaced. During each morph, the letter outlines swell into soft rounded ink, with independent growth timing across the word.</p>
+  </header>
+  <form class="word-creator" id="wordCreator" novalidate="">
+    <label for="wordInput">EDIT THE WORD</label>
+    <input id="wordInput" type="text" value="shifts." maxlength="11" spellcheck="false" autocomplete="off" aria-describedby="wordHelp wordFeedback">
+    <button type="submit" class="primary">APPLY WORD ↗</button>
+    <span id="wordFeedback" role="status">Editing work — choose fonts and adjust each letter below.</span>
+    <small id="wordHelp">Enter 2–10 letters; an optional final period is supported. Try <strong>work</strong> or <strong>air</strong>. After applying, you can customize each glyph below and export the result.</small>
+  </form>
+  <section class="showcase" aria-label="Morph preview">
+    <div class="bar"><span>01 / NORMAL → WILD · HOLD</span><span id="phase-label">SHIFTING → WILD</span></div>
+    <div class="stage">
+      <div class="stage-viewport" id="stageViewport">
+        <canvas id="morph" width="1600" height="435" aria-label="Organic ink morph animation of work" role="img" style="opacity: 0;"></canvas>
+        <svg id="liveOverlay" class="live-words" viewBox="0 0 1600 435" preserveAspectRatio="xMidYMid meet" aria-label="Live and editable SVG text letterforms"><g id="normalLive" style="opacity: 1;"><text x="448.6826171875" y="313.2" text-anchor="start" dominant-baseline="alphabetic" style="font-family: Helvetica, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 309.4px; font-weight: 700; font-style: normal;">w</text><text x="682.8438568115234" y="313.2" text-anchor="start" dominant-baseline="alphabetic" style="font-family: Helvetica, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 309.4px; font-weight: 700; font-style: normal;">o</text><text x="865.3376922607422" y="313.2" text-anchor="start" dominant-baseline="alphabetic" style="font-family: Helvetica, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 309.4px; font-weight: 700; font-style: normal;">r</text><text x="979.2438507080078" y="313.2" text-anchor="start" dominant-baseline="alphabetic" style="font-family: Helvetica, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 309.4px; font-weight: 700; font-style: normal;">k</text></g><g id="wildLive" style="opacity: 0;"><text x="459.09561411581154" y="266.28132262860805" text-anchor="start" dominant-baseline="alphabetic" style="font-family: darka; font-size: 197.838px; font-weight: 400; font-style: normal;">W</text><text x="686.089716686346" y="316.9355026063043" text-anchor="start" dominant-baseline="alphabetic" style="font-family: redaction-50; font-size: 235.631px; font-weight: 400; font-style: italic;">O</text><text x="854.8122200368317" y="309.1019237820989" text-anchor="start" dominant-baseline="alphabetic" style="font-family: louvette-pixel; font-size: 341.224px; font-weight: 300; font-style: normal;">r</text><text x="969.5628563675663" y="318.7321689351251" text-anchor="start" dominant-baseline="alphabetic" style="font-family: redaction-50; font-size: 327.726px; font-weight: 400; font-style: italic;">k</text></g></svg>
+        <div class="stage-grid" id="slotGrid"><div class="slot-guide" style="left: 28.1749%;"></div><div class="slot-guide" style="left: 43.3009%;"></div><div class="slot-guide" style="left: 55.3111%;"></div><div class="slot-guide" style="left: 62.4302%;"></div></div>
+      </div>
+      <div id="error" class="fail" role="status">The animation is unavailable in this browser; the live typography remains visible.</div>
+      <div class="hint">ROUNDED INK &nbsp;·&nbsp; DIFFERENT REGIONS / DIFFERENT TIMING &nbsp;·&nbsp; ONE CONNECTED FORM</div>
+    </div>
+  </section>
+  <div class="player">
+    <button id="pause" class="primary" type="button">PLAY</button><button id="restart" type="button">REPLAY ↻</button>
+    <div class="frame-tools"><button id="viewNormal" type="button">VIEW NORMAL</button><button id="viewWild" type="button">VIEW WILD</button><button id="guides" type="button" aria-pressed="false">INK GUIDES</button></div>
+    <div class="control-pair"><label for="rate">SPEED</label><input type="range" id="rate" min="0.5" max="2.0" step=".05" value="0.95"><output id="rateText">0.95×</output></div>
+    <div class="control-pair ink-pair"><label for="ink">INK</label><input type="range" id="ink" min="8" max="24" step="1" value="17"><output id="inkText">17</output></div>
+    <div class="control-pair round-pair"><label for="roundness">ROUND EDGES</label><input type="range" id="roundness" min="0" max="100" step="5" value="85" aria-label="Round the contours of the living ink only during the morph"><output id="roundText">85%</output></div>
+    <div class="control-pair growth-pair"><label for="growth">ASYMMETRY</label><input type="range" id="growth" min="0" max="100" step="5" value="88" aria-label="Asymmetric letter-by-letter ink growth; zero is old uniform pulse"><output id="growthText">88%</output></div>
+    <div class="control-pair"><label for="spacing">TIGHTEN WORD</label><input type="range" id="spacing" min="0" max="40" step="1" value="18"><output id="spacingText">18px</output></div><span id="fps" class="fps">120 fps</span>
+  </div>
+  <div class="preset-bar" id="presetBar"><span class="preset-label">MIXED TYPE / HELVETICA ANCHORS</span>
+    <button type="button" class="" data-preset="balanced">01 / CURATED A</button>
+    <button type="button" data-preset="expressive">02 / CURATED B</button>
+    <button type="button" data-preset="graphic">03 / CURATED C</button>
+    <button type="button" data-preset="custom" disabled="" style="display:none" class="active">CUSTOM</button>
+  </div>
+  <div class="export-bar"><strong>SAVE THIS WORD</strong><button id="copyConfig" type="button">COPY CONFIGURATION</button><button id="downloadConfigured" type="button" class="primary">DOWNLOAD CONFIGURED HTML</button><span id="exportStatus">Your current fonts, case, size, kern, rise and effect settings will be included.</span></div>
+  <section class="adobe-panel" aria-labelledby="adobe-heading">
+    <div class="adobe-top"><h3 id="adobe-heading">YOUR 8 ADOBE FONTS / LIVE CONNECTION</h3><span id="adobeTag" class="adobe-tag">KIT uts1rvt · 8/8 LOADED</span></div>
+    <p>Your eight Adobe Fonts styles, including PF Pixelscript, were published together in a corrected Web Project <strong>uts1rvt</strong>. This kit was published with all eight exact styles. The panel verifies that your browser has loaded each face. If a font cannot be verified, it is clearly marked instead of being silently replaced.</p>
+    <div id="adobeStatus" class="adobe-state good" role="status">8/8 OF YOUR REQUESTED STYLES VERIFIED FROM ADOBE. All selected styles are available.</div>
+    <div class="adobe-audit" id="adobeAudit">WILD letters currently using verified Adobe fonts: <strong>4 / 4</strong>. All letters are Adobe. For stronger readability, try keeping some Helvetica.</div>
+    <div id="requestedFontList" class="requested-grid" aria-label="Your eight Adobe font styles"><div class="requested-face ok"><div><strong>PF Pixelscript Regular</strong><small>CSS: pf-pixelscript · 400 normal</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>Redaction 50 Italic</strong><small>CSS: redaction-50 · 400 italic</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>Sloop ScriptBoldOne</strong><small>CSS: sloop-script-one · 700 normal</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>Fabiola Script</strong><small>CSS: fabiola-script · 400 normal</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>Casserole Script</strong><small>CSS: casserole-script · 400 normal</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>Darka Regular</strong><small>CSS: darka · 400 normal</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>LouvettePixel Light</strong><small>CSS: louvette-pixel · 300 normal</small></div><em>LOADED</em></div><div class="requested-face ok"><div><strong>Fayte Regular</strong><small>CSS: fayte · 400 normal</small></div><em>LOADED</em></div></div>
+    <div id="adobeFaces" class="adobe-faces" aria-label="Additional styles declared in Adobe project"><span class="face"><b style="font-family: sloop-script-one; font-weight: 700; font-style: normal;">shifts.</b><small>sloop-script-one · 700</small></span><span class="face"><b style="font-family: pf-pixelscript; font-weight: 400; font-style: normal;">shifts.</b><small>pf-pixelscript · 400</small></span><span class="face"><b style="font-family: fabiola-script; font-weight: 400; font-style: normal;">shifts.</b><small>fabiola-script · 400</small></span><span class="face"><b style="font-family: darka; font-weight: 400; font-style: normal;">shifts.</b><small>darka · 400</small></span><span class="face"><b style="font-family: casserole-script; font-weight: 400; font-style: normal;">shifts.</b><small>casserole-script · 400</small></span><span class="face"><b style="font-family: fayte; font-weight: 400; font-style: normal;">shifts.</b><small>fayte · 400</small></span><span class="face"><b style="font-family: redaction-50; font-weight: 400; font-style: italic;">shifts.</b><small>redaction-50 · 400 italic</small></span><span class="face"><b style="font-family: louvette-pixel; font-weight: 300; font-style: normal;">shifts.</b><small>louvette-pixel · 300</small></span></div>
+    <div class="adobe-buttons"><button id="adobeMix" type="button">REMIX VERIFIED ADOBE FONTS</button><button id="adobeRescan" type="button">RECHECK FONT LOADING</button><a class="adobe-url" href="https://use.typekit.net/uts1rvt.css" target="_blank" rel="noopener">VIEW KIT STYLESHEET</a><button id="copyKitReport" type="button">COPY FONT REPORT</button></div>
+    <details><summary>Can't see your fonts? Add a CSS family manually</summary>
+      <p>Only use exact CSS family names from <a class="adobe-url" href="https://use.typekit.net/uts1rvt.css" target="_blank" rel="noopener">your kit stylesheet</a>. Manually added fonts are tested before being offered in selectors. Adobe can only serve styles published in this kit.</p>
+      <div class="adobe-manual"><input id="adobeFamily" type="text" placeholder="Exact CSS family name" aria-label="Adobe font CSS family name"><input id="adobeWeight" type="number" value="400" min="100" max="1000" step="100" aria-label="Adobe font weight"><select id="adobeStyle" aria-label="Adobe font style"><option value="normal">Regular</option><option value="italic">Italic</option></select><button id="adobeAdd" type="button">ADD FONT</button></div>
+      <p id="adobeManualResult" aria-live="polite" style="margin:7px 0 0"></p>
+    </details>
+    <details id="kitPasteSection"><summary>MY WEB PROJECT: READ EXACT FONT FAMILY NAMES</summary>
+      <p>Adobe Fonts lists exact <strong>font-family</strong>, <strong>font-weight</strong> and <strong>font-style</strong> values under Edit Web Project. If automatic discovery fails, copy those CSS details or the contents of <a class="adobe-url" href="https://use.typekit.net/uts1rvt.css" target="_blank" rel="noopener">the linked stylesheet</a> and paste here. The kit itself stays linked through Adobe; this only reads the names. No font files are downloaded or copied.</p>
+      <textarea class="kit-paste" id="kitCSSPaste" placeholder="Paste CSS from your Adobe Web Project, e.g. @font-face { font-family: &quot;adobe-family-name&quot;; font-weight: 400; font-style: normal; }"></textarea>
+      <button type="button" id="readKitCSS">DETECT FAMILIES FROM PASTED CSS</button>
+      <p id="kitPasteResult" aria-live="polite"></p>
+    </details>
+    <details><summary>VIEW CONNECTION DETAILS</summary>
+      <p>The report distinguishes the project stylesheet loading, Adobe font faces registered in the browser, and Adobe font files actually loaded. This is the information needed if the kit doesn't display correctly.</p>
+      <pre class="kit-diagnostic" id="kitDiagnostic">ADOBE WEB PROJECT: uts1rvt
+STYLESHEET: https://use.typekit.net/uts1rvt.css
+ADOBE FONTS IN BROWSER: Adobe font declarations present
+DECLARED WEB FAMILIES: 8
+LOADED ADOBE FACES: 8
+CONFIRMED EIGHT STYLES: 8/8
+  PF Pixelscript Regular =&gt; pf-pixelscript 400 normal
+  Redaction 50 Italic =&gt; redaction-50 400 italic
+  Sloop ScriptBoldOne =&gt; sloop-script-one 700 normal
+  Fabiola Script =&gt; fabiola-script 400 normal
+  Casserole Script =&gt; casserole-script 400 normal
+  Darka Regular =&gt; darka 400 normal
+  LouvettePixel Light =&gt; louvette-pixel 300 normal
+  Fayte Regular =&gt; fayte 400 normal
+ADOBE LETTERS IN shifts.: 3/6
+DECLARED FACES:
+  sloop-script-one | weight 700 | style normal | status loaded
+  pf-pixelscript | weight 400 | style normal | status loaded
+  fabiola-script | weight 400 | style normal | status loaded
+  darka | weight 400 | style normal | status loaded
+  casserole-script | weight 400 | style normal | status loaded
+  fayte | weight 400 | style normal | status loaded
+  redaction-50 | weight 400 | style italic | status loaded
+  louvette-pixel | weight 300 | style normal | status loaded
+WILD SELECTIONS:
+  1. s → ADOBE · sloop-script-one · 700
+  2. h → KEEP · Helvetica Bold
+  3. i → KEEP · Helvetica Bold
+  4. f → ADOBE · redaction-50 · 400 italic
+  5. t → KEEP · Helvetica Bold
+  6. s → ADOBE · fayte · 400</pre>
+    </details>
+  </section>
+  <div class="section-head"><h2>Build the WILD version</h2><p>Choose uppercase or lowercase glyphs while keeping Helvetica anchors. V11 automatically centers each glyph’s visible ink to its reference character. RISE ↑ moves the chosen letter up (negative values move it down); RESET returns to automatic alignment. No glyph stretching.</p></div>
+  <div class="composer" id="letterControls"><div class="slot"><div class="slot-top"><span>01 / w</span><span class="glyph">w</span></div>
+        <select class="font-select" aria-label="Choose font for w position 1"><option value="helvetica">KEEP · Helvetica Bold</option><option value="adobe-pending">Waiting for Adobe kit…</option><option value="local">Installed / local font…</option><option value="adobe-sloop-script-one-700-normal">ADOBE · sloop-script-one · 700 ✓</option><option value="adobe-pf-pixelscript-400-normal">ADOBE · pf-pixelscript · 400 ✓</option><option value="adobe-fabiola-script-400-normal">ADOBE · fabiola-script · 400 ✓</option><option value="adobe-darka-400-normal">ADOBE · darka · 400 ✓</option><option value="adobe-casserole-script-400-normal">ADOBE · casserole-script · 400 ✓</option><option value="adobe-fayte-400-normal">ADOBE · fayte · 400 ✓</option><option value="adobe-redaction-50-400-italic">ADOBE · redaction-50 · 400 italic ✓</option><option value="adobe-louvette-pixel-300-normal">ADOBE · louvette-pixel · 300 ✓</option></select>
+        <select class="case-select" aria-label="Glyph case for w position 1"><option value="upper">UPPERCASE glyph ↓</option><option value="lower">lowercase glyph</option></select>
+        <input class="local-input" id="local-0" aria-label="Installed font family for w position 1" placeholder="Exact installed font name">
+        <div class="pair-row"><label for="size-0">SIZE %</label><input id="size-0" class="size-field" type="number" min="75" max="120" step="1" value="100" aria-label="Optical size percent for w letter 1"></div>
+        <div class="pair-row"><label for="kern-0">KERN ↔</label><input id="kern-0" class="kern-field" type="number" min="-35" max="35" step="1" value="0" aria-label="Extra kerning after w letter 1"></div>
+        <div class="pair-row rise-row"><label for="rise-0">RISE ↑</label><input id="rise-0" class="rise-field" type="number" min="-160" max="160" step="5" value="0" aria-label="Vertical nudge for w letter 1; positive moves it up"><button type="button" class="reset-rise" title="Restore automatic vertical alignment for this letter">RESET</button></div>
+        <div class="fit" id="fit-0">W · auto aligned · ↑15 · 117% width</div></div><div class="slot"><div class="slot-top"><span>02 / o</span><span class="glyph">o</span></div>
+        <select class="font-select" aria-label="Choose font for o position 2"><option value="helvetica">KEEP · Helvetica Bold</option><option value="adobe-pending">Waiting for Adobe kit…</option><option value="local">Installed / local font…</option><option value="adobe-sloop-script-one-700-normal">ADOBE · sloop-script-one · 700 ✓</option><option value="adobe-pf-pixelscript-400-normal">ADOBE · pf-pixelscript · 400 ✓</option><option value="adobe-fabiola-script-400-normal">ADOBE · fabiola-script · 400 ✓</option><option value="adobe-darka-400-normal">ADOBE · darka · 400 ✓</option><option value="adobe-casserole-script-400-normal">ADOBE · casserole-script · 400 ✓</option><option value="adobe-fayte-400-normal">ADOBE · fayte · 400 ✓</option><option value="adobe-redaction-50-400-italic">ADOBE · redaction-50 · 400 italic ✓</option><option value="adobe-louvette-pixel-300-normal">ADOBE · louvette-pixel · 300 ✓</option></select>
+        <select class="case-select" aria-label="Glyph case for o position 2"><option value="upper">UPPERCASE glyph ↓</option><option value="lower">lowercase glyph</option></select>
+        <input class="local-input" id="local-1" aria-label="Installed font family for o position 2" placeholder="Exact installed font name">
+        <div class="pair-row"><label for="size-1">SIZE %</label><input id="size-1" class="size-field" type="number" min="75" max="120" step="1" value="100" aria-label="Optical size percent for o letter 2"></div>
+        <div class="pair-row"><label for="kern-1">KERN ↔</label><input id="kern-1" class="kern-field" type="number" min="-35" max="35" step="1" value="0" aria-label="Extra kerning after o letter 2"></div>
+        <div class="pair-row rise-row"><label for="rise-1">RISE ↑</label><input id="rise-1" class="rise-field" type="number" min="-160" max="160" step="5" value="0" aria-label="Vertical nudge for o letter 2; positive moves it up"><button type="button" class="reset-rise" title="Restore automatic vertical alignment for this letter">RESET</button></div>
+        <div class="fit" id="fit-1">O · auto aligned · vertical 0 · 91% width</div></div><div class="slot"><div class="slot-top"><span>03 / r</span><span class="glyph">r</span></div>
+        <select class="font-select" aria-label="Choose font for r position 3"><option value="helvetica">KEEP · Helvetica Bold</option><option value="adobe-pending">Waiting for Adobe kit…</option><option value="local">Installed / local font…</option><option value="adobe-sloop-script-one-700-normal">ADOBE · sloop-script-one · 700 ✓</option><option value="adobe-pf-pixelscript-400-normal">ADOBE · pf-pixelscript · 400 ✓</option><option value="adobe-fabiola-script-400-normal">ADOBE · fabiola-script · 400 ✓</option><option value="adobe-darka-400-normal">ADOBE · darka · 400 ✓</option><option value="adobe-casserole-script-400-normal">ADOBE · casserole-script · 400 ✓</option><option value="adobe-fayte-400-normal">ADOBE · fayte · 400 ✓</option><option value="adobe-redaction-50-400-italic">ADOBE · redaction-50 · 400 italic ✓</option><option value="adobe-louvette-pixel-300-normal">ADOBE · louvette-pixel · 300 ✓</option></select>
+        <select class="case-select" aria-label="Glyph case for r position 3"><option value="upper">UPPERCASE glyph ↓</option><option value="lower">lowercase glyph</option></select>
+        <input class="local-input" id="local-2" aria-label="Installed font family for r position 3" placeholder="Exact installed font name">
+        <div class="pair-row"><label for="size-2">SIZE %</label><input id="size-2" class="size-field" type="number" min="75" max="120" step="1" value="100" aria-label="Optical size percent for r letter 3"></div>
+        <div class="pair-row"><label for="kern-2">KERN ↔</label><input id="kern-2" class="kern-field" type="number" min="-35" max="35" step="1" value="0" aria-label="Extra kerning after r letter 3"></div>
+        <div class="pair-row rise-row"><label for="rise-2">RISE ↑</label><input id="rise-2" class="rise-field" type="number" min="-160" max="160" step="5" value="0" aria-label="Vertical nudge for r letter 3; positive moves it up"><button type="button" class="reset-rise" title="Restore automatic vertical alignment for this letter">RESET</button></div>
+        <div class="fit" id="fit-2">r · auto aligned · vertical 0 · 140% width</div></div><div class="slot"><div class="slot-top"><span>04 / k</span><span class="glyph">k</span></div>
+        <select class="font-select" aria-label="Choose font for k position 4"><option value="helvetica">KEEP · Helvetica Bold</option><option value="adobe-pending">Waiting for Adobe kit…</option><option value="local">Installed / local font…</option><option value="adobe-sloop-script-one-700-normal">ADOBE · sloop-script-one · 700 ✓</option><option value="adobe-pf-pixelscript-400-normal">ADOBE · pf-pixelscript · 400 ✓</option><option value="adobe-fabiola-script-400-normal">ADOBE · fabiola-script · 400 ✓</option><option value="adobe-darka-400-normal">ADOBE · darka · 400 ✓</option><option value="adobe-casserole-script-400-normal">ADOBE · casserole-script · 400 ✓</option><option value="adobe-fayte-400-normal">ADOBE · fayte · 400 ✓</option><option value="adobe-redaction-50-400-italic">ADOBE · redaction-50 · 400 italic ✓</option><option value="adobe-louvette-pixel-300-normal">ADOBE · louvette-pixel · 300 ✓</option></select>
+        <select class="case-select" aria-label="Glyph case for k position 4"><option value="upper">UPPERCASE glyph ↓</option><option value="lower">lowercase glyph</option></select>
+        <input class="local-input" id="local-3" aria-label="Installed font family for k position 4" placeholder="Exact installed font name">
+        <div class="pair-row"><label for="size-3">SIZE %</label><input id="size-3" class="size-field" type="number" min="75" max="120" step="1" value="100" aria-label="Optical size percent for k letter 4"></div>
+        <div class="pair-row"><label for="kern-3">KERN ↔</label><input id="kern-3" class="kern-field" type="number" min="-35" max="35" step="1" value="0" disabled="" title="Final letter" aria-label="Extra kerning after k letter 4"></div>
+        <div class="pair-row rise-row"><label for="rise-3">RISE ↑</label><input id="rise-3" class="rise-field" type="number" min="-160" max="160" step="5" value="0" aria-label="Vertical nudge for k letter 4; positive moves it up"><button type="button" class="reset-rise" title="Restore automatic vertical alignment for this letter">RESET</button></div>
+        <div class="fit" id="fit-3">k · auto aligned · vertical 0 · 119% width</div></div></div>
+  <details class="myfonts">
+    <summary>USE YOUR OWN FONTS (OPTIONAL)</summary>
+    <p>Adobe Web Project fonts are listed above only after successful verification. To test a font that is activated on your Mac but not in the web project, use <strong>Installed / local font</strong> in a selector. You can also import files you are licensed to use. Nothing is uploaded.</p>
+    <input type="file" id="importFonts" accept=".otf,.ttf,.woff,.woff2" multiple="" aria-label="Load your licensed local font files">
+    <div class="import-status" id="importStatus">No fonts imported.</div>
+  </details>
+  <div class="compare" aria-label="Static comparison of normalized word outlines">
+    <div class="compare-card"><span class="label">NORMAL / HELVETICA BOLD</span><canvas id="baseCompare" width="1600" height="435"></canvas></div>
+    <div class="compare-card"><span class="label">WILD / MIXED CASE · TIGHT KERNING · HELVETICA ANCHORS</span><canvas id="wildCompare" width="1600" height="435"></canvas></div>
+  </div>
+  <div class="tech"><span class="chip">LIVE ADOBE + HELVETICA GLYPHS</span><span class="chip">UPPERCASE TO LOWERCASE HEIGHT</span><span class="chip">LETTER-STAGGERED GROWTH</span><span class="chip">ROUND / FLUID INK CONTOURS</span><span class="chip">ONE SHARED ORGANIC BLOB</span><span class="chip">LIVE SVG TEXT AT ENDPOINTS</span><span class="chip">GPU MORPH · FRAME CACHE FALLBACK</span></div>
+  <p class="bottom"><strong>Standalone typography experiment — not a website revision.</strong> The normal word uses lowercase Helvetica Bold on Macs (Arial Bold fallback elsewhere). WILD presets mix <em>your eight Adobe font styles with intentionally unchanged Helvetica letters</em>. Letterforms remain editable SVG text. Per-letter case, optical height, vertical rise, and kerning are adjustable; all glyph scaling is uniform. The rounded, letter-led organic ink transition is GPU-driven where available; the actual glyph contours remain sharp and editable at readable endpoints. <span class="note" id="fontStatus">8/8 requested Adobe styles verified; missing faces are flagged. Selected glyphs stay live and fitted to the original word.</span></p>
+</main>
+<script>window.__MC_SAVED_STATE__={"version":2,"word":"work","fonts":[{"id":"adobe-darka-400-normal","name":"ADOBE · darka · 400","family":"\"darka\"","weight":400,"style":"normal","localFamily":""},{"id":"adobe-redaction-50-400-italic","name":"ADOBE · redaction-50 · 400 italic","family":"\"redaction-50\"","weight":400,"style":"italic","localFamily":""},{"id":"adobe-louvette-pixel-300-normal","name":"ADOBE · louvette-pixel · 300","family":"\"louvette-pixel\"","weight":300,"style":"normal","localFamily":""},{"id":"adobe-redaction-50-400-italic","name":"ADOBE · redaction-50 · 400 italic","family":"\"redaction-50\"","weight":400,"style":"italic","localFamily":""}],"cases":["upper","upper","lower","lower"],"sizes":[118,89,85,98],"kerns":[-4,-12,-28,0],"rises":[15,0,0,0],"effect":{"speed":0.95,"ink":17,"roundness":85,"growth":90,"spacing":18}};</script><script>
+(() => {
+  'use strict';
+  const W=1600,H=435, BASE_PX=238;
+  let WORD='shifts.';
+  let CHARACTERS=['s','h','i','f','t','s'];
+  const wordLetters=()=>WORD.replace(/[.]$/,'').split('');
+  const hasDot=()=>WORD.endsWith('.');
+  // The catalogue identities and CSS family mappings below come from a newly published Adobe Fonts kit.
+  // The actual CSS font-family is resolved from document.fonts in the browser;
+  // never treat a catalog name or an expected slug as proof of a loaded font.
+  const REQUESTED_STYLES=[
+    {key:'pf',label:'PF Pixelscript Regular',postscript:'PFPixelscript-Regular',aliases:['pf-pixelscript','pf pixelscript','pfpixelscript'],weight:400,style:'normal'},
+    {key:'redaction',label:'Redaction 50 Italic',postscript:'Redaction50-Italic',aliases:['redaction-50','redaction 50','redaction50'],weight:400,style:'italic'},
+    {key:'sloop',label:'Sloop ScriptBoldOne',postscript:'Sloop-ScriptBoldOne',aliases:['sloop-script-one','sloop-script','sloop script','sloop'],weight:700,style:'normal'},
+    {key:'fabiola',label:'Fabiola Script',postscript:'Fabiola-Script',aliases:['fabiola','fabiola-script'],weight:400,style:'normal'},
+    {key:'casserole',label:'Casserole Script',postscript:'Casserole-Script',aliases:['casserole','casserole-script'],weight:400,style:'normal'},
+    {key:'darka',label:'Darka Regular',postscript:'Darka-Regular',aliases:['darka'],weight:400,style:'normal'},
+    {key:'louvette',label:'LouvettePixel Light',postscript:'LouvettePixel-Light',aliases:['louvette-pixel','louvettepixel','louvette pixel'],weight:300,style:'normal'},
+    {key:'fayte',label:'Fayte Regular',postscript:'Fayte-Regular',aliases:['fayte'],weight:400,style:'normal'}
+  ];
+  // Each preset retains recognizable Helvetica anchors. "UPPER" applies
+  // the uppercase Adobe glyph but measures/scales it to the corresponding
+  // lowercase reference letter's actual ink height.
+  const COMPOSITIONS={
+    balanced:[
+      {key:'sloop',case:'upper',size:96,kern:-4},
+      {key:'helvetica',case:'lower',size:100,kern:-1},
+      {key:'helvetica',case:'lower',size:100,kern:-5},
+      {key:'redaction',case:'upper',size:100,kern:0},
+      {key:'helvetica',case:'lower',size:100,kern:-6},
+      {key:'fayte',case:'upper',size:98,kern:0}
+    ],
+    expressive:[
+      {key:'fabiola',case:'upper',size:95,kern:-8},
+      {key:'helvetica',case:'lower',size:100,kern:0},
+      {key:'pf',case:'upper',size:97,kern:-3},
+      {key:'helvetica',case:'lower',size:100,kern:-4},
+      {key:'darka',case:'upper',size:95,kern:0},
+      {key:'helvetica',case:'lower',size:100,kern:0}
+    ],
+    graphic:[
+      {key:'helvetica',case:'lower',size:100,kern:0},
+      {key:'darka',case:'upper',size:100,kern:-5},
+      {key:'helvetica',case:'lower',size:100,kern:0},
+      {key:'casserole',case:'upper',size:94,kern:-6},
+      {key:'helvetica',case:'lower',size:100,kern:0},
+      {key:'sloop',case:'upper',size:92,kern:0}
+    ]
+  };
+  const PRESETS={balanced:[],expressive:[],graphic:[]};
+  const DEFAULTS=['adobe-pending','helvetica','helvetica','adobe-pending','helvetica','adobe-pending'];
+  const NORMAL={family:'Helvetica,"Helvetica Neue",Arial,sans-serif',weight:700,style:'normal',ink:0,name:'Helvetica Bold'};
+  const OPTIONS=[
+    {id:'helvetica',name:'KEEP · Helvetica Bold',family:NORMAL.family,style:'normal',weight:700,ink:0,anchor:true},
+    {id:'adobe-pending',name:'Waiting for Adobe kit…',family:NORMAL.family,style:'normal',weight:700,ink:0,pending:true},
+    {id:'local',name:'Installed / local font…',family:'Arial,sans-serif',style:'normal',weight:700,ink:0}
+  ];
+  const config=DEFAULTS.slice();
+  const glyphCases=['upper','lower','lower','upper','lower','upper'];
+  const opticalSizes=[96,100,100,100,100,98];
+  const letterKerns=[-4,-1,-5,0,-6,0];
+  // Additional *optical* vertical adjustment in unscaled design pixels.
+  // Positive moves the selected glyph UP. Zero means automatic ink-center alignment.
+  const letterRises=[0,0,0,0,0,0];
+  let currentPreset='balanced';
+  const localFamily=Array(6).fill('');
+  const uploadedFonts=[];
+  const adobeOptions=[];
+  const KNOWN_GOOGLE=new Set();
+  let autoApplied=false,adobeLoading=false,manualOverride=false,verifiedAdobe=[];
+  let adobeRetryScheduled=false;
+  const el=id=>document.getElementById(id);
+  const controls=el('letterControls'), stage=el('morph'), baseCompare=el('baseCompare'),wildCompare=el('wildCompare');
+  const normalLive=el('normalLive'),wildLive=el('wildLive');
+  const slotGrid=el('slotGrid');
+  const svgNS='http://www.w3.org/2000/svg';
+  const inkAmount=()=>Number(el('ink').value);
+  const roundAmount=()=>Number(el('roundness').value)/100;
+  const growthAmount=()=>Number(el('growth').value)/100;
+  let glyphCenters=[.20,.32,.44,.57,.69,.81];
+  const sixCenters=()=>Array.from({length:6},(_,i)=>glyphCenters[Math.round((i/5)*Math.max(0,glyphCenters.length-1))]??.5);
+  const ctxMeasure=document.createElement('canvas').getContext('2d');
+  const canvases={normal:document.createElement('canvas'),wild:document.createElement('canvas')};
+  const canvCtx={};
+  for(const key of Object.keys(canvases)){canvases[key].width=W;canvases[key].height=H;canvCtx[key]=canvases[key].getContext('2d',{willReadFrequently:true});}
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const fontString=(f,px)=>`${f.style} ${f.weight} ${px}px ${f.family}`;
+  const metric=(str,f,px)=>{ctxMeasure.font=fontString(f,px);return ctxMeasure.measureText(str)};
+  let hasGL=false,gl,program,textures=[],positionBuffer,locations;
+  let fbctx=null, fbCanvas=null, fbctxSmall=null, fbFrames=[], fbVersion=0, fbReady=false, fbImage=null;
+  let elapsed=0,lastTime=0,playing=false,dirty=true,ready=false;
+  let inViewport=false,rafActive=false,rafId=0,hasStarted=false;
+  const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+  let benchmarkAt=0,frameCount=0,performanceFPS=0;
+
+  function fillControls(){
+    controls.innerHTML='';
+    CHARACTERS.forEach((c,i)=>{
+      const box=document.createElement('div');box.className='slot';
+      box.innerHTML=`<div class="slot-top"><span>0${i+1} / ${c}</span><span class="glyph">${c}</span></div>
+        <select class="font-select" aria-label="Choose font for ${c} position ${i+1}"></select>
+        <select class="case-select" aria-label="Glyph case for ${c} position ${i+1}"><option value="upper">UPPERCASE glyph ↓</option><option value="lower">lowercase glyph</option></select>
+        <input class="local-input" id="local-${i}" aria-label="Installed font family for ${c} position ${i+1}" placeholder="Exact installed font name">
+        <div class="pair-row"><label for="size-${i}">SIZE %</label><input id="size-${i}" class="size-field" type="number" min="75" max="120" step="1" value="100" aria-label="Optical size percent for ${c} letter ${i+1}"></div>
+        <div class="pair-row"><label for="kern-${i}">KERN ↔</label><input id="kern-${i}" class="kern-field" type="number" min="-35" max="35" step="1" value="0" ${i===CHARACTERS.length-1?'disabled title="Final letter"':''} aria-label="Extra kerning after ${c} letter ${i+1}"></div>
+        <div class="pair-row rise-row"><label for="rise-${i}">RISE ↑</label><input id="rise-${i}" class="rise-field" type="number" min="-160" max="160" step="5" value="0" aria-label="Vertical nudge for ${c} letter ${i+1}; positive moves it up"><button type="button" class="reset-rise" title="Restore automatic vertical alignment for this letter">RESET</button></div>
+        <div class="fit" id="fit-${i}">Measuring...</div>`;
+      const select=box.querySelector('.font-select');
+      for(const font of OPTIONS){const opt=document.createElement('option');opt.value=font.id;opt.textContent=font.name;select.appendChild(opt)}
+      const local=box.querySelector('.local-input');
+      local.value=localFamily[i];
+      local.addEventListener('input',()=>{localFamily[i]=local.value;currentPreset='custom';manualOverride=true;updatePresets();clearTimeout(local._fitTimer);local._fitTimer=setTimeout(()=>{renderSources();elapsed=0},250)});
+      const updateLocal=()=>local.classList.toggle('shown',select.value==='local');
+      select.value=config[i];updateLocal();
+      select.addEventListener('change',()=>{config[i]=select.value;letterRises[i]=0;box.querySelector('.rise-field').value='0';updateLocal();currentPreset='custom';manualOverride=true;updatePresets();renderSources();describeAdobeUsed();elapsed=0});
+      const caseSelect=box.querySelector('.case-select');caseSelect.value=glyphCases[i];
+      caseSelect.addEventListener('change',()=>{glyphCases[i]=caseSelect.value;letterRises[i]=0;box.querySelector('.rise-field').value='0';currentPreset='custom';manualOverride=true;updatePresets();renderSources();elapsed=0});
+      const size=box.querySelector('.size-field'),kern=box.querySelector('.kern-field');
+      size.value=opticalSizes[i];kern.value=letterKerns[i];
+      size.addEventListener('change',()=>{opticalSizes[i]=clamp(Number(size.value)||100,75,120);size.value=opticalSizes[i];currentPreset='custom';manualOverride=true;updatePresets();renderSources();elapsed=0});
+      kern.addEventListener('change',()=>{letterKerns[i]=clamp(Number(kern.value)||0,-35,35);kern.value=letterKerns[i];currentPreset='custom';manualOverride=true;updatePresets();renderSources();elapsed=0});
+      const rise=box.querySelector('.rise-field');rise.value=letterRises[i];
+      const updateRise=()=>{letterRises[i]=clamp(Number(rise.value)||0,-160,160);rise.value=letterRises[i];currentPreset='custom';manualOverride=true;updatePresets();renderSources();elapsed=0};
+      rise.addEventListener('change',updateRise);
+      box.querySelector('.reset-rise').addEventListener('click',()=>{rise.value=0;updateRise()});
+      controls.appendChild(box);
+    });
+  }
+  // FontFaceSet exposes @font-face entries from Adobe's linked CSS without
+  // copying or inspecting the cross-origin stylesheet. Verification below
+  // deliberately checks that Adobe font data actually loaded; merely naming
+  // a family in CSS is not sufficient.
+  const cleanName=s=>String(s||'').trim().replace(/^['"]|['"]$/g,'');
+  const safeWeight=w=>{
+    const v=String(w||'400').toLowerCase();
+    if(v==='normal')return 400;if(v==='bold')return 700;
+    const numbers=v.match(/[0-9]+/g);if(numbers&&numbers.length>1){const a=Number(numbers[0]),b=Number(numbers[1]);return clamp(Math.round(((a+b)/2)/100)*100,100,900)}
+    const n=parseInt(v,10);return Number.isFinite(n)?clamp(n,100,1000):400;
+  };
+  function addAdobeOption(family,weight=400,style='normal',source='detected'){
+    const actual=cleanName(family);if(!actual)return null;
+    const ital=String(style).toLowerCase().includes('italic')?'italic':'normal';
+    const wt=safeWeight(weight),id='adobe-'+actual.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+wt+'-'+ital;
+    const exists=OPTIONS.find(o=>o.id===id);if(exists){if(source==='detected')exists.source='detected';return exists;}
+    const f={id,name:'ADOBE · '+actual+' · '+wt+(ital==='italic'?' italic':''),family:JSON.stringify(actual),rawFamily:actual,style:ital,weight:wt,ink:0,source,verified:false};
+    OPTIONS.push(f);adobeOptions.push(f);
+    for(const select of controls.querySelectorAll('.font-select')){
+      const opt=document.createElement('option');opt.value=f.id;opt.textContent=f.name+' (loading)';opt.disabled=true;select.appendChild(opt);
+    }
+    return f;
+  }
+  let adobeLastCount=0;
+  const tryLoad=async (f)=>{
+    // FontFaceSet.load() returns [] for an unregistered family; check() alone
+    // can return true when no real font matches, so it is never enough.
+    const matches=[...document.fonts].filter(ff=>cleanName(ff.family).toLowerCase()===f.rawFamily.toLowerCase());
+    if(!matches.length)return false;
+    try{
+      const loaded=await Promise.race([
+        document.fonts.load(`${f.style} ${f.weight} 82px ${JSON.stringify(f.rawFamily)}`,WORD),
+        new Promise((_,reject)=>setTimeout(()=>reject(Error('Timed out')),6500))
+      ]);
+      return loaded.some(ff=>cleanName(ff.family).toLowerCase()===f.rawFamily.toLowerCase() && ff.status==='loaded');
+    }catch(e){return false}
+  };
+  const allAvailable=()=>adobeOptions.filter(f=>f.verified);
+  function setAdobeSelectStates(){
+    for(const select of controls.querySelectorAll('.font-select')){
+      for(const opt of select.options){
+        const f=adobeOptions.find(o=>o.id===opt.value);
+        if(!f)continue;
+        opt.disabled=!f.verified;
+        opt.textContent=f.name+(f.verified?' ✓':' · NOT LOADED');
+      }
+    }
+  }
+  function describeAdobeUsed(){
+    const ids=config.map(id=>OPTIONS.find(f=>f.id===id));
+    const good=ids.filter(f=>f?.verified).length;
+    el('adobeAudit').innerHTML='WILD letters currently using verified Adobe fonts: <strong>'+good+' / '+CHARACTERS.length+'</strong>. '+
+      (good===CHARACTERS.length ? 'All letters are Adobe. For stronger readability, try keeping some Helvetica.' :
+      'Helvetica anchors are intentional; only selected Adobe styles count toward the total.');
+  }
+  const normalizedName=(x)=>cleanName(x).toLowerCase().replace(/[^a-z0-9]/g,'');
+  function matchedAdobeFace(request){
+    const aliases=request.aliases.map(normalizedName);
+    const matches=allAvailable().filter(face=>aliases.includes(normalizedName(face.rawFamily)));
+    if(!matches.length)return null;
+    // The italic bit is important for Redaction 50; never choose upright instead.
+    const correctStyle=matches.filter(face=>face.style===request.style);
+    if(!correctStyle.length)return null;
+    correctStyle.sort((a,b)=>Math.abs(a.weight-request.weight)-Math.abs(b.weight-request.weight));
+    // Some Adobe families publish nonstandard numeric weight values (e.g. 430).
+    // Accept only the expected nearby style so we don't claim a wrong variant.
+    if(Math.abs(correctStyle[0].weight-request.weight)>160)return null;
+    return correctStyle[0];
+  }
+  function requestedStatus(){
+    return REQUESTED_STYLES.map(style=>({...style,face:matchedAdobeFace(style)}));
+  }
+  function displayRequestedStyles(){
+    const list=el('requestedFontList');list.replaceChildren();
+    for(const x of requestedStatus()){
+      const row=document.createElement('div');row.className='requested-face'+(x.face?' ok':'');
+      const block=document.createElement('div'),nm=document.createElement('strong'),dt=document.createElement('small'),badge=document.createElement('em');
+      nm.textContent=x.label;
+      dt.textContent=x.face?('CSS: '+x.face.rawFamily+' · '+x.face.weight+' '+x.face.style):('NOT LOADED · expected '+x.style+' '+x.weight);
+      badge.textContent=x.face?'LOADED':'MISSING';
+      block.append(nm,dt);row.append(block,badge);list.appendChild(row);
+    }
+  }
+  function layoutForWord(kind='balanced'){
+    const layout=COMPOSITIONS[kind]||COMPOSITIONS.balanced;
+    return CHARACTERS.map((_,i)=>({...layout[Math.round((i/Math.max(1,CHARACTERS.length-1))*(layout.length-1))]}));
+  }
+  function adobeArrangement(kind='balanced'){
+    const layout=layoutForWord(kind);
+    return layout.map(item=>{
+      if(item.key==='helvetica')return 'helvetica';
+      const entry=REQUESTED_STYLES.find(s=>s.key===item.key);
+      const face=entry?matchedAdobeFace(entry):null;
+      return face?face.id:'adobe-pending';
+    });
+  }
+  function applyAdobePreset(name='balanced',fromAuto=false){
+    const layout=layoutForWord(name);
+    const ids=adobeArrangement(name);
+    config.splice(0,config.length,...ids);
+    layout.forEach((item,i)=>{glyphCases[i]=item.case;opticalSizes[i]=item.size;letterKerns[i]=item.kern;letterRises[i]=0});
+    currentPreset=name;updatePresets();
+    [...controls.querySelectorAll('.font-select')].forEach((select,i)=>{
+      select.value=config[i];el('local-'+i).classList.remove('shown');
+      const card=select.closest('.slot');card.querySelector('.case-select').value=glyphCases[i];
+      card.querySelector('.size-field').value=opticalSizes[i];card.querySelector('.kern-field').value=letterKerns[i];card.querySelector('.rise-field').value=letterRises[i];
+    });
+    autoApplied=true;
+    if(!fromAuto)manualOverride=true;
+    describeAdobeUsed();
+    if(ready){renderSources();elapsed=0}
+    return true;
+  }
+  const formatKitReport=()=>{
+    const faces=[...document.fonts].filter(face=>!KNOWN_GOOGLE.has(cleanName(face.family))&&!cleanName(face.family).startsWith('userfont'));
+    const link=el('adobeKitCSS');
+    const status=faces.length?'Adobe font declarations present':'No Adobe font declarations found (not proof of a working connection)';
+    const types=[...new Set(faces.map(face=>cleanName(face.family)))];
+    const lines=[
+      'ADOBE WEB PROJECT: uts1rvt',
+      'STYLESHEET: https://use.typekit.net/uts1rvt.css',
+      'ADOBE FONTS IN BROWSER: '+status,
+      'DECLARED WEB FAMILIES: '+types.length,
+      'LOADED ADOBE FACES: '+allAvailable().length,
+      'CONFIRMED EIGHT STYLES: '+requestedStatus().filter(x=>x.face).length+'/8',
+      ...requestedStatus().map(x=>'  '+x.label+' => '+(x.face?`${x.face.rawFamily} ${x.face.weight} ${x.face.style}`:'NOT LOADED')),
+      'ADOBE LETTERS IN '+WORD+': '+config.filter(id=>OPTIONS.find(f=>f.id===id)?.verified).length+'/'+CHARACTERS.length,
+      'DECLARED FACES:',
+      ...faces.map(f=>`  ${cleanName(f.family)} | weight ${f.weight} | style ${f.style} | status ${f.status}`),
+      'WILD SELECTIONS:',
+      ...config.map((id,i)=>`  ${i+1}. ${CHARACTERS[i]} → ${OPTIONS.find(x=>x.id===id)?.name||id}`)
+    ];
+    return lines.join('\n');
+  };
+  const syncKitReport=()=>{const p=el('kitDiagnostic');if(p)p.textContent=formatKitReport()};
+  function readProjectCssNames(css){
+    // Read only CSS descriptors. The actual font files ALWAYS come from Adobe's embed.
+    // Supports full kit CSS and copied Adobe Web Project CSS declaration snippets.
+    const blocks=[...css.matchAll(/@font-face\s*\{([^}]*)\}/gi)].map(m=>m[1]);
+    const all=blocks.length?blocks:[...css.matchAll(/font-family\s*:\s*(?:['"][^'"]+['"]|[^;\n]+)\s*;/gi)].map((m,i,a)=>css.slice(m.index,(a[i+1]?.index)||css.length));
+    let count=0;
+    for(const block of all){
+      const fam=/font-family\s*:\s*(['"])(.*?)\1\s*(?:;|$)/i.exec(block)||/font-family\s*:\s*([^;,}\n]+)/i.exec(block);
+      if(!fam)continue;
+      let family=fam[2]||fam[1];if(!family)continue;
+      family=family.trim().replace(/^['"]|['"]$/g,'');
+      if(!family||/^(serif|sans-serif|monospace|inherit|system-ui)$/i.test(family))continue;
+      const weight=/font-weight\s*:\s*([^;}\n]+)/i.exec(block)?.[1]?.trim()||'400';
+      const style=/font-style\s*:\s*([^;}\n]+)/i.exec(block)?.[1]?.trim()||'normal';
+      if(addAdobeOption(family,weight,style,'css-declaration'))count++;
+    }
+    return count;
+  }
+  let scanning=null;
+  async function scanAdobeFonts(){
+    if(scanning)return scanning;
+    scanning=(async()=>{
+      adobeLoading=true;
+      const kitLink=el('adobeKitCSS');
+      const hasCSS=!!kitLink.sheet;
+      const faces=[...document.fonts].filter(ff=>{
+        const family=cleanName(ff.family);
+        return family && !KNOWN_GOOGLE.has(family) && !family.startsWith('userfont');
+      });
+      for(const face of faces)addAdobeOption(face.family,face.weight,face.style,'detected');
+      await Promise.all(adobeOptions.map(async f=>{f.verified=await tryLoad(f)}));
+      verifiedAdobe=allAvailable();setAdobeSelectStates();displayRequestedStyles();
+      const box=el('adobeFaces');box.replaceChildren();
+      for(const f of verifiedAdobe){
+        const chip=document.createElement('span');chip.className='face';
+        const label=document.createElement('small');label.textContent=f.rawFamily+' · '+f.weight+(f.style==='italic'?' italic':'');
+        const sample=document.createElement('b');sample.textContent=WORD;
+        sample.style.fontFamily=JSON.stringify(f.rawFamily);sample.style.fontWeight=f.weight;sample.style.fontStyle=f.style;
+        chip.append(sample,label);box.appendChild(chip);
+      }
+      const status=el('adobeStatus');status.classList.remove('good','bad');
+      const tag=el('adobeTag');
+      const families=new Set(verifiedAdobe.map(f=>f.rawFamily));
+      const targetLoaded=requestedStatus().filter(f=>f.face).length;
+      if(targetLoaded){
+        status.classList.add('good');
+        const missing=requestedStatus().filter(x=>!x.face).map(x=>x.label);
+        status.textContent=targetLoaded+'/8 OF YOUR REQUESTED STYLES VERIFIED FROM ADOBE.'+(missing.length?' Missing: '+missing.join(', ')+'.':' All selected styles are available.');
+        tag.textContent='KIT uts1rvt · '+targetLoaded+'/8 LOADED';
+        el('adobeMix').disabled=false;
+        if(!manualOverride)applyAdobePreset(currentPreset==='custom'?'balanced':currentPreset,true);
+        if(ready)renderSources();
+      }else{
+        status.classList.add('bad');
+        status.textContent='NONE OF YOUR EIGHT FONTS LOADED: Adobe kit uts1rvt did not load in this browser. Check network access and whether remote stylesheets are blocked. Check the requested style list below, then VIEW KIT STYLESHEET.';
+        tag.textContent='KIT uts1rvt · NOT LOADED';
+        el('adobeMix').disabled=true;
+        box.textContent='No matching verified Adobe faces; generic fonts are not being presented as Adobe.';
+      }
+      describeAdobeUsed();adobeLoading=false;syncKitReport();
+      return verifiedAdobe.length;
+    })();
+    try{return await scanning}finally{scanning=null}
+  }
+  function liveGlyph(parent,char,f,px,x,y,transform){
+    const t=document.createElementNS(svgNS,'text');
+    t.textContent=char;
+    t.setAttribute('x',x);t.setAttribute('y',y);
+    t.style.fontFamily=f.family;t.style.fontSize=px+'px';t.style.fontWeight=f.weight;t.style.fontStyle=f.style;
+    t.setAttribute('text-anchor','start');t.setAttribute('dominant-baseline','alphabetic');
+    if(transform)t.setAttribute('transform',transform);
+    if(f.ink){t.setAttribute('stroke','#f7f3ea');t.setAttribute('stroke-width',f.ink*px/140);t.setAttribute('stroke-linejoin','round')}
+    parent.appendChild(t);
+  }
+  function updatePresets(){
+    for(const button of el('presetBar').querySelectorAll('button[data-preset]'))button.classList.toggle('active',button.dataset.preset===currentPreset);
+  }
+  function createSources(){
+    const main=CHARACTERS.map((c,i)=>({char:c,i}));
+    if(hasDot())main.push({char:'.',i:CHARACTERS.length-1,dot:true});
+    const nr=canvCtx.normal,wr=canvCtx.wild;
+    nr.clearRect(0,0,W,H);wr.clearRect(0,0,W,H);
+    normalLive.replaceChildren();wildLive.replaceChildren();slotGrid.replaceChildren();
+    nr.fillStyle=wr.fillStyle='#f7f3ea';nr.textAlign=wr.textAlign='left';
+    const baseTracking=-5.0, text=main.map(o=>o.char).join('');
+    const rawWidth=metric(text,NORMAL,BASE_PX).width+baseTracking*(main.length-1);
+    const refFit=clamp(1200/Math.max(1,rawWidth),.78,1.30);
+    const refSize=BASE_PX*refFit, tracking=baseTracking*refFit;
+    const baseWidth=metric(text,NORMAL,refSize).width+tracking*(main.length-1);
+    const x0=(W-baseWidth)/2, baseline=H*.72;
+    const base=[];let prefix='';
+    for(let j=0;j<main.length;j++){
+      const obj=main[j], m=metric(obj.char,NORMAL,refSize);
+      prefix+=obj.char;
+      const start=x0+metric(prefix,NORMAL,refSize).width-m.width+j*tracking;
+      base.push({...obj,m,drawX:start,inkLeft:start-m.actualBoundingBoxLeft,inkRight:start+m.actualBoundingBoxRight,inkW:m.actualBoundingBoxLeft+m.actualBoundingBoxRight});
+      nr.save();nr.font=fontString(NORMAL,refSize);nr.textBaseline='alphabetic';nr.fillText(obj.char,start,baseline);nr.restore();
+      liveGlyph(normalLive,obj.char,NORMAL,refSize,start,baseline);
+    }
+    glyphCenters=base.filter(g=>!g.dot).map(g=>clamp((g.inkLeft+g.inkRight)/2/W,.03,.97));
+    for(const b of base.filter(g=>!g.dot)){
+      const guide=document.createElement('div');guide.className='slot-guide';guide.style.left=(b.inkLeft/W*100)+'%';slotGrid.appendChild(guide);
+    }
+    // Wild letterforms can use capital GLYPHS but are fitted to the visible
+    // ink height of their reference lowercase character. No independent X/Y
+    // scaling is allowed. Helvetica anchors remain exactly the normal glyph.
+    const alternate=[];
+    for(const slot of base){
+      const id=config[slot.i];
+      const alt=slot.dot||id==='helvetica'?NORMAL:id==='local'?{
+        name:localFamily[slot.i]||'Installed font',
+        family:localFamily[slot.i]?JSON.stringify(localFamily[slot.i])+',Arial,sans-serif':'Arial,sans-serif',
+        style:'normal',weight:700,ink:0
+      }:(OPTIONS.find(f=>f.id===id)||OPTIONS[0]);
+      const char=slot.dot||id==='helvetica'?slot.char:(glyphCases[slot.i]==='upper'?slot.char.toUpperCase():slot.char);
+      const desired=slot.m;
+      const targetH=Math.max(3,desired.actualBoundingBoxAscent+desired.actualBoundingBoxDescent);
+      const startM=metric(char,alt,BASE_PX);
+      const originH=Math.max(3,startM.actualBoundingBoxAscent+startM.actualBoundingBoxDescent);
+      const zoom=slot.dot||id==='helvetica'?1:(opticalSizes[slot.i]||100)/100;
+      const fontPx=slot.dot||id==='helvetica'?refSize:clamp(BASE_PX*targetH/originH*zoom,35,440);
+      const m=metric(char,alt,fontPx);
+      const width=Math.max(1,m.actualBoundingBoxLeft+m.actualBoundingBoxRight);
+      // Align ACTUAL visible ink centers. Previously the descender-based
+      // correction moved ornate capital glyphs *downward*, especially S,
+      // even when the glyph already had an oversized lower swash.
+      // Match the alternate glyph's ink-box center to the reference
+      // lowercase glyph's ink-box center, then apply a user rise nudge.
+      const referenceCenter=(desired.actualBoundingBoxDescent-desired.actualBoundingBoxAscent)/2;
+      const wildCenter=(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2;
+      const autoBaselineShift=referenceCenter-wildCenter;
+      const rise=slot.dot?0:letterRises[slot.i];
+      alternate.push({...slot,char,alt,fontPx,altM:m,inkW:width,altBaseline:baseline+autoBaselineShift-rise,autoBaselineShift,rise,isAnchor:id==='helvetica'});
+    }
+    // Natural ink widths + tight optical gaps. Because letters have distinct
+    // outlines, their *ink* may overlap by a small amount without distorting
+    // any actual glyph. Every join can be fine tuned independently.
+    const tighten=Number(el('spacing')?.value||18);
+    // Read real ink contours row-by-row. This is true shape-aware kerning,
+    // unlike bounding-box-only spacing: one flourish can tuck into empty
+    // space beside another letter without its visible strokes colliding.
+    const contourCanvas=document.createElement('canvas');
+    const contourCtx=contourCanvas.getContext('2d',{willReadFrequently:true});
+    function sampleInkRows(g){
+      const pad=16, width=Math.ceil(g.inkW)+pad*2;
+      contourCanvas.width=width;contourCanvas.height=H;
+      contourCtx.clearRect(0,0,width,H);
+      contourCtx.font=fontString(g.alt,g.fontPx);
+      contourCtx.textBaseline='alphabetic';contourCtx.fillStyle='#fff';
+      contourCtx.fillText(g.char,pad+g.altM.actualBoundingBoxLeft,g.altBaseline);
+      const image=contourCtx.getImageData(0,0,width,H).data;
+      const left=new Float32Array(H),right=new Float32Array(H);
+      left.fill(Infinity);right.fill(-Infinity);
+      for(let y=0;y<H;y++){
+        for(let x=0;x<width;x++){
+          const a=image[(y*width+x)*4+3];
+          if(a>110){const value=x-pad;
+            if(value<left[y])left[y]=value;
+            if(value>right[y])right[y]=value;}
+        }
+      }
+      return {left,right};
+    }
+    const contours=alternate.map(sampleInkRows);
+    function collisionMinGap(prevIndex,idx,clearance=2){
+      let required=-Infinity;
+      const prev=contours[prevIndex],next=contours[idx];
+      for(let y=0;y<H;y++){
+        if(!Number.isFinite(prev.right[y])||!Number.isFinite(next.left[y]))continue;
+        required=Math.max(required,prev.right[y]-alternate[prevIndex].inkW-next.left[y]+clearance);
+      }
+      return Number.isFinite(required)?required:-999;
+    }
+    const advances=[];const gaps=[];let nextX=0;
+    for(let j=0;j<alternate.length;j++){
+      const obj=alternate[j];
+      if(j){
+        const prev=alternate[j-1];
+        const refGap=base[j].inkLeft-base[j-1].inkRight;
+        const userKern=letterKerns[j-1]||0;
+        let targetGap=refGap - tighten + userKern;
+        const maxOverlap=Math.min(prev.inkW,obj.inkW)*(obj.dot?.30:.22);
+        const gap=Math.max(clamp(targetGap,-maxOverlap,obj.dot?20:24),collisionMinGap(j-1,j));
+        gaps.push(gap);
+        nextX+=gap;
+      }
+      advances.push(nextX);nextX+=obj.inkW;
+    }
+    const naturalW=nextX;
+    const refInkW=base.at(-1).inkRight-base[0].inkLeft;
+    // Fit the entire expressive word *uniformly*. Never stretch individual
+    // letterforms horizontally; reject overly broad letters if they cannot
+    // live comfortably in the reference footprint.
+    const desiredScale=refInkW/Math.max(1,naturalW);
+    const wordScale=Math.min((W-120)/Math.max(1,naturalW),clamp(desiredScale,.55,1.16));
+    const originX=(W-naturalW*wordScale)/2;
+    const top=Math.min(...alternate.map(g=>g.altBaseline-g.altM.actualBoundingBoxAscent));
+    const bottom=Math.max(...alternate.map(g=>g.altBaseline+g.altM.actualBoundingBoxDescent));
+    const baseTop=Math.min(...base.map(g=>baseline-g.m.actualBoundingBoxAscent));
+    const baseBottom=Math.max(...base.map(g=>baseline+g.m.actualBoundingBoxDescent));
+    const centerOffset=clamp((baseTop+baseBottom)/2-(baseline+(((top+bottom)/2)-baseline)*wordScale),-refSize*.09,refSize*.09);
+    const fits=Array.from({length:CHARACTERS.length},()=>({horizontal:1,vertical:1,global:wordScale}));
+    for(let j=0;j<alternate.length;j++){
+      const g=alternate[j];
+      const fSize=g.fontPx*wordScale;
+      const left=originX+advances[j]*wordScale;
+      const textX=left+g.altM.actualBoundingBoxLeft*wordScale;
+      const textY=baseline+(g.altBaseline-baseline)*wordScale+centerOffset;
+      wr.save();wr.font=fontString(g.alt,fSize);wr.textBaseline='alphabetic';wr.lineJoin='round';wr.miterLimit=1.4;
+      if(g.alt.ink){wr.strokeStyle='#f7f3ea';wr.lineWidth=g.alt.ink*fSize/140;wr.strokeText(g.char,textX,textY)}
+      wr.fillText(g.char,textX,textY);wr.restore();
+      liveGlyph(wildLive,g.char,g.alt,fSize,textX,textY);
+      if(!g.dot){
+        const reference=Math.max(1,g.m.actualBoundingBoxLeft+g.m.actualBoundingBoxRight);
+        fits[g.i]={horizontal:(g.inkW*wordScale)/reference,vertical:fSize/refSize,global:wordScale,font:g.alt.name||'Adobe',glyph:g.char,anchor:g.isAnchor};
+      }
+    }
+    window.__MCLayoutDebug={naturalW,refInkW,wordScale,wordWidth:naturalW*wordScale,referenceWidth:refInkW,actualGlyphWidths:alternate.map(g=>g.inkW),gaps,letterCases:alternate.map(g=>g.char),autoBaselineShifts:alternate.map(g=>g.autoBaselineShift),rises:alternate.map(g=>g.rise),anchors:alternate.filter(g=>g.isAnchor).length,centerOffset};
+    return fits;
+  }
+
+  // Two-pass Euclidean chamfer distance transform. Run only when the user
+  // changes a font, never during the animation.
+  function distance(mask,target){
+    const v=new Float32Array(W*H),INF=3000;
+    for(let i=0;i<v.length;i++)v[i]=mask[i]===target?0:INF;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const i=y*W+x;let d=v[i];
+      if(x)d=Math.min(d,v[i-1]+1);
+      if(y){d=Math.min(d,v[i-W]+1);if(x)d=Math.min(d,v[i-W-1]+1.41421);if(x<W-1)d=Math.min(d,v[i-W+1]+1.41421)}v[i]=d;
+    }
+    for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){
+      const i=y*W+x;let d=v[i];
+      if(x<W-1)d=Math.min(d,v[i+1]+1);
+      if(y<H-1){d=Math.min(d,v[i+W]+1);if(x)d=Math.min(d,v[i+W-1]+1.41421);if(x<W-1)d=Math.min(d,v[i+W+1]+1.41421)}v[i]=d;
+    }return v;
+  }
+  // Precompute both original and gently blurred signed-distance outlines.
+  // Rounded outlines exist ONLY during the in-between ink phase; the actual
+  // normal/wild glyphs never lose their native detail or sharpness.
+  function signedTexture(canvas){
+    const clean=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data;
+    const blurCanvas=document.createElement('canvas');blurCanvas.width=W;blurCanvas.height=H;
+    const bctx=blurCanvas.getContext('2d',{willReadFrequently:true});
+    bctx.filter='blur(11px)';bctx.drawImage(canvas,0,0);bctx.filter='none';
+    const softened=bctx.getImageData(0,0,W,H).data;
+    function signed(pixels,cutoff){
+      const mask=new Uint8Array(W*H);
+      for(let i=0;i<mask.length;i++)mask[i]=pixels[4*i+3]>cutoff?1:0;
+      const outside=distance(mask,1),inside=distance(mask,0);
+      const sdf=new Uint8Array(mask.length);
+      for(let i=0;i<mask.length;i++)sdf[i]=clamp(Math.round(128+(mask[i]?-inside[i]:outside[i])*1.9),1,254);
+      return sdf;
+    }
+    const sharp=signed(clean,80),round=signed(softened,108);
+    const rgba=new Uint8Array(W*H*4);
+    for(let i=0,j=0;i<sharp.length;i++,j+=4){
+      rgba[j]=sharp[i];rgba[j+1]=round[i];rgba[j+2]=128;rgba[j+3]=255;
+    }
+    return rgba;
+  }
+  const vshader=`attribute vec2 a;varying vec2 uv;void main(){uv=(a+1.)*.5;gl_Position=vec4(a,0.,1.);}`;
+  // GPU: no per-frame SVG filter work. Both typefaces use the same final
+  // ink silhouette; each letter's growth has its own timing and small local
+  // contour movement. The shape is exactly continuous at both endpoints.
+  const fshader=`precision highp float;
+    varying vec2 uv;
+    uniform sampler2D ntex,wtex;
+    uniform float p,ink,growth,roundness;
+    uniform vec3 centersA,centersB;
+    float ease(float t){t=clamp(t,0.,1.);return t*t*(3.-2.*t);}
+    float smin(float a,float b,float k){
+      float h=clamp(.5+.5*(b-a)/k,0.,1.);
+      return mix(b,a,h)-k*h*(1.-h);
+    }
+    float delayAt(vec2 pos,bool entering){
+      float x=pos.x;
+      float sum=.0001,weight=.0001;
+      float a=exp(-pow((x-centersA.x)*14.,2.));sum+=a*(entering?.020:.205);weight+=a;
+      a=exp(-pow((x-centersA.y)*14.,2.));sum+=a*(entering?.300:.065);weight+=a;
+      a=exp(-pow((x-centersA.z)*14.,2.));sum+=a*(entering?.085:.285);weight+=a;
+      a=exp(-pow((x-centersB.x)*14.,2.));sum+=a*(entering?.330:.025);weight+=a;
+      a=exp(-pow((x-centersB.y)*14.,2.));sum+=a*(entering?.170:.260);weight+=a;
+      a=exp(-pow((x-centersB.z)*14.,2.));sum+=a*(entering?.045:.120);weight+=a;
+      float vertical=.078*sin(pos.y*15.+pos.x*17.)+.052*cos(pos.y*27.-pos.x*29.);
+      return clamp(growth*(sum/weight+vertical),0.,.49);
+    }
+    void main(){
+      vec2 pos=vec2(uv.x,1.-uv.y);
+      vec4 ns=texture2D(ntex,pos),ws=texture2D(wtex,pos);
+      // Morph ONLY: transition between the native distance field and its
+      // Gaussian-rounded equivalent. This rounds corners without blurring type.
+      float bloom=pow(max(0.,sin(3.14159265*p)),.80);
+      float rounded=roundness*bloom;
+      float n=(mix(ns.r,ns.g,rounded)*255.-128.)/1.9;
+      float w=(mix(ws.r,ws.g,rounded)*255.-128.)/1.9;
+      // Smooth union creates liquid joins where different glyphs approach.
+      // It meets at one identical shape regardless of transition direction.
+      float k=3.+20.*roundness;
+      float terrain=3.1*sin(pos.x*27.+pos.y*11.+.5*sin(pos.y*15.))
+                   +1.9*cos(pos.x*42.-pos.y*25.)
+                   +1.1*sin(pos.x*74.+pos.y*47.);
+      float shared=smin(n,w,k)-ink+terrain*growth;
+      bool entering=p<.5;
+      float part=entering?p*2.:(p-.5)*2.;
+      float delay=delayAt(pos,entering);
+      float phase=ease((part-delay)/(1.-delay));
+      // Soft-edged local swelling moves through different glyph regions,
+      // instead of inflating every outline equally in a centered pulse.
+      float swelling=(6.3*sin(pos.x*41.+pos.y*15.+3.4*part)
+                     +4.2*cos(pos.x*61.-pos.y*21.-2.2*part)
+                     +2.1*sin(pos.x*89.+pos.y*49.+1.6*part))
+                      *growth*sin(3.14159265*phase);
+      float d=entering?mix(n,shared,phase):mix(shared,w,phase);
+      d-=swelling;
+      float edge=.65+.40*rounded;
+      float opacity=1.-smoothstep(-edge,edge,d);
+      gl_FragColor=vec4(.970,.957,.923,opacity);
+    }`;
+  function shader(kind,code){const sh=gl.createShader(kind);gl.shaderSource(sh,code);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+  function setupGL(){
+    gl=stage.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true,depth:false,stencil:false});
+    if(!gl){fbctx=stage.getContext('2d',{alpha:true});return false}
+    try{
+      program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vshader));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fshader));gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);positionBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,positionBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+      const attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+      locations={p:gl.getUniformLocation(program,'p'),ink:gl.getUniformLocation(program,'ink'),growth:gl.getUniformLocation(program,'growth'),roundness:gl.getUniformLocation(program,'roundness'),centersA:gl.getUniformLocation(program,'centersA'),centersB:gl.getUniformLocation(program,'centersB'),resolution:gl.getUniformLocation(program,'resolution')};
+      textures=[gl.createTexture(),gl.createTexture()];
+      for(let i=0;i<2;i++){
+        gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      }
+      gl.uniform1i(gl.getUniformLocation(program,'ntex'),0);gl.uniform1i(gl.getUniformLocation(program,'wtex'),1);
+      gl.uniform2f(locations.resolution,W,H);
+      gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.disable(gl.BLEND);
+      return true;
+    }catch(err){console.warn('GPU effect unavailable; switching to precomputed 2D frames',err);fbctx=stage.getContext('2d',{alpha:true});return false}
+  }
+  function renderSources(){
+    try{
+      const fits=createSources();
+      for(let i=0;i<CHARACTERS.length;i++){
+        const txt=el(`fit-${i}`);const fx=fits[i];const sq=Math.round(fx.horizontal*100);
+        const rise=letterRises[i];
+        txt.textContent=`${fx.anchor?'Helvetica anchor':fx.glyph+' · auto aligned'} · ${rise>0?'↑'+rise:rise<0?'↓'+(-rise):'vertical 0'} · ${sq}% width`;
+        txt.classList.toggle('warn',sq<70||sq>150);
+      }
+      baseCompare.getContext('2d').clearRect(0,0,W,H);baseCompare.getContext('2d').drawImage(canvases.normal,0,0);
+      wildCompare.getContext('2d').clearRect(0,0,W,H);wildCompare.getContext('2d').drawImage(canvases.wild,0,0);
+      if(hasGL){
+        [canvases.normal,canvases.wild].forEach((src,i)=>{
+          gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,signedTexture(src));
+        });
+        ready=true;renderFrame(0);
+      } else {
+        ready=true; prepareFallbackFrames();
+      }
+      el('fontStatus').textContent=requestedStatus().filter(x=>x.face).length
+        ? requestedStatus().filter(x=>x.face).length+'/8 requested Adobe styles verified; missing faces are flagged. Selected glyphs stay live and fitted to the original word.'
+        : 'YOUR ADOBE STYLES ARE NOT VERIFIED. The temporary base-text placeholders are NOT your requested fonts.';
+    }catch(e){console.error(e);el('fontStatus').textContent='Font rendering error: '+e.message}
+  }
+
+  // Software fallback: precompute individually distinct ink frames once per
+  // font change, then play them with requestAnimationFrame. This avoids the
+  // expensive live SVG filter even if WebGL has been disabled in Chrome.
+  function prepareFallbackFrames(){
+    if(!fbctx)return;
+    const job=++fbVersion;
+    // Keep the previous playable frames visible while a new setting is cached.
+    // The old implementation cleared the preview and showed the base font.
+    const hadFrames=fbReady&&fbFrames.length>0;
+    if(!hadFrames){fbReady=false;fbFrames=[];fbctx.clearRect(0,0,W,H);fbctx.drawImage(canvases.normal,0,0)}
+    el('phase-label').textContent=hadFrames?'REFINING ROUNDED INK':'PREPARING ROUNDED INK';
+    const rw=960,rh=261,num=130,N=rw*rh;
+    fbCanvas=document.createElement('canvas');fbCanvas.width=rw;fbCanvas.height=rh;
+    fbctxSmall=fbCanvas.getContext('2d',{willReadFrequently:true});
+    fbImage=fbctxSmall.createImageData(rw,rh);
+    function lowMask(source,softened=false){
+      const temp=document.createElement('canvas');temp.width=rw;temp.height=rh;
+      const tc=temp.getContext('2d',{willReadFrequently:true});
+      if(softened)tc.filter='blur(6.6px)';
+      tc.drawImage(source,0,0,rw,rh);tc.filter='none';
+      const pixels=tc.getImageData(0,0,rw,rh).data;
+      const m=new Uint8Array(N);
+      for(let i=0;i<N;i++)m[i]=pixels[i*4+3]>(softened?108:80)?1:0;
+      return m;
+    }
+    function dt(mask,value){
+      const a=new Float32Array(N),INF=600;
+      for(let i=0;i<N;i++)a[i]=mask[i]===value?0:INF;
+      for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){
+        const k=y*rw+x;let v=a[k];
+        if(x)v=Math.min(v,a[k-1]+1);
+        if(y){v=Math.min(v,a[k-rw]+1);if(x)v=Math.min(v,a[k-rw-1]+1.414);if(x<rw-1)v=Math.min(v,a[k-rw+1]+1.414)}a[k]=v;
+      }
+      for(let y=rh-1;y>=0;y--)for(let x=rw-1;x>=0;x--){
+        const k=y*rw+x;let v=a[k];
+        if(x<rw-1)v=Math.min(v,a[k+1]+1);
+        if(y<rh-1){v=Math.min(v,a[k+rw]+1);if(x)v=Math.min(v,a[k+rw-1]+1.414);if(x<rw-1)v=Math.min(v,a[k+rw+1]+1.414)}a[k]=v;
+      }return a;
+    }
+    function signed(src,softened=false){
+      const m=lowMask(src,softened),outside=dt(m,1),inside=dt(m,0),d=new Float32Array(N);
+      for(let i=0;i<N;i++)d[i]=m[i]?-inside[i]:outside[i];return d;
+    }
+    const n=signed(canvases.normal),w=signed(canvases.wild);
+    const nr=signed(canvases.normal,true),wr=signed(canvases.wild,true);
+    const shared=new Float32Array(N),leadIn=new Float32Array(N),leadOut=new Float32Array(N);
+    const turbulenceA=new Float32Array(N),turbulenceB=new Float32Array(N);
+    const g=growthAmount();
+    const centers=sixCenters();
+    const enter=[.020,.300,.085,.330,.170,.045];
+    const exit=[.205,.065,.285,.025,.260,.120];
+    for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){
+      const k=y*rw+x,xx=x/rw,yy=y/rh;
+      const xxF=xx,yyF=yy;
+      let weightedIn=0,weightedOut=0,total=.0001;
+      for(let i=0;i<6;i++){
+        const z=(xxF-centers[i])*14,wt=Math.exp(-z*z);
+        total+=wt;weightedIn+=wt*enter[i];weightedOut+=wt*exit[i];
+      }
+      const v=.064*Math.sin(yyF*17+xxF*15.7)+.041*Math.cos(yyF*29-xxF*32);
+      leadIn[k]=clamp(g*(weightedIn/total+v),0,.49);
+      leadOut[k]=clamp(g*(weightedOut/total+v),0,.49);
+      const terrain=3.1*Math.sin(xxF*27+yyF*11+.5*Math.sin(yyF*15))
+                   +1.9*Math.cos(xxF*42-yyF*25)+1.1*Math.sin(xxF*74+yyF*47);
+      // Keep the same shared rounded union in BOTH animation directions.
+      const v1=nr[k],v2=wr[k],smoothK=(3+20*roundAmount())*.60;
+      const h=clamp(.5+.5*(v2-v1)/smoothK,0,1);
+      shared[k]=((v2*(1-h)+v1*h)-smoothK*h*(1-h))-inkAmount()*.60+terrain*.60*g;
+      turbulenceA[k]=xxF*49+yyF*22;
+      turbulenceB[k]=xxF*27-yyF*41;
+    }
+    let index=0;
+    const newFrames=[];
+    function nextChunk(){
+      if(job!==fbVersion)return;
+      const count=Math.min(num,index+8);
+      for(;index<count;index++){
+        const p=index/(num-1),isEntering=p<.5,part=isEntering?p*2:(p-.5)*2;
+        const softness=.75+.38*Math.sin(Math.PI*p);
+        const roundBlend=roundAmount()*Math.pow(Math.max(0,Math.sin(Math.PI*p)),.80);
+        const rgba=new Uint8ClampedArray(N*4);
+        for(let k=0,j=0;k<N;k++,j+=4){
+          const delay=isEntering?leadIn[k]:leadOut[k];
+          const phase=ease((part-delay)/(1-delay));
+          const ripple=(3.8*Math.sin(turbulenceA[k]+2.5*part)
+                       +2.5*Math.cos(turbulenceB[k]-1.8*part))
+                       *g*Math.sin(Math.PI*phase);
+          const nn=n[k]+(nr[k]-n[k])*roundBlend;
+          const ww=w[k]+(wr[k]-w[k])*roundBlend;
+          const d=(isEntering?nn+(shared[k]-nn)*phase:shared[k]+(ww-shared[k])*phase)-ripple;
+          const v=clamp((d+softness)/(softness*2),0,1);
+          const t=v*v*(3-2*v);
+          rgba[j]=247;rgba[j+1]=244;rgba[j+2]=235;rgba[j+3]=Math.round(255*(1-t));
+        }
+        newFrames.push(rgba);
+      }
+      if(index<num){
+        el('phase-label').textContent='BUILDING FRAME '+index+' / '+num;
+        setTimeout(nextChunk,0);
+      }else{
+        fbFrames=newFrames;fbReady=true;
+        el('phase-label').textContent=timeline(elapsed).label;
+        if(!playing)renderFrame(timeline(elapsed).p);
+      }
+    }
+    setTimeout(nextChunk,0);
+  }
+  const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+
+  // One-way editorial reveal: Normal → Wild, then keep the live Wild text.
+  const HOLD=1.15,DURATION=4.3;
+  const speed=()=>Number(el('rate').value);
+  function timeline(seconds){
+    const t=Math.max(0,seconds);
+    if(t<HOLD)return {p:0,label:'NORMAL'};
+    if(t<HOLD+DURATION)return {p:(t-HOLD)/DURATION,label:'SHIFTING → WILD'};
+    return {p:1,label:'WILD · HELD',done:true};
+  }
+  function renderFrame(p){
+    if(!ready)return;
+    const nOpacity=clamp((.034-p)/.034,0,1),wOpacity=clamp((p-.966)/.034,0,1);
+    normalLive.style.opacity=nOpacity;
+    wildLive.style.opacity=wOpacity;
+    stage.style.opacity=1-Math.max(nOpacity,wOpacity);
+    // Source words remain real, selectable text; only in-between ink is rasterized.
+
+    if(!hasGL){
+      if(fbctx){
+        fbctx.clearRect(0,0,W,H);
+        if(fbReady && fbFrames.length){
+          const idx=Math.max(0,Math.min(fbFrames.length-1,Math.round(clamp(p,0,1)*(fbFrames.length-1))));
+          fbImage.data.set(fbFrames[idx]);fbctxSmall.putImageData(fbImage,0,0);
+          fbctx.imageSmoothingEnabled=true;fbctx.drawImage(fbCanvas,0,0,W,H);
+        }else fbctx.drawImage(canvases.normal,0,0,W,H);
+      }
+      return;
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(program);gl.uniform1f(locations.p,clamp(p,0,1));gl.uniform1f(locations.ink,inkAmount());gl.uniform1f(locations.growth,growthAmount());gl.uniform1f(locations.roundness,roundAmount());gl.uniform3f(locations.centersA,...sixCenters().slice(0,3));gl.uniform3f(locations.centersB,...sixCenters().slice(3,6));
+    gl.drawArrays(gl.TRIANGLES,0,6);
+  }
+  function tick(now){
+    if(!lastTime)lastTime=now;
+    const dt=Math.min(.07,(now-lastTime)/1000);lastTime=now;
+    if(playing){
+      elapsed+=dt*speed();const time=timeline(elapsed);el('phase-label').textContent=time.label;renderFrame(time.p);
+      if(time.done){playing=false;rafActive=false;el('pause').textContent='PLAY';}
+    }
+    if(!benchmarkAt)benchmarkAt=now;
+    frameCount++;
+    if(now-benchmarkAt>1200){performanceFPS=Math.round(frameCount*1000/(now-benchmarkAt));el('fps').textContent=(fbctx&&!fbReady?'preparing':performanceFPS+' fps');benchmarkAt=now;frameCount=0}
+    if(rafActive)rafId=requestAnimationFrame(tick);else rafId=0;
+  }
+  function ensureRAF(){
+    const shouldRun=inViewport&&!motionQuery.matches&&playing;
+    rafActive=shouldRun;
+    if(shouldRun&&!rafId){lastTime=0;rafId=requestAnimationFrame(tick)}
+    if(!shouldRun&&rafId){cancelAnimationFrame(rafId);rafId=0;lastTime=0}
+  }
+  function changeWord(candidate,restore=false){
+    let clean=String(candidate||'').trim().toLowerCase();
+    if(!/^[a-z]{2,10}\.?$/.test(clean)){
+      el('wordFeedback').textContent='Use 2–10 letters, with an optional final period.';
+      return false;
+    }
+    WORD=clean;
+    CHARACTERS=wordLetters();
+    el('wordInput').value=WORD;
+    el('labTitle').textContent=WORD+' — Rounded Living Ink';
+    stage.setAttribute('aria-label','Organic ink morph animation of '+WORD);
+    const n=CHARACTERS.length;
+    const blank=Array.from({length:n},(_,i)=>i%3===0?'adobe-pending':'helvetica');
+    config.splice(0,config.length,...blank);
+    glyphCases.splice(0,glyphCases.length,...Array.from({length:n},(_,i)=>i%3===0?'upper':'lower'));
+    opticalSizes.splice(0,opticalSizes.length,...Array(n).fill(100));
+    letterKerns.splice(0,letterKerns.length,...Array(n).fill(0));
+    letterRises.splice(0,letterRises.length,...Array(n).fill(0));
+    localFamily.splice(0,localFamily.length,...Array(n).fill(''));
+    glyphCenters=Array.from({length:n},(_,i)=>(i+.5)/n);
+    manualOverride=false;autoApplied=false;currentPreset='balanced';
+    fillControls();
+    setAdobeSelectStates();
+    updatePresets();
+    applyAdobePreset('balanced',true);
+    if(!restore){
+      elapsed=0;hasStarted=true;playing=false;el('pause').textContent='PLAY';
+      el('wordFeedback').textContent='Editing '+WORD+' — choose fonts and adjust each letter below.';
+    }
+    describeAdobeUsed();
+    if(ready){renderSources();renderFrame(0);ensureRAF();}
+    return true;
+  }
+  el('wordCreator').addEventListener('submit',event=>{
+    event.preventDefault();
+    changeWord(el('wordInput').value);
+  });
+  fillControls();updatePresets();hasGL=setupGL();
+  el('rate').addEventListener('input',()=>{el('rateText').textContent=speed().toFixed(2)+'×'});
+  el('spacing').addEventListener('input',()=>{el('spacingText').textContent=el('spacing').value+'px';renderSources();if(!playing)renderFrame(timeline(elapsed).p)});
+  el('pause').addEventListener('click',()=>{playing=!playing;el('pause').textContent=playing?'PAUSE':'PLAY';if(!playing)renderFrame(timeline(elapsed).p);ensureRAF()});
+  el('restart').addEventListener('click',()=>{elapsed=0;playing=true;hasStarted=true;el('pause').textContent='PAUSE';renderFrame(0);ensureRAF()});
+  function freezeAt(t){playing=false;elapsed=t;el('pause').textContent='PLAY';renderFrame(timeline(elapsed).p);el('phase-label').textContent=timeline(elapsed).label;ensureRAF()}
+  el('viewNormal').addEventListener('click',()=>freezeAt(.10));
+  el('viewWild').addEventListener('click',()=>freezeAt(HOLD+DURATION+.12));
+  el('guides').addEventListener('click',()=>{const on=slotGrid.classList.toggle('show');el('guides').setAttribute('aria-pressed',String(on))});
+  el('ink').addEventListener('input',()=>{el('inkText').textContent=inkAmount();if(!hasGL)prepareFallbackFrames();if(!playing)renderFrame(timeline(elapsed).p)});
+  el('roundness').addEventListener('input',()=>{el('roundText').textContent=Math.round(roundAmount()*100)+'%';if(hasGL&&!playing)renderFrame(timeline(elapsed).p)});
+  el('roundness').addEventListener('change',()=>{if(!hasGL)prepareFallbackFrames()});
+  el('growth').addEventListener('input',()=>{el('growthText').textContent=Math.round(growthAmount()*100)+'%';if(!hasGL)prepareFallbackFrames();if(!playing)renderFrame(timeline(elapsed).p)});
+  el('adobeRescan').addEventListener('click',()=>scanAdobeFonts());
+  el('readKitCSS').addEventListener('click',async()=>{
+    const css=el('kitCSSPaste').value;
+    if(!css.trim()){el('kitPasteResult').textContent='Paste the CSS details from Adobe Fonts first.';return}
+    const entries=readProjectCssNames(css);
+    await scanAdobeFonts();
+    el('kitPasteResult').textContent=entries+' Adobe style declarations detected. '+allAvailable().length+' verified loaded Adobe faces. If none load, the issue is the kit stylesheet or font network—not a font-name mismatch.';
+  });
+  el('copyKitReport').addEventListener('click',async()=>{
+    const report=formatKitReport();
+    try{await navigator.clipboard.writeText(report);el('copyKitReport').textContent='REPORT COPIED'}
+    catch(e){el('kitPasteSection').open=true;el('kitPasteResult').textContent='Clipboard permission denied. Open CONNECTION DETAILS below and select its report to copy.';el('copyKitReport').textContent='SEE REPORT BELOW';}
+  });
+  el('adobeMix').addEventListener('click',()=>applyAdobePreset('balanced'));
+  el('adobeAdd').addEventListener('click',async()=>{
+    const family=el('adobeFamily').value.trim();
+    if(!family){el('adobeManualResult').textContent='Enter the exact CSS font-family from your Adobe Web Project.';return}
+    const f=addAdobeOption(family,el('adobeWeight').value,el('adobeStyle').value,'manual');
+    const exists=[...document.fonts].some(face=>cleanName(face.family).toLowerCase()===family.toLowerCase());
+    if(!exists){
+      el('adobeManualResult').textContent='NOT VERIFIED: '+family+' is not declared by any loaded @font-face. The published project may not have loaded or this name is different.';
+      return;
+    }
+    await scanAdobeFonts();
+    el('adobeManualResult').textContent=f?.verified
+      ? 'VERIFIED: '+family+' loaded, now available for all '+CHARACTERS.length+' letters.'
+      : 'NOT VERIFIED: '+family+' was declared but its font data could not be loaded. Nothing was substituted.';
+  });
+  el('importFonts').addEventListener('change',async(event)=>{
+    const files=[...event.target.files];if(!files.length)return;
+    el('importStatus').textContent='Importing '+files.length+' font file(s)…';
+    const results=[];
+    for(const file of files){
+      try{
+        const id='userfont'+(uploadedFonts.length+1);
+        const name=file.name.replace(/\.(otf|ttf|woff2?)$/i,'');
+        const url=URL.createObjectURL(file);
+        const face=new FontFace(id,`url("${url}")`,{style:'normal',weight:'400'});
+        await face.load();document.fonts.add(face);
+        uploadedFonts.push({face,url,id,fileName:file.name});
+        const opt={id,name:'MY FONT · '+name,family:'"'+id+'", sans-serif',style:'normal',weight:400,ink:0};
+        OPTIONS.push(opt);
+        for(const select of controls.querySelectorAll('.font-select')){
+          const o=document.createElement('option');o.value=id;o.textContent=opt.name;select.appendChild(o)
+        }
+        results.push(name+' ✓');
+      }catch(err){results.push(file.name+' — could not open: '+err.message)}
+    }
+    el('importStatus').textContent=results.join(' · ');
+    renderSources();
+    event.target.value='';
+  });
+  for(const button of el('presetBar').querySelectorAll('button[data-preset]')){
+    button.addEventListener('click',()=>{
+      const id=button.dataset.preset;
+      if(!PRESETS.hasOwnProperty(id))return;
+      if(!applyAdobePreset(id))el('adobeStatus').textContent='Adobe fonts are not loaded. WILD presets will become available once the kit is verified.';
+    });
+  }
+
+  function portableState(){
+    return {
+      version:2,word:WORD,
+      fonts:config.map((id,i)=>{const f=OPTIONS.find(x=>x.id===id);return {id,name:f?.name||id,family:f?.family||'',weight:f?.weight||400,style:f?.style||'normal',localFamily:localFamily[i]||''}}),
+      cases:glyphCases.slice(),sizes:opticalSizes.slice(),kerns:letterKerns.slice(),rises:letterRises.slice(),
+      effect:{speed:speed(),ink:inkAmount(),roundness:Math.round(roundAmount()*100),growth:Math.round(growthAmount()*100),spacing:Number(el('spacing').value)}
+    };
+  }
+  function applyPortableState(saved){
+    if(!saved||!Array.isArray(saved.fonts))return false;
+    if(saved.word)changeWord(saved.word,true);
+    saved.fonts.slice(0,CHARACTERS.length).forEach((selection,i)=>{
+      localFamily[i]=selection.localFamily||'';
+      if(selection.id==='helvetica'||selection.id==='local')config[i]=selection.id;
+      else{
+        const match=OPTIONS.find(f=>f.family===selection.family&&Number(f.weight)===Number(selection.weight)&&f.style===selection.style);
+        config[i]=match?.id||selection.id||'helvetica';
+      }
+    });
+    if(saved.cases)glyphCases.splice(0,CHARACTERS.length,...saved.cases.slice(0,CHARACTERS.length));
+    if(saved.sizes)opticalSizes.splice(0,CHARACTERS.length,...saved.sizes.slice(0,CHARACTERS.length));
+    if(saved.kerns)letterKerns.splice(0,CHARACTERS.length,...saved.kerns.slice(0,CHARACTERS.length));
+    if(saved.rises)letterRises.splice(0,CHARACTERS.length,...saved.rises.slice(0,CHARACTERS.length));
+    const fx=saved.effect||{};
+    if(fx.speed!=null)el('rate').value=fx.speed;
+    if(fx.ink!=null)el('ink').value=fx.ink;
+    if(fx.roundness!=null)el('roundness').value=fx.roundness;
+    if(fx.growth!=null)el('growth').value=fx.growth;
+    if(fx.spacing!=null)el('spacing').value=fx.spacing;
+    el('rateText').textContent=speed().toFixed(2)+'×';el('inkText').textContent=inkAmount();el('roundText').textContent=Math.round(roundAmount()*100)+'%';el('growthText').textContent=Math.round(growthAmount()*100)+'%';el('spacingText').textContent=el('spacing').value+'px';
+    currentPreset='custom';manualOverride=true;fillControls();updatePresets();return true;
+  }
+  el('copyConfig').addEventListener('click',async()=>{
+    const text=JSON.stringify(portableState(),null,2);
+    try{await navigator.clipboard.writeText(text);el('exportStatus').textContent='Configuration copied. Paste it into your message to Codex.'}
+    catch(e){el('exportStatus').textContent='Clipboard was blocked. Use DOWNLOAD CONFIGURED HTML instead.'}
+  });
+  el('downloadConfigured').addEventListener('click',()=>{
+    const state=portableState(),json=JSON.stringify(state).replace(/</g,'\\u003c');
+    let html='<!doctype html>\n'+document.documentElement.outerHTML;
+    const marker='<script>\n(() => {';
+    html=html.replace(marker,'<script>window.__MC_SAVED_STATE__='+json+';<\/script>'+marker);
+    const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='Modern-Climate-'+WORD.replace(/[^a-z0-9]+/gi,'-')+'-configured.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    el('exportStatus').textContent='Configured HTML downloaded with the current word settings.';
+  });
+
+  // Support automated screenshots for quality assurance and manual frame inspection.
+  window.MCTypeLab={scanAdobeFonts,adobeFonts:()=>adobeOptions.map(x=>({id:x.id,name:x.name,family:x.family,weight:x.weight,style:x.style})),renderAt:function(s){playing=false;elapsed=s;renderFrame(timeline(s).p);return timeline(s)},
+    setWord:(s)=>changeWord(s),
+    getState:()=>({word:WORD,fonts:config.slice(),cases:glyphCases.slice(),sizes:opticalSizes.slice(),kerns:letterKerns.slice(),rises:letterRises.slice(),ready,webgl:hasGL,framesReady:fbReady,frameCount:fbFrames.length,elapsed,fps:performanceFPS,preset:currentPreset,asymmetry:growthAmount(),roundness:roundAmount(),centers:glyphCenters.slice(),verifiedAdobe:allAvailable().length,adobeApplied:config.filter(id=>OPTIONS.find(f=>f.id===id)?.verified).length}),
+    getSources:()=>({normal:canvases.normal.toDataURL('image/png'),wild:canvases.wild.toDataURL('image/png')}),
+    setLetter:(i,opts)=>{if(i<0||i>=CHARACTERS.length)return;const box=controls.children[i];if(opts.font){config[i]=opts.font;box.querySelector('.font-select').value=config[i]}if(opts.case){glyphCases[i]=opts.case;box.querySelector('.case-select').value=opts.case}if(opts.size){opticalSizes[i]=opts.size;box.querySelector('.size-field').value=opts.size}if(opts.kern!==undefined){letterKerns[i]=opts.kern;box.querySelector('.kern-field').value=opts.kern}if(opts.rise!==undefined){letterRises[i]=opts.rise;box.querySelector('.rise-field').value=opts.rise}manualOverride=true;currentPreset='custom';updatePresets();renderSources();describeAdobeUsed()},
+    setPreset:(name)=>{el('presetBar').querySelector('[data-preset="'+name+'"]').click()},
+    getRequestedFonts:()=>requestedStatus().map(x=>({label:x.label,key:x.key,loaded:!!x.face,cssFamily:x.face?.rawFamily,weight:x.face?.weight,style:x.face?.style})),
+    getAdobeReport:()=>({kitCSS:!!el('adobeKitCSS').sheet,report:formatKitReport(),declared:[...document.fonts].map(f=>({family:f.family,weight:f.weight,style:f.style,status:f.status})),verified:allAvailable().map(f=>({family:f.rawFamily,weight:f.weight,style:f.style})),selected:config.slice()})};
+  const run=async()=>{
+    // Register load/error listeners BEFORE awaiting any font requests.
+    const link=el('adobeKitCSS');
+    link.addEventListener('load',()=>scanAdobeFonts());
+    link.addEventListener('error',()=>{
+      if(!allAvailable().length){
+        el('adobeStatus').textContent='Adobe kit stylesheet failed to load; no Adobe fonts are being used.';
+        el('adobeTag').textContent='KIT uts1rvt · LOAD FAILED';
+      }
+    });
+    // Only request the NORMAL base; WILD uses nothing but verified Adobe faces.
+    await Promise.race([document.fonts.load(fontString(NORMAL,80)).catch(()=>[]),new Promise(r=>setTimeout(r,3200))]);
+    await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]);
+    await scanAdobeFonts();
+    if(window.__MC_SAVED_STATE__)applyPortableState(window.__MC_SAVED_STATE__);
+    renderSources();
+    const observer=new IntersectionObserver(entries=>{
+      inViewport=entries[0].isIntersecting&&entries[0].intersectionRatio>=.20;
+      if(inViewport&&!hasStarted&&!motionQuery.matches){hasStarted=true;playing=true;el('pause').textContent='PAUSE'}
+      ensureRAF();
+    },{threshold:[0,.20,1]});
+    observer.observe(el('stageViewport'));
+    if(motionQuery.matches){elapsed=HOLD+DURATION;playing=false;renderFrame(1);el('phase-label').textContent='WILD · REDUCED MOTION';el('pause').textContent='PLAY'}
+    if(document.fonts?.addEventListener){
+      let timer;
+      document.fonts.addEventListener('loadingdone',()=>{
+        clearTimeout(timer);
+        timer=setTimeout(()=>{if(!scanning)scanAdobeFonts()},450);
+      });
+    }
+  };
+  run();
+})();
+</script>
+
+</body></html>
