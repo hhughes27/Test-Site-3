@@ -6920,3 +6920,16 @@ body.mc-static-header.menu-open .global-menu{transition:opacity .2s ease,transfo
   .momentum-section .momentum-heading>div:not(.section-label){grid-column:1 / -1!important;margin-left:calc((100% - 176px) / 6 + 32px)!important}
   .people-section.mc-people-placeholder .people-head{width:100%!important;column-gap:16px!important;grid-template-columns:calc((100% - 176px) / 6 + 16px) max-content minmax(10rem,1fr)!important}
 }
+
+/* Find what matters: one rectangular text block. The lead's three lines set the measure
+   and the body paragraph wraps to that same width. */
+@media (min-width:1000px){
+  body .belief .belief-copy{width:fit-content!important;max-width:100%!important}
+  body .belief .belief-copy .belief-lead .manifesto-line{display:block!important;white-space:nowrap!important}
+  body .belief .belief-copy .belief-lead .manifesto-line+.manifesto-line::before{content:none!important}
+  body .belief .belief-copy .belief-body{contain:inline-size;text-wrap:pretty}
+}
+
+/* Footer anvil lands larger; cracks start at the anvil's base, not the bottom of its box. */
+body #mc-footer-secret ~ #mc-secret-faller.mc-flight-active .mc-secret-impact,
+body #mc-secret-faller.mc-flight-active .mc-secret-impact{top:calc(64% - 4px)!important;width:clamp(120px,15vw,260px)!important}
