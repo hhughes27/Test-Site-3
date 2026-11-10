@@ -34,11 +34,12 @@ function redraw(){
  const extraY=27*timeNudge+rebound;
  const roofT=smooth((p-.04)/.48);
  const fallT=smooth((p-.52)/.44);
- const size=lerp(start.size,start.finalSize,roofT);
+ // Grows to roof size, then keeps growing a lot as it falls so it lands big.
+ const size=p<=.52?lerp(start.size,start.finalSize,roofT):lerp(start.finalSize,start.landSize,smooth((p-.52)/.40));
  // The MC falls down the viewport rather than snapping upward to another instance.
  const br=building.getBoundingClientRect();
  const roofY=clamp(br.top+br.height*.17,vh*.25,vh*.56);
- const groundY=clamp(br.top+br.height*.917-start.finalSize*.32,vh*.69,vh*.92);
+ const groundY=clamp(br.top+br.height*.917-start.landSize*.32,vh*.62,vh*.92);
  const introY=start.y+extraY-Math.min(dist,vh*.62);
  const y=p<=.52?lerp(introY,roofY,roofT):lerp(roofY,groundY,fallT);
  const ready=document.body.classList.contains('falling-logo-3d-ready');
@@ -66,7 +67,7 @@ function redraw(){
   '--mc-grid-clip':((1-smooth((p-.04)/.60))*100).toFixed(2)+'%',
   '--mc-impact-opacity':impactReveal.toFixed(4),
   '--mc-impact-scale':(.82+.18*impactReveal).toFixed(4),
-  '--mc-impact-y':(groundY+start.finalSize*.51).toFixed(2)+'px'});
+  '--mc-impact-y':(groundY+start.landSize*.13).toFixed(2)+'px'});
  // When manually reversing all the way into the footer, show its real emblem again.
  if(hadScroll && dist<4 && !autonudging){close(true);return}
  if(p<.035 && elapsed<550) raf=requestAnimationFrame(redraw);
@@ -77,8 +78,9 @@ function open(){
  const r=icon.getBoundingClientRect();
  opened=true;section.hidden=false;
  const finalSize=clamp(window.innerWidth*.043,38,68);
+ const landSize=clamp(window.innerWidth*.13,110,250);
  start={scrollY:window.scrollY,x:r.left+r.width/2,y:r.top+r.height/2,
-   size:r.width,finalSize,clickTime:performance.now()};
+   size:r.width,finalSize,landSize,clickTime:performance.now()};
  hadScroll=false;autonudging=true;
  trigger.setAttribute('aria-expanded','true');
  footer.classList.add('mc-secret-is-open');
