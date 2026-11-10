@@ -7,8 +7,8 @@
   --ink:#0b0b0a;--paper-light:#eeeae1;--tile:#e4e0d6;--tile-2:#dcd8cd;
   --fg:#0b0b0a;--fg-dim:rgba(11,11,10,.56);--line:rgba(11,11,10,.14);
   --brand:#2463ff;--on-brand:#fff;--brand-ink:#0b0b0a;
-  --edge:clamp(1rem,2.4vw,2.25rem);--gap:8px;--r:18px;--pad:clamp(1.3rem,2.2vw,2.1rem);
-  --rail:clamp(13rem,17vw,17rem);--bar-h:4.25rem;
+  --edge:clamp(1.5rem,6vw,8rem);--logo-top:clamp(24px,2.7vw,39px);--gap:8px;--r:18px;--pad:clamp(1.3rem,2.2vw,2.1rem);
+  --rail:clamp(13rem,17vw,17rem);--bar-h:calc(var(--logo-top) + 54px);
   --display:"Totally","Helvetica Neue",Helvetica,Arial,sans-serif;
   --text:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.23,1,.32,1);--sheet:cubic-bezier(.32,.72,0,1);
@@ -22,15 +22,17 @@ body.cx{margin:0;background:var(--paper-light);color:var(--fg);font-family:var(-
 .cx-label{display:block;margin:0 0 .85rem;font:500 10.5px/1.25 var(--text);letter-spacing:.13em;text-transform:uppercase;color:var(--fg-dim)}
 
 /* ---------- top bar + globe menu ---------- */
-.cx-bar{position:sticky;top:0;z-index:40;height:var(--bar-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);background:rgba(238,234,225,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.cx-home{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font:700 15px/1 var(--text);letter-spacing:-.02em}
-.cx-home svg{width:13px;height:auto;fill:currentColor}
-.cx-globe{position:relative;z-index:2;width:2.9rem;height:2.9rem;padding:.6rem;border:1px solid currentColor;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),background .2s ease,color .2s ease}
+.cx-bar{position:sticky;top:0;z-index:40;height:var(--bar-h);display:flex;align-items:flex-start;justify-content:space-between;padding:var(--logo-top) var(--edge) 0;background:rgba(238,234,225,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* Logo matches the homepage header exactly: same mark box, type, size and position on every page */
+.cx-home{display:inline-flex;align-items:center;gap:.56rem;text-decoration:none;color:var(--ink);font:700 clamp(1.12rem,1.45vw,1.38rem)/1.1 Helvetica,Arial,sans-serif;letter-spacing:-.038em}
+.cx-home svg{flex:0 0 31px;width:31px;height:38px;fill:currentColor}
+.cx-home span{font-size:104.5%;line-height:1.05}
+.cx-globe{position:relative;z-index:2;width:3.15rem;height:3.15rem;padding:.62rem;border:1px solid currentColor;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),background .2s ease,color .2s ease}
 .cx-globe svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.35}
 .cx-globe:hover{background:var(--ink);color:var(--paper-light)}
 .cx-globe:active{scale:.95}
 .menu-open .cx-globe{transform:rotate(90deg);background:var(--ink);color:var(--paper-light)}
-.cx-menu{position:absolute;top:50%;right:calc(var(--edge) + 3.4rem);translate:.75rem -50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,translate .2s var(--ease),visibility 0s linear .2s}
+.cx-menu{position:absolute;top:calc(var(--logo-top) + 1.575rem);right:calc(var(--edge) + 3.4rem);translate:.75rem -50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,translate .2s var(--ease),visibility 0s linear .2s}
 .menu-open .cx-menu{translate:0 -50%;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s ease,translate .28s var(--ease),visibility 0s}
 .cx-menu nav{display:flex;align-items:center;padding:.3rem;border-radius:999px;background:rgba(11,11,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .cx-menu a{padding:.62rem .8rem;border-radius:999px;color:#f5f2ea;text-decoration:none;font:400 .6rem/1 var(--text);letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;transition:background .15s ease}
@@ -259,6 +261,8 @@ html:has(.cx-sheet[open]){overflow:hidden}
   [id]{scroll-margin-top:calc(var(--bar-h) + 3.4rem)}
 }
 @media (max-width:700px){
+  :root{--edge:16px;--logo-top:18px}
+  .cx-globe{width:2.8rem;height:2.8rem;margin-top:-3px}
   .cx-intro,.cx-chapter,.cx-type,.cx-split{grid-template-columns:1fr}
   .cx-split>div+div{border-left:0;border-top:1px solid var(--line);padding:2rem 0 0;margin-top:2rem}
   .cx-split>div{padding-right:0}
@@ -266,6 +270,7 @@ html:has(.cx-sheet[open]){overflow:hidden}
   .cx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cx-sheet{height:calc(100dvh - 1rem)}
 }
+@media (max-width:600px){.cx-home{font-size:1.06rem}}
 @media (max-width:520px){
   .cx-bento{grid-template-columns:1fr}
   .cx-trio{grid-template-columns:1fr}
