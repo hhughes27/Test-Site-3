@@ -1,17 +1,9 @@
-// Case study, gallery layout: page fade-in, media fade-in, light/dark switch,
+// Case study, gallery layout: page fade-in, media fade-in,
 // chapter tracking for the rail, back button, globe menu and a fullscreen gallery.
 (() => {
   'use strict';
   const root = document.documentElement;
   const body = document.body;
-
-  // light / dark (remembered per visitor when the browser allows it)
-  try { if (localStorage.getItem('mc-case-theme') === 'light') root.classList.add('light'); } catch (_) {}
-  document.querySelectorAll('[data-pr-theme]').forEach((b) => b.addEventListener('click', () => {
-    const light = root.classList.toggle('light');
-    b.setAttribute('aria-pressed', String(light));
-    try { localStorage.setItem('mc-case-theme', light ? 'light' : 'dark'); } catch (_) {}
-  }));
 
   // page fades in once styles are ready
   requestAnimationFrame(() => body.classList.add('is-ready'));
@@ -92,7 +84,6 @@
     card.addEventListener('click', () => open(i));
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
   });
-  document.querySelectorAll('[data-pr-play]').forEach((b) => b.addEventListener('click', () => open(0)));
   gallery.querySelector('.pr-close').addEventListener('click', close);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (gallery.classList.contains('open')) close(); else setMenu(false); }
