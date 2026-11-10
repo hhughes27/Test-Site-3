@@ -6941,3 +6941,13 @@ body .clear-air-section #clear-air-title .mc-air-period{display:none!important}
 @media (min-width:1000px){
   body .belief .belief-copy{grid-column:1 / -1!important;justify-self:center!important;margin-inline:auto!important}
 }
+
+/* Larger header logo (same spec on every page): mark 44x54, wordmark clamp(1.45rem,2.05vw,1.95rem). */
+body.mc-static-header .mc-static-header-logo{font:700 clamp(1.45rem,2.05vw,1.95rem)/1.1 Helvetica,Arial,sans-serif!important;letter-spacing:-.038em!important;gap:.72rem!important}
+body.mc-static-header .mc-static-header-logo>img{flex:0 0 44px!important;width:44px!important;height:54px!important;max-width:none!important;max-height:none!important}
+body.mc-static-header .hero .hero-identity{top:calc(clamp(24px,2.7vw,39px) + 74px)!important;left:calc(var(--pad) + 44px + .72rem)!important}
+@media(max-width:700px){
+  body.mc-static-header .mc-static-header-logo{font-size:1.3rem!important}
+  body.mc-static-header .mc-static-header-logo>img{flex-basis:36px!important;width:36px!important;height:44px!important}
+  body.mc-static-header .hero .hero-identity{top:84px!important;left:calc(16px + 36px + .72rem)!important;max-width:calc(100% - 80px)!important}
+}
