@@ -39,17 +39,17 @@ body.cx{margin:0;background:var(--paper-light);color:var(--fg);font-family:var(-
 /* ---------- page grid: rail on the left, content on the right ---------- */
 .cx-layout{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 clamp(1rem,2vw,2rem);padding:0 var(--edge) var(--edge)}
 .cx-main{min-width:0;padding-top:var(--gap)}
-.cx-side{position:sticky;top:var(--bar-h);align-self:start;height:calc(100dvh - var(--bar-h));display:flex;flex-direction:column;gap:2rem;padding:var(--gap) 0 1.5rem;overflow-y:auto;scrollbar-width:none}
+.cx-side{position:sticky;top:var(--bar-h);align-self:start;height:calc(100dvh - var(--bar-h));display:flex;flex-direction:column;gap:1.75rem;padding:var(--gap) 0 1.5rem;overflow-y:auto;scrollbar-width:none}
 .cx-side::-webkit-scrollbar{display:none}
 .cx-side-name{padding-top:.35rem}
-.cx-side-name strong{display:block;font:700 clamp(1.6rem,2.1vw,2.2rem)/.84 var(--display);text-transform:uppercase}
+.cx-side-name strong{display:block;font:700 clamp(1.45rem,1.8vw,1.9rem)/1 var(--text);letter-spacing:-.035em}
 .cx-side-name span{display:block;margin-top:.55rem;font-size:14px;line-height:1.3;color:var(--fg-dim)}
-.cx-index ol{list-style:none;margin:0;padding:0;display:grid;gap:.05rem}
+.cx-index ol{list-style:none;margin:0;padding:1.1rem 0 0;border-top:1px solid var(--line);display:grid;gap:.05rem}
 .cx-index a{display:flex;align-items:center;gap:.55rem;padding:.3rem 0;text-decoration:none;font-size:14.5px;letter-spacing:-.01em;color:var(--fg-dim);transition:color .18s var(--ease)}
 .cx-index a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);opacity:0;scale:.4;transition:opacity .2s var(--ease),scale .2s var(--ease)}
 .cx-index a:hover,.cx-index a[aria-current="true"]{color:var(--fg)}
 .cx-index a[aria-current="true"]::before{opacity:1;scale:1}
-.cx-facts{margin:auto 0 0;display:grid;gap:.85rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.cx-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}
 .cx-facts dt{font:500 10.5px/1.3 var(--text);letter-spacing:.13em;text-transform:uppercase;color:var(--fg)}
 .cx-facts dd{margin:.2rem 0 0;font-size:14px;line-height:1.35;color:var(--fg-dim)}
 
@@ -170,6 +170,43 @@ body.cx{margin:0;background:var(--paper-light);color:var(--fg);font-family:var(-
 .cx-end h2{margin:0!important;font:700 clamp(2.8rem,6vw,6.5rem)/.82 var(--display)!important;text-transform:uppercase}
 .cx-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 
+
+/* rail foot: connect button + Koto-style thanks card that opens upward */
+.cx-side-foot{margin-top:auto;display:grid;gap:.75rem}
+.cx-side-foot>.cx-btn{justify-content:center}
+.cx-thanks-card{border-radius:14px;background:var(--tile);padding:1rem 1.1rem 1.05rem}
+.cx-thanks-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;border:0;background:none;color:var(--fg);font:600 15px/1.2 var(--text);letter-spacing:-.01em;cursor:pointer}
+.cx-thanks-toggle i{position:relative;width:12px;height:12px}
+.cx-thanks-toggle i::before,.cx-thanks-toggle i::after{content:"";position:absolute;left:0;top:50%;width:12px;height:1.5px;margin-top:-.75px;background:currentColor;transition:rotate .25s var(--ease)}
+.cx-thanks-toggle i::after{rotate:90deg}
+.cx-thanks-card.is-open .cx-thanks-toggle i::after{rotate:0deg}
+.cx-thanks-card p{margin:.85rem 0 0;font-size:13.5px;line-height:1.45;color:var(--fg-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cx-thanks-card.is-open p{-webkit-line-clamp:unset;display:block;color:var(--fg)}
+.cx-thanks-mobile{display:none;grid-column:1 / -1}
+
+/* principle + growth challenge share one row, split by a thin vertical rule */
+.cx-split{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:clamp(2.5rem,5vw,4.5rem) 0}
+.cx-split>div{padding-right:clamp(1.5rem,3vw,3rem)}
+.cx-split>div+div{padding:0 0 0 clamp(1.5rem,3vw,3rem);border-left:1px solid var(--line)}
+.cx-split-lead{margin:0;font:500 clamp(1.45rem,2.3vw,2.4rem)/1.1 var(--text);letter-spacing:-.032em;text-wrap:pretty}
+.cx-split .cx-btn{margin-top:1.75rem}
+.cx-split p:not(.cx-split-lead){margin:0 0 .8em;max-width:32em;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.4;letter-spacing:-.008em;text-wrap:pretty}
+
+/* three squares in a row: stacked banners + two placeholders */
+.cx-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.cx-stack{display:grid;grid-template-rows:1fr 1fr;gap:var(--gap);aspect-ratio:1}
+.cx-stack>.cx-tile{min-height:0}
+
+.cx-idea-line{font:700 clamp(1.8rem,2.8vw,2.8rem)/.86 var(--display)!important;text-transform:uppercase;margin:0 0 1rem!important}
+.cx-results-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.cx-results-list li{display:flex;gap:.8rem;align-items:flex-start;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.38;letter-spacing:-.008em}
+.cx-results-list li::before{content:"";flex:0 0 auto;width:8px;height:8px;margin-top:.5em;border-radius:50%;background:var(--brand)}
+
+/* let's connect */
+.cx-connect{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-top:clamp(2rem,4vw,3rem);padding-block:clamp(2rem,4vw,3.25rem)}
+.cx-connect h2{margin:0 0 .75rem;font:700 clamp(1.9rem,3.4vw,3.4rem)/1 var(--text);letter-spacing:-.04em}
+.cx-connect p{margin:0;max-width:30em;color:var(--fg-dim)}
+
 /* ---------- full story sheet ---------- */
 .cx-sheet{position:fixed;inset:auto 0 0;width:100%;max-width:none;height:calc(100dvh - 2.5rem);max-height:none;margin:0;padding:0;border:0;border-radius:var(--r) var(--r) 0 0;background:var(--paper-light);color:var(--fg);overflow:hidden;translate:0 100%;transition:translate .2s ease-in,display .2s allow-discrete,overlay .2s allow-discrete}
 .cx-sheet[open]{translate:0 0;transition:translate .34s var(--sheet),display .34s allow-discrete,overlay .34s allow-discrete}
@@ -206,7 +243,9 @@ html:has(.cx-sheet[open]){overflow:hidden}
   .cx-layout{grid-template-columns:1fr}
   .cx-side{display:none}
   .cx-mobile-head{display:block;padding:1.25rem 0 1rem}
-  .cx-mobile-head strong{display:block;font:700 clamp(2.2rem,8vw,3.4rem)/.84 var(--display);text-transform:uppercase}
+  .cx-mobile-head strong{display:block;font:700 clamp(2rem,7vw,3rem)/1 var(--text);letter-spacing:-.04em}
+  .cx-mobile-head .cx-facts{margin-top:1.25rem}
+  .cx-thanks-mobile{display:block}
   .cx-mobile-head span{display:block;margin-top:.5rem;font-size:15px;color:var(--fg-dim)}
   .cx-chips{display:block;position:sticky;top:var(--bar-h);z-index:30;background:rgba(238,234,225,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .cx-chips ol{list-style:none;margin:0;padding:.5rem var(--edge);display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none}
@@ -220,13 +259,16 @@ html:has(.cx-sheet[open]){overflow:hidden}
   [id]{scroll-margin-top:calc(var(--bar-h) + 3.4rem)}
 }
 @media (max-width:700px){
-  .cx-intro,.cx-chapter,.cx-type{grid-template-columns:1fr}
+  .cx-intro,.cx-chapter,.cx-type,.cx-split{grid-template-columns:1fr}
+  .cx-split>div+div{border-left:0;border-top:1px solid var(--line);padding:2rem 0 0;margin-top:2rem}
+  .cx-split>div{padding-right:0}
   .cx-intro .cx-label{padding-top:0}
   .cx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cx-sheet{height:calc(100dvh - 1rem)}
 }
 @media (max-width:520px){
   .cx-bento{grid-template-columns:1fr}
+  .cx-trio{grid-template-columns:1fr}
   .cx-pillars{grid-template-columns:1fr}
 }
 @media (min-width:1000px){[id]{scroll-margin-top:calc(var(--bar-h) + 1.25rem)}}
