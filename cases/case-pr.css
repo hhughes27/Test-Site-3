@@ -207,3 +207,6 @@ html.mc-light .pr-menu a:hover{background:rgba(0,0,0,.06)}
 @media (max-width:912px){.pr-rail{padding-top:calc(18px + 44px + 24px)}}
 @media (max-width:700px){.pr-home{font-size:1.3rem}.pr-home svg{flex-basis:36px;width:36px;height:44px}.pr-globe{top:15px}.pr-back{top:15px}.pr-menu{top:calc(var(--logo-top) + 3.15rem + .5rem)}}
 @media (max-width:912px) and (min-width:701px){.pr-menu{top:calc(var(--logo-top) + 3.15rem + .5rem)}}
+
+/* More breathing room on the right of the media column */
+@media (min-width:913px){.pr-layout{padding-right:clamp(16px,1.7vw,32px)}}
