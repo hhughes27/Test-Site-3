@@ -213,3 +213,23 @@ html:has(.cx-sheet[open]){overflow:hidden}
   .cx-type{grid-template-columns:1fr}
 }
 @media (min-width:1000px){[id]{scroll-margin-top:calc(var(--bar-h) + 1.25rem)}}
+
+/* ---------- rail width matches Motivity: rail ends 8px before the media, media runs to 8px from the right ---------- */
+@media (min-width:1000px){
+  .cx-layout{grid-template-columns:calc(clamp(17rem,26.9vw,26rem) - var(--edge) + 8px) minmax(0,1fr);column-gap:8px;padding-right:8px}
+}
+
+/* ---------- dark mode (button under the globe, shared with every page) ---------- */
+body.cx{transition:background-color .5s,color .5s}
+html.mc-dark{--ink:#e2e6e3;--paper-light:#000;--tile:#1a1a1a;--tile-2:#222;--fg:#e2e6e3;--fg-dim:hsla(135,7%,89%,.5);--line:hsla(135,7%,89%,.14)}
+html.mc-dark .cx-bar,html.mc-dark .cx-chips{background:rgba(0,0,0,.82)}
+html.mc-dark .cx-ph{background:var(--tile) repeating-linear-gradient(135deg,transparent 0 13px,rgba(255,255,255,.04) 13px 14px)}
+html.mc-dark .cx-ph>span{background:rgba(0,0,0,.78)}
+html.mc-dark .cx-text p,html.mc-dark .cx-text li,html.mc-dark .cx-story p,html.mc-dark .cx-story li{color:hsla(135,7%,89%,.82)}
+html.mc-dark .cx-wire{background:#1a1a1a}
+html.mc-dark .cx-menu nav{background:rgba(40,40,40,.92)}
+html.mc-dark .cx-sheet::backdrop{background:rgba(0,0,0,.6)}
+body.cx{--mc-theme-line:var(--ink);--mc-theme-bg:rgba(238,234,225,.88);--mc-theme-fg:var(--ink);--mc-theme-hover-bg:var(--ink);--mc-theme-hover-fg:var(--paper-light)}
+html.mc-dark body.cx{--mc-theme-bg:rgba(0,0,0,.82)}
+@media (max-width:999px){.cx-menu{right:calc(var(--edge) + 3.15rem + .5rem);max-width:calc(100vw - var(--edge) * 2 - 3.65rem)}}
+@media (max-width:700px){.cx-menu{right:calc(var(--edge) + 2.8rem + .5rem);max-width:calc(100vw - var(--edge) * 2 - 3.3rem)}}
