@@ -1,0 +1,190 @@
+/* ==========================================================================
+   MODERN CLIMATE — TYPE & CONTROL SYSTEM
+   Loaded last on every page. One scale, one set of roles, one button.
+
+   Families   sans    Helvetica Neue / Helvetica
+              display Totally (hero line, big numerals, momentum stage words)
+
+   Scale (fluid, max value reached at ~1440px wide)
+     display   152   Totally / sans, 700, lh .84
+     h1         76   section headlines, 700, lh .96, -.045em
+     h2         38   statements and sub-headlines, 700, lh 1.04, -.035em
+     lead       38   large reading text (manifesto, panel intros), 400, lh 1.14, -.028em
+     h3         24   card / chapter titles, 500, lh 1.15, -.022em
+     body-l     18   intro paragraphs, 400, lh 1.42, -.01em
+     body       16   reading text, 400, lh 1.5
+     small      13   captions, card descriptions, footer details, 400, lh 1.45
+     label      11   eyebrows, meta, nav, 500, lh 1.2, +.12em, uppercase
+
+   Weights: 400 / 500 / 700 only.
+   Buttons: one pill, 44px high, label type. Round icon buttons: 44px.
+   ========================================================================== */
+:root{
+  --f-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-display:"Totally",Arial,sans-serif;
+  --t-display:clamp(64px,10.5vw,152px);
+  --t-display-2:clamp(40px,3.9vw,56px);
+  --t-h1:clamp(40px,5.28vw,76px);
+  --t-h2:clamp(26px,2.64vw,38px);
+  --t-lead:clamp(24px,2.64vw,38px);
+  --t-h3:clamp(19px,1.67vw,24px);
+  --t-body-l:clamp(16px,1.25vw,18px);
+  --t-body:16px;
+  --t-small:13px;
+  --t-label:11px;
+  --btn-h:44px;
+}
+@media (max-width:700px){:root{--t-body:15px;--btn-h:42px}}
+
+/* ---------- display ---------- */
+html body .mc-content-panel .mc-panel-hero h2{
+  font-family:var(--f-sans)!important;font-size:var(--t-display)!important;font-weight:700!important;line-height:.88!important;letter-spacing:-.05em!important}
+html body .momentum-callout h3,
+html body .project-stat strong.count-up{
+  font-family:var(--f-display)!important;font-size:var(--t-display-2)!important;font-weight:700!important;line-height:.86!important;letter-spacing:0!important}
+html body .project-stat > div > span{font-family:var(--f-display)!important;font-size:calc(var(--t-display-2) * .5)!important;font-weight:700!important}
+
+/* ---------- h1: section headlines ---------- */
+html body #work .work-head h2.work-heading-clean,
+html body #work-browser-title,
+html body #discipline-title,
+html body #momentum-title,
+html body #clarity-title,
+html body #mc-people-title,
+html body .clear-air-section .clear-air-content h2#clear-air-title,
+html body #mc-contact-title,
+html body .mc-content-panel .mc-panel-chapter h3,
+html body .work-list-preview .mc-typographic-preview strong{
+  font-family:var(--f-sans)!important;font-size:var(--t-h1)!important;font-weight:700!important;line-height:.96!important;letter-spacing:-.045em!important}
+/* the morphing words inside headlines take the headline's own metrics */
+html body .mc-work-line,html body .mc-work-face,html body .mc-air-line,html body .mc-air-face,html body .mc-air-period,
+html body #mc-people-title .mc-morph-word,html body #mc-people-title .mc-morph-ink{
+  font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;font-weight:inherit!important}
+
+/* ---------- h2: statements ---------- */
+html body #capabilities .discipline-stage > .discipline-panel .discipline-copy h3,
+html body #capabilities .discipline-stage > .discipline-panel[data-discipline-panel] .discipline-copy h3,
+html body .clarity-orbit-copy strong,
+html body .clarity-fluid-result strong,
+html body .cx-story-lead{
+  font-family:var(--f-sans)!important;font-size:var(--t-h2)!important;font-weight:700!important;line-height:1.04!important;letter-spacing:-.035em!important}
+
+/* ---------- lead: large reading text ---------- */
+html body .belief .belief-copy,
+html body .belief .belief-copy .belief-reveal-word,
+html body .mc-content-panel .mc-panel-hero > p,
+html body .mc-content-panel .mc-panel-chapter p,
+html body .mc-content-panel .mc-capability-services li{
+  font-family:var(--f-sans)!important;font-size:var(--t-lead)!important;font-weight:400!important;line-height:1.14!important;letter-spacing:-.028em!important}
+
+/* ---------- h3: titles ---------- */
+html body .project-copy h3,
+html body .footer-contact h3,
+html body .work-list-row strong,
+html body .cx-text h2,html body .cx-more-head h2,html body.cx .cx-text .cx-idea,
+html body .cx-story h3,html body .cx-swatch b{
+  font-family:var(--f-sans)!important;font-size:var(--t-h3)!important;font-weight:500!important;line-height:1.15!important;letter-spacing:-.022em!important}
+html body.cx .cx-lead{font-family:var(--f-sans)!important;font-size:var(--t-h3)!important;font-weight:400!important;line-height:1.3!important;letter-spacing:-.022em!important}
+
+/* ---------- body-l ---------- */
+html body .discipline-copy p.mc-capability-teaser,
+html body .momentum-heading p,
+html body .people-head > p,
+html body .mc-contact-deck,
+html body .mc-cap-brief-item span:not(.mc-cap-brief-icon),
+html body .cx-side-name strong,html body .cx-side-name span{
+  font-family:var(--f-sans)!important;font-size:var(--t-body-l)!important;line-height:1.42!important;letter-spacing:-.01em!important}
+html body .mc-cap-brief-item span:not(.mc-cap-brief-icon){font-weight:500!important}
+html body .cx-side-name strong{font-weight:700!important}
+html body .cx-side-name span{font-weight:400!important;line-height:1.3!important}
+
+/* ---------- body ---------- */
+html body .discipline-deck,
+html body .momentum-callout p,
+html body .clarity-copy > p,
+html body .work-head-side > p,
+html body .cx-text p,html body .cx-text li,html body .cx-story p,html body .cx-story li{
+  font-family:var(--f-sans)!important;font-size:var(--t-body)!important;font-weight:400!important;line-height:1.5!important;letter-spacing:-.005em!important}
+
+/* ---------- small ---------- */
+html body .project-description,
+html body .clarity-orbit-copy p,
+html body .clarity-fluid-result p,
+html body .mc-person-meta span,
+html body .footer-contact address,html body .footer-contact > a,
+html body .footer-nav a,html body .footer-social a,html body .footer-social a span,
+html body .project-stat p small,
+html body .cx-index a,html body .cx-facts dd,html body .cx-card strong,html body .cx-card small,html body .cx-chips a{
+  font-family:var(--f-sans)!important;font-size:var(--t-small)!important;font-weight:400!important;line-height:1.45!important;letter-spacing:0!important}
+html body .cx-card strong{font-weight:500!important}
+
+/* ---------- label: eyebrows, meta, nav ---------- */
+html body .section-label,
+html body .clarity-kicker,
+html body .hero-kicker span,html body .hero-kicker .hero-coordinates,
+html body .project-meta span,
+html body .project-stat > p,
+html body .project-ph > span,
+html body .discipline-tab span,html body .discipline-index,
+html body .mc-cap-brief-head,
+html body .momentum-callout > span,
+html body .momentum-progress-label span,html body .momentum-progress-label b,html body .momentum-progress-label small,
+html body .clarity-orbit-copy small,
+html body .mc-person-meta strong,html body .mc-person-hover,
+html body .footer-contact strong,html body .footer-nav strong,html body .footer-social strong,
+html body .global-menu-inner nav a strong,
+html body .work-list-row > span,html body .work-list-row small,html body .work-list-preview .mc-typographic-preview small,
+html body .mc-panel-eyebrow,
+html body .mc-contact-field > span,
+html body .clarity-copy > a,
+html body .cx-label,html body .cx-text .cx-num,html body .cx-facts dt,html body .cx-ph > span,html body .cx-menu a{
+  font-family:var(--f-sans)!important;font-size:var(--t-label)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+html body .mc-trusted .mc-logo-fallback{font-family:var(--f-sans)!important}
+
+/* ---------- one button ---------- */
+html body .work-all-button,
+html body .project-view,
+html body .discipline-explore,html body .discipline-contact,
+html body .clear-air-section .clear-air-content .clear-air-cta,
+html body .mc-panel-contact,
+html body .mc-contact-submit,
+html body .mc-panel-close,html body .mc-contact-close,html body .work-browser-close,html body .supply-overlay-close,
+html body .work-browser-tabs button,
+html body.cx .cx-btn:not([data-cx-story]),html body.cx .cx-back{
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.5em!important;
+  height:var(--btn-h)!important;min-height:var(--btn-h)!important;padding:0 1.35rem!important;border-radius:999px!important;
+  font-family:var(--f-sans)!important;font-size:var(--t-label)!important;font-weight:500!important;line-height:1!important;letter-spacing:.12em!important;text-transform:uppercase!important;white-space:nowrap!important;width:auto!important}
+html body .work-all-button *,html body .project-view *,html body .clear-air-cta *,html body .mc-contact-submit *{
+  font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
+html body .work-browser-tabs{gap:.4rem!important}
+html body.cx .cx-btn[data-cx-story]{font-family:var(--f-sans)!important;font-size:var(--t-label)!important;font-weight:500!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+/* round icon buttons */
+html body .globe-menu-toggle,html body.cx .cx-globe,html body .cx-rail-nav button,html body .cx-close{
+  width:var(--btn-h)!important;height:var(--btn-h)!important;min-width:0!important;padding:0!important}
+
+/* ---------- morph words: the end state is the same size as the word ---------- */
+html body .mc-work-morph .mc-configured-end-svg,
+html body #clear-air-title .mc-configured-end-svg{transform:none!important}
+html body .mc-work-morph,html body #clear-air-title .mc-air-word{margin-inline:0!important}
+
+/* ---------- alignment: "Let's clear the air" starts on the headline column ---------- */
+html body .clear-air-section .clear-air-content{padding-left:var(--mc-head-x,var(--pad,24px))!important}
+@media (max-width:999px){
+  html body .momentum-section .momentum-heading>div:not(.section-label){margin-left:0!important}
+}
+
+/* ---------- case studies: wordmark only, on the same x as the homepage wordmark ---------- */
+html body.cx .cx-home svg{visibility:hidden!important}
+html body.cx .cx-home{pointer-events:none}
+html body.cx .cx-home span{pointer-events:auto}
+/* the anvil stays on the homepage scroll; hide it while overlays are up */
+body.work-browser-open .mc-anvil-canvas,body.menu-open .mc-anvil-canvas{opacity:0!important}
+
+/* ---------- work globe: keep every card on its own GPU layer, no per-frame repaints ---------- */
+html body .work-globe-scene .work-globe-node{transition:none!important;filter:none!important;will-change:transform!important;contain:layout style!important}
+html body .work-globe-scene .work-globe-node img,
+html body .work-globe-scene .work-placeholder-node .work-placeholder-art{box-shadow:0 .6rem 1.4rem rgba(0,0,0,.32)!important;transition:none!important}
+
+/* ---------- footer wordmark: the morph frames reach above and below the plain word ---------- */
+html body footer.site-footer .footer-living-wordmark{overflow:visible!important}
+html body footer.site-footer{padding-bottom:clamp(48px,5.4vw,84px)!important}
