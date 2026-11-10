@@ -1,6 +1,16 @@
 // Case study page behaviour: story/gallery sheets and the image strip arrows.
 (() => {
   'use strict';
+  // back button: returns to the page you came from on this site, otherwise to the work grid
+  (function addBack(){
+    const bar = document.querySelector('.cs-nav'); if (!bar || bar.querySelector('.cs-back')) return;
+    const a = document.createElement('a'); a.className = 'cs-pill cs-back'; a.href = '../index.html#work'; a.textContent = '← Back';
+    a.addEventListener('click', (e) => {
+      try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+    });
+    bar.prepend(a);
+  })();
+
   const sheets = { story: document.getElementById('cs-story'), gallery: document.getElementById('cs-gallery') };
 
   function open(name, push) {
