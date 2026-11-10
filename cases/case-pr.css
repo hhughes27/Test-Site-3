@@ -14,7 +14,7 @@
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
-html.light{
+html.mc-light{
   --black:#fff;--white:#000;
   --gray10:rgba(0,0,0,.04);--gray20:rgba(0,0,0,.2);--gray30:rgba(0,0,0,.3);--gray50:rgba(0,0,0,.5);
   --gray10-hover:rgba(0,0,0,.08);--panel:#f5f5f5;--chip:rgba(0,0,0,.08);--chip-hover:rgba(0,0,0,.12);--cursor:#ebebeb;
@@ -33,7 +33,7 @@ body.pr.is-ready{opacity:1}
 .pr-home svg{flex:0 0 31px;width:31px;height:38px;fill:currentColor;transition:fill .5s}
 .pr-home span{font-size:104.5%;line-height:1.05}
 .pr-globe{position:fixed;z-index:60;top:var(--logo-top);right:var(--logo-left);width:3.15rem;height:3.15rem;padding:.62rem;border:1px solid var(--gray30);border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#e2e6e3;cursor:pointer;transition:background-color .5s,transform .3s}
-html.light .pr-globe{background:rgba(255,255,255,.6);color:#000}
+html.mc-light .pr-globe{background:rgba(255,255,255,.6);color:#000}
 .pr-globe svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.35}
 .menu-open .pr-globe{transform:rotate(90deg)}
 .pr-menu{position:fixed;z-index:59;top:calc(var(--logo-top) + 1.575rem);right:calc(var(--logo-left) + 3.6rem);translate:.75rem -50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,translate .2s ease,visibility 0s linear .2s}
@@ -68,7 +68,7 @@ html.light .pr-globe{background:rgba(255,255,255,.6);color:#000}
 .pr-switch{flex:0 0 auto;width:62px;height:38px;padding:3px;border:0;border-radius:38px;background:var(--chip);cursor:pointer;transition:background-color .5s}
 .pr-switch:hover{background:var(--chip-hover)}
 .pr-switch i{display:block;height:100%;aspect-ratio:1;border-radius:50%;background:#3a3a3a;transition:background-color .5s,transform .5s}
-html.light .pr-switch i{background:#fff;transform:translateX(24px)}
+html.mc-light .pr-switch i{background:#fff;transform:translateX(24px)}
 .pr-play{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--chip);cursor:pointer;transition:background-color .5s}
 .pr-play:hover{background:var(--chip-hover)}
 .pr-play i{width:0;height:0;border-style:solid;border-width:4.5px 0 4.5px 7.5px;border-color:transparent transparent transparent var(--white);transform:translateX(1px);transition:border-color .5s}
@@ -150,3 +150,43 @@ html:has(.pr-gallery.open){overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   body.pr,.pr-media img,.pr-slide,.pr-gallery{transition:none}
 }
+
+/* ---------- rail, Family Dollar style: no boxes, text aligned to the logo, Motivity width ---------- */
+.pr-rail{--rail-font:"Helvetica Neue",Helvetica,Arial,sans-serif;gap:2.25rem;padding:calc(var(--logo-top) + 54px + .75rem - var(--pd2)) 0 calc(1.5rem - var(--pd2)) calc(var(--logo-left) - var(--pd2));font-family:var(--rail-font);font-size:16px;line-height:1.35}
+.pr-name{text-wrap:balance}
+.pr-name strong{display:block;font:700 clamp(1.2rem,1.45vw,1.5rem)/1.2 var(--rail-font);letter-spacing:-.025em;color:var(--white)}
+.pr-name span{display:block;font:400 clamp(1.2rem,1.45vw,1.5rem)/1.2 var(--rail-font);letter-spacing:-.025em;color:var(--gray50)}
+.pr-rail .pr-facts{margin:0;display:grid;gap:.4rem}
+.pr-rail .pr-facts>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);align-items:baseline;gap:.75rem}
+.pr-rail .pr-facts dt{font:500 10.5px/1.3 var(--rail-font);letter-spacing:.13em;text-transform:uppercase;color:var(--gray50)}
+.pr-rail .pr-facts dd{margin:0;font-size:14px;line-height:1.35;color:var(--white)}
+.pr-rail .pr-index{gap:.15rem}
+.pr-rail .pr-index a{position:relative;display:block;padding:.35rem 0 .35rem 1rem;border:0;font-size:1rem;letter-spacing:-.01em;color:var(--gray50);transition:color .18s cubic-bezier(.23,1,.32,1)}
+.pr-rail .pr-index a::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .2s cubic-bezier(.23,1,.32,1)}
+.pr-rail .pr-index a:hover,.pr-rail .pr-index a[aria-current="true"]{color:var(--white)}
+.pr-rail .pr-index a[aria-current="true"]::before{opacity:1}
+.pr-rail-foot{margin-top:auto}
+.pr-connect{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;padding:.9rem 1.3rem;border-radius:999px;border:1px solid var(--white);background:var(--white);color:var(--black);text-decoration:none;font:500 11px/1 var(--rail-font);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .5s,color .5s,border-color .5s}
+.pr .pr-connect{color:var(--black)}
+.pr-connect:hover{opacity:.86}
+.pr-connect:active{scale:.97}
+
+/* back pill beside the globe, like Family Dollar */
+.pr-back{position:fixed;z-index:60;top:var(--logo-top);right:calc(var(--logo-left) + 3.15rem + .6rem);height:3.15rem;display:inline-flex;align-items:center;padding:0 1.15rem;border:1px solid var(--gray30);border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#e2e6e3;text-decoration:none;font:500 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;transition:background-color .5s,color .5s,opacity .15s ease}
+.pr .pr-back{color:#e2e6e3}
+html.mc-light .pr .pr-back{background:rgba(255,255,255,.6);color:#000}
+.menu-open .pr-back{opacity:0;pointer-events:none}
+
+/* light / dark button under the globe takes the globe's look */
+body.pr{--mc-theme-line:var(--gray30);--mc-theme-bg:rgba(0,0,0,.35);--mc-theme-fg:#e2e6e3;--mc-theme-hover-bg:rgba(0,0,0,.55);--mc-theme-hover-fg:#e2e6e3}
+html.mc-light body.pr{--mc-theme-bg:rgba(255,255,255,.6);--mc-theme-fg:#000;--mc-theme-hover-bg:rgba(255,255,255,.85);--mc-theme-hover-fg:#000}
+
+@media (max-width:912px){
+  .pr-rail{padding:calc(18px + 38px + 24px) 0 0 calc(var(--logo-left) - var(--pd2));gap:1.5rem}
+  .pr-rail .pr-index{display:none}
+  .pr-connect{width:auto;justify-self:start;display:inline-flex}
+  .pr-menu{top:calc(var(--logo-top) + 3.15rem + .5rem);right:calc(var(--logo-left) + 3.15rem + .5rem);translate:0 -.5rem;max-width:calc(100vw - var(--logo-left) * 2 - 3.65rem)}
+  .menu-open .pr-menu{translate:0 0}
+  .pr-menu nav{flex-wrap:wrap;justify-content:flex-end;border-radius:1.2rem}
+}
+@media (max-width:700px){.pr-back{height:2.8rem;top:15px;right:calc(16px + 2.8rem + .5rem);padding:0 .95rem}}
