@@ -233,3 +233,9 @@ body.cx{--mc-theme-line:var(--ink);--mc-theme-bg:rgba(238,234,225,.88);--mc-them
 html.mc-dark body.cx{--mc-theme-bg:rgba(0,0,0,.82)}
 @media (max-width:999px){.cx-menu{right:calc(var(--edge) + 3.15rem + .5rem);max-width:calc(100vw - var(--edge) * 2 - 3.65rem)}}
 @media (max-width:700px){.cx-menu{right:calc(var(--edge) + 2.8rem + .5rem);max-width:calc(100vw - var(--edge) * 2 - 3.3rem)}}
+
+/* menu pill follows the theme: light pill with dark type in light mode, dark pill in dark mode */
+.cx-menu nav{border:1px solid var(--ink);background:rgba(238,234,225,.88);transition:background-color .5s,border-color .5s}
+.cx-menu a{color:var(--fg);transition:color .5s,background-color .15s ease}
+.cx-menu a:hover,.cx-menu a:focus-visible{background:var(--line)}
+html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
