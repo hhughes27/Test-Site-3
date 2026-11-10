@@ -211,3 +211,9 @@ html{scroll-behavior:smooth}
 .cs-home span{font-size:104.5%;line-height:1.05}
 @media(max-width:700px){.cs-bar.cs-wrap{padding:18px 16px 12px}}
 @media(max-width:600px){.cs-home{font-size:1.06rem}}
+
+/* Larger header logo (same spec on every page) */
+.cs-home{gap:.72rem;font-size:clamp(1.45rem,2.05vw,1.95rem)}
+.cs-home img{flex:0 0 44px;width:44px;height:54px}
+@media(max-width:700px){.cs-home{font-size:1.3rem}.cs-home img{flex-basis:36px;width:36px;height:44px}}
+.cs-home span{white-space:nowrap}
