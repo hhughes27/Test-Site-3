@@ -281,8 +281,13 @@ if (sectionLetterSets.length) {
         return letters.length && rect.bottom > 0 && rect.top < window.innerHeight && !morphsInTransition.has(morph);
       });
     const active = visibleSets.find(({ morph }) => morph.classList.contains('clarity-superpower-morph')) || shuffled(visibleSets)[0];
-    if (active) transitionPersistentSet(active.morph, active.letters, 2);
-    window.setTimeout(scheduleMorph, 2100 + Math.random() * 500);
+    if (active) {
+      // Same rule as the hero words: altered letters hold, then the word returns to plain type, then alters again.
+      const held = heldSets.get(active.morph);
+      if (held && held.size) { held.forEach((slot) => slot.classList.remove('is-held')); heldSets.set(active.morph, new Set()); }
+      else transitionPersistentSet(active.morph, active.letters, 2);
+    }
+    window.setTimeout(scheduleMorph, 2400 + Math.random() * 600);
   };
   if (!reduceMotion) window.setTimeout(scheduleMorph, 1100);
 }
