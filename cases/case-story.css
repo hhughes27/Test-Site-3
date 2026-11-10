@@ -239,3 +239,10 @@ html.mc-dark body.cx{--mc-theme-bg:rgba(0,0,0,.82)}
 .cx-menu a{color:var(--fg);transition:color .5s,background-color .15s ease}
 .cx-menu a:hover,.cx-menu a:focus-visible{background:var(--line)}
 html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
+
+/* Larger header logo (same spec on every page) */
+:root{--bar-h:calc(var(--logo-top) + 70px)}
+.cx-home{gap:.72rem;font-size:clamp(1.45rem,2.05vw,1.95rem)}
+.cx-home svg{flex:0 0 44px;width:44px;height:54px}
+.cx-globe,.cx-back{margin-top:2px}
+@media (max-width:700px){:root{--bar-h:calc(var(--logo-top) + 58px)}.cx-home{font-size:1.3rem}.cx-home svg{flex-basis:36px;width:36px;height:44px}.cx-globe,.cx-back{margin-top:0}}
