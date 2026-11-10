@@ -76,3 +76,79 @@
     wires.forEach((w) => io.observe(w));
   } else wires.forEach((w) => w.classList.add('is-in'));
 })();
+
+// "More work" strip: scrolls sideways; cards reaching the right edge shrink to half size and pile up,
+// then unstack as the strip scrolls (the stacking rail from Porto Rocha's case pages, turned on its side).
+(() => {
+  'use strict';
+  const rail = document.querySelector('[data-cx-rail]');
+  if (!rail) return;
+  const cards = [...rail.querySelectorAll('.cx-card')];
+  if (!cards.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  rail.classList.add('is-rail');
+  cards.forEach((c, i) => { c.style.zIndex = String(cards.length - i); c.draggable = false; c.querySelector('img')?.setAttribute('draggable', 'false'); });
+
+  // arrows beside "All work"
+  const head = rail.previousElementSibling?.classList.contains('cx-more-head') ? rail.previousElementSibling : null;
+  let prev, next;
+  if (head) {
+    const nav = document.createElement('div');
+    nav.className = 'cx-rail-nav';
+    nav.innerHTML = '<button type="button" aria-label="Scroll work left">←</button><button type="button" aria-label="Scroll work right">→</button>';
+    [prev, next] = nav.children;
+    const link = head.querySelector('a');
+    link ? head.insertBefore(nav, link) : head.append(nav);
+  }
+
+  let pitch = 0, raf = 0;
+  const measure = () => {
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 8;
+    pitch = cards[0].offsetWidth + gap;
+    // room at the end so the last cards can fully unstack
+    rail.style.paddingRight = Math.max(0, pitch + gap) + 'px';
+  };
+  const layout = () => {
+    raf = 0;
+    // cards past `start` ease into a pile whose last, half-size card sits flush with the right edge
+    const W = rail.clientWidth, cw = cards[0].offsetWidth, start = W - pitch * 2;
+    const room = W - cw * 0.5 - start, span = room * 2;
+    for (const c of cards) {
+      const x = c.offsetLeft - rail.scrollLeft;
+      if (reduce.matches || x <= start) { c.style.transform = ''; c.style.setProperty('--stack', '0'); continue; }
+      const p = Math.min(1, (x - start) / span);
+      const target = start + room * (1 - (1 - p) * (1 - p));
+      c.style.transform = `translate3d(${(target - x).toFixed(1)}px,0,0) scale(${(1 - 0.5 * p).toFixed(3)})`;
+      c.style.setProperty('--stack', p.toFixed(3));
+    }
+    const max = rail.scrollWidth - W;
+    if (prev) prev.disabled = rail.scrollLeft <= 2;
+    if (next) next.disabled = rail.scrollLeft >= max - 2;
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(layout); };
+  measure(); layout();
+  rail.addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { measure(); queue(); }, { passive: true });
+  reduce.addEventListener?.('change', queue);
+  prev?.addEventListener('click', () => rail.scrollBy({ left: -pitch * 2, behavior: reduce.matches ? 'auto' : 'smooth' }));
+  next?.addEventListener('click', () => rail.scrollBy({ left: pitch * 2, behavior: reduce.matches ? 'auto' : 'smooth' }));
+
+  // drag to scroll with a mouse (touch and trackpads scroll natively)
+  let down = null, moved = false;
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = { x: e.clientX, left: rail.scrollLeft }; moved = false;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    if (!moved && Math.abs(dx) > 5) { moved = true; rail.classList.add('is-dragging'); }
+    if (moved) rail.scrollLeft = down.left - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!down) return;
+    down = null;
+    if (moved) setTimeout(() => rail.classList.remove('is-dragging'), 0);
+  });
+  rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+})();
