@@ -266,3 +266,12 @@ html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
 .cx-rail-nav button:disabled{opacity:.3;cursor:default}
 .cx-more-head{align-items:center}
 @media (prefers-reduced-motion:reduce){.cx-cards.is-rail .cx-card{will-change:auto}}
+
+/* "Read the full story": plain text link, no box */
+.cx .cx-btn[data-cx-story]{padding:.35rem 0;border:0;border-radius:0;background:none;color:var(--fg);border-bottom:1px solid var(--line);transition:border-color .18s var(--ease),color .18s var(--ease)}
+.cx .cx-btn[data-cx-story]:hover{background:none;color:var(--fg);border-color:var(--fg)}
+.cx-side-name span{text-wrap:balance}
+
+/* Let's connect: sized to its text, centred in the left panel */
+.cx-side-foot{display:flex;justify-content:center}
+.cx-side-foot .cx-btn{width:auto}
