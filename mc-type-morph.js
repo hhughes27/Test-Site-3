@@ -10,9 +10,10 @@
   const FONT_STATES = [
     {family:'"Totally",Arial,sans-serif',weight:'700',style:'normal'},
     {family:'"Palace",Georgia,serif',weight:'400',style:'normal'},
+    {family:'"Totally",Arial,sans-serif',weight:'700',style:'normal'},
     {family:'Georgia,"Times New Roman",serif',weight:'700',style:'italic'},
-    {family:'"Totally",Arial,sans-serif',weight:'700',style:'normal'}
   ];
+  // Base, alternate, base, alternate: every change reforms back to the base face before the next.
   // A longer, visible liquid transformation rather than an almost instantaneous flicker.
   // 1.85 seconds of organic reforming, followed by ~5.1 seconds of crisp lettering.
   const PERIOD = 7000;
