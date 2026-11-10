@@ -6906,3 +6906,17 @@ body.mc-static-header.menu-open .global-menu{transition:opacity .2s ease,transfo
     .mc-panel-contact,.mc-panel-close,.mc-contact-submit,.mc-contact-close,.mc-cap-brief,
     .work-browser-close,.supply-overlay-close,.clear-air-cta,.globe-menu-toggle,.mc-secret-return):active{scale:1}
 }
+
+/* ===== Alignment grid ================================================
+   Every section headline / lead starts on the same line: column 3 of
+   the 12-column content grid (where "Enduring by design" already sat).
+   Column 3 starts at (content width - 11 gaps of 16px)/6 + 2 gaps.
+   ===================================================================== */
+@media (min-width:1000px){
+  .belief .belief-copy{grid-column:3 / -1!important;width:100%!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
+  body #work .work-head h2.work-heading-clean.mc-section-heading{grid-column:3 / 10!important}
+  .clarity-section .clarity-copy{left:calc(var(--runway) + (100% - 2 * var(--runway) - 176px) / 6 + 32px)!important}
+  .momentum-section .momentum-heading{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+  .momentum-section .momentum-heading>div:not(.section-label){grid-column:1 / -1!important;margin-left:calc((100% - 176px) / 6 + 32px)!important}
+  .people-section.mc-people-placeholder .people-head{width:100%!important;column-gap:16px!important;grid-template-columns:calc((100% - 176px) / 6 + 16px) max-content minmax(10rem,1fr)!important}
+}
