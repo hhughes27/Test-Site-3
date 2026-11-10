@@ -28,7 +28,7 @@ html body .footer-stage,html body.brand-at-footer .footer-stage{height:auto!impo
 html body .site-footer,html body.brand-at-footer .site-footer{height:auto!important;min-height:0!important;padding-top:clamp(96px,9vw,130px)!important;padding-bottom:clamp(18px,2vw,28px)!important}
 html body .site-footer .mc-footer-easter-trigger{display:none!important}
 html body .site-footer .footer-utility{position:relative!important;overflow:visible!important;border-top-color:#fff!important}
-.mc-peeker{position:absolute;z-index:3;left:50%;width:clamp(130px,13vw,190px);aspect-ratio:400/251;pointer-events:none;
+.mc-peeker{position:absolute;z-index:3;left:var(--mc-peeker-x,64px);width:clamp(96px,8vw,124px);aspect-ratio:400/251;pointer-events:none;
   top:0;transform:translate(-50%,calc(-${(LINE_FRAC * 100).toFixed(2)}% - .5px))}
 .mc-peeker img{display:block;width:100%;height:100%;transform-origin:50% ${(LINE_FRAC * 100).toFixed(2)}%;
   transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
@@ -39,7 +39,8 @@ html body .site-footer .footer-utility{position:relative!important;overflow:visi
 @keyframes mc-peeker-hit{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-92%) scale(1.15)}}
 .site-footer.mc-thud{animation:mc-thud .32s cubic-bezier(.36,.07,.19,.97)}
 @keyframes mc-thud{20%{transform:translateY(5px)}45%{transform:translateY(-3px)}70%{transform:translateY(1.5px)}100%{transform:none}}
-.mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:opacity .2s ease;will-change:transform}
+.mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:opacity .2s ease;will-change:transform;mix-blend-mode:difference}
+.mc-anvil-canvas.is-dropped{mix-blend-mode:normal}
 body.mc-anvil-ready .mc-anvil-canvas{opacity:1}
 body.mc-anvil-ready .mc-static-header-logo>img{opacity:0!important}
 @media (prefers-reduced-motion:reduce){.mc-peeker img,.site-footer.mc-thud{transition:none;animation:none}}`;
@@ -120,8 +121,9 @@ if (link && img && !reduce) {
   };
 
   const peekerW = () => (peeker ? peeker.getBoundingClientRect().width : 160);
-  const bigW = () => peekerW() * .78;                 // anvil width once it reaches the middle / lands
-  const smallW = () => Math.max(40, markH * 1.05);    // anvil width right after the turn, beside the wordmark
+  // the anvil keeps the emblem's footprint the whole way down
+  const smallW = () => Math.max(40, markH * 1.05);
+  const bigW = smallW;
 
   const layout = () => {
     const r = img.getBoundingClientRect();
@@ -130,6 +132,11 @@ if (link && img && !reduce) {
     x0 = r.left + r.width / 2;
     y0 = r.top + r.height / 2;
     S = Math.ceil(Math.max(markH * 3, bigW() * 1.6));
+    if (peeker && line) {
+      const lr = line.getBoundingClientRect(), pw = peeker.getBoundingClientRect().width;
+      const cx = Math.max(x0, lr.left + pw / 2) - lr.left;
+      line.style.setProperty('--mc-peeker-x', cx.toFixed(1) + 'px');
+    }
     canvas.style.width = canvas.style.height = S + 'px';
     renderer.setSize(S, S, false);
     // trigger: the wordmark reaches the top of "Let's clear the air" (or the footer line comes into view, whichever is later)
@@ -153,13 +160,12 @@ if (link && img && !reduce) {
   // shape on the scroll path
   const pathAt = (sy) => {
     const a = smooth(sy / TURN);
-    const b = smooth((sy - TURN) / Math.max(1, T - TURN));
     const yA = y0 + DROP * a;
     return {
       turn: a,
-      x: lerp(x0, innerWidth / 2, b),
-      y: lerp(yA, innerHeight / 2, b),
-      w: lerp(smallW(), bigW(), b),
+      x: x0,
+      y: yA,
+      w: smallW(),
     };
   };
 
@@ -220,11 +226,15 @@ if (link && img && !reduce) {
       mode = 'rise'; t0 = now; from = s; unland();
     }
     // keep the colour picked at the top of the fall until the anvil lifts off again
-    if (mode === 'path' || mode === 'rise') tintGoal = lightBehind(s.x, s.y) ? STEEL : WHITE;
+    // white like the logo; on the scroll path it blends like the wordmark does
+    tintGoal = WHITE; void lightBehind; void STEEL;
+    canvas.classList.toggle('is-dropped', mode === 'fall' || mode === 'landed');
     tint.lerp(tintGoal, .2);
     const tinting = Math.abs(tint.r - tintGoal.r) > .004;
     if (!tinting) tint.copy(tintGoal);
-    for (const m of meshes) m.color.copy(tint);
+    // flat white while it is still the emblem (like the SVG mark), shading comes in as it turns
+    const glow = .18 + .82 * (1 - smooth(s.turn / .6));
+    for (const m of meshes) { m.color.copy(tint); if (m.emissive) { m.emissive.setRGB(1, 1, 1); m.emissiveIntensity = glow; } }
     render(s);
     if (mode === 'fall' || mode === 'rise' || tinting) raf = requestAnimationFrame(frame);
   };

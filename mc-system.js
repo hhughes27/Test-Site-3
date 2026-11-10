@@ -41,29 +41,31 @@
   (document.fonts?.ready || Promise.resolve()).then(setHead);
   setHead();
 
-  // ---- 3. morph words: every crafted letter takes the exact box of the Helvetica letter it replaces ----
-  // (ink measured with canvas TextMetrics, so different typefaces end up the same visual size)
-  const cvs = document.createElement('canvas').getContext('2d');
+  // ---- 3. morph words: the crafted word keeps its own design but takes the exact width of the
+  //         Helvetica word it replaces (same start, same baseline), so the sentence never gains gaps;
+  //         when it opens with the same Helvetica letter, that letter matches the original exactly ----
   const fontOf = (t) => { const c = getComputedStyle(t); return `${c.fontStyle} ${c.fontWeight} ${parseFloat(c.fontSize)}px ${c.fontFamily}`; };
-  const ink = (t) => {
-    cvs.font = fontOf(t);
-    const m = cvs.measureText(t.textContent);
-    const x = +t.getAttribute('x') || 0, y = +t.getAttribute('y') || 0;
-    return { l: x - m.actualBoundingBoxLeft, r: x + m.actualBoundingBoxRight, t: y - m.actualBoundingBoxAscent, b: y + m.actualBoundingBoxDescent };
-  };
   const fitWord = (svg) => {
-    const N = [...svg.querySelectorAll('.mc-exported-normal text')], W = [...svg.querySelectorAll('.mc-exported-wild text')];
-    if (!N.length || N.length !== W.length) return;
-    W.forEach((w, i) => {
-      w.removeAttribute('transform');
-      const a = ink(N[i]), b = ink(w);
-      const hA = a.b - a.t, hB = b.b - b.t, wA = a.r - a.l, wB = b.r - b.l;
-      if (hA < 1 || hB < 1 || wB < 1) return;
-      // same height as the Helvetica letter, never wider than it plus a little
-      const s = Math.max(.35, Math.min(2.5, Math.min(hA / hB, (wA * 1.25) / wB)));
-      const cxA = (a.l + a.r) / 2, cxB = (b.l + b.r) / 2;
-      w.setAttribute('transform', `translate(${cxA.toFixed(2)} ${a.b.toFixed(2)}) scale(${s.toFixed(4)}) translate(${(-cxB).toFixed(2)} ${(-b.b).toFixed(2)})`);
-    });
+    const gN = svg.querySelector('.mc-exported-normal'), gW = svg.querySelector('.mc-exported-wild');
+    if (!gN || !gW) return;
+    const W = [...gW.querySelectorAll('text')];
+    W.forEach((t) => t.removeAttribute('transform'));
+    let bN, bW;
+    try { bN = gN.getBBox(); bW = gW.getBBox(); } catch (e) { return; }
+    if (bN.width < 1 || bW.width < 1) return;
+    const n0 = gN.querySelector('text'), w0 = W[0];
+    const base = +(n0?.getAttribute('y')) || 313.2;
+    let tf;
+    if (w0 && /helvetica/i.test(w0.style.fontFamily || '')) {
+      // the crafted word opens with the same Helvetica letter ("a" in air): that letter lands exactly
+      // on the original one (same spot, same size) and the rest of the crafted word scales with it
+      const k = (parseFloat(n0.style.fontSize) || 309.4) / (parseFloat(w0.style.fontSize) || 309.4);
+      tf = `translate(${+n0.getAttribute('x')} ${base}) scale(${k.toFixed(4)}) translate(${-w0.getAttribute('x')} ${-w0.getAttribute('y')})`;
+    } else {
+      const k = bN.width / bW.width;
+      tf = `translate(${bN.x.toFixed(2)} ${base}) scale(${k.toFixed(4)}) translate(${(-bW.x).toFixed(2)} ${-base})`;
+    }
+    W.forEach((t) => t.setAttribute('transform', tf));
   };
   const fitAll = () => document.querySelectorAll('.mc-configured-end-svg').forEach(fitWord);
   const fams = new Set();
