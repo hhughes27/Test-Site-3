@@ -20,40 +20,128 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const smooth = (v) => { const t = clamp(v); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-// ---------- footer: smaller, no bouncing icon, the peeker on the line ----------
-const LINE_FRAC = 197 / 251; // where the line sits in footer-peeker.png
+// ---------- footer: smaller, no bouncing icon, the peeking guy on the line ----------
+// The guy is a rig of separate parts (head, pupils, nose, two gripping hands, a pointing hand,
+// two "hurt" arms) so each can move on its own. Drawing is a stand-in: swap the SVG parts (or a
+// Lottie with the same states) for the final character without touching the logic.
+// States:  idle   looks left, right, down at "Get in touch", then points at it (loops)
+//          .is-crushed  hit by the anvil: shoved down behind the bar, only his arms stick up and flail
+//          (class removed)  arms drop, head pops back up
+const LINE_FRAC = 197 / 251; // where the footer line sits in the rig's 400 x 251 box
 const css = document.createElement('style');
 css.textContent = `
 html body .footer-stage,html body.brand-at-footer .footer-stage{height:auto!important;min-height:0!important}
 html body .site-footer,html body.brand-at-footer .site-footer{height:auto!important;min-height:0!important;padding-top:clamp(96px,9vw,130px)!important;padding-bottom:clamp(18px,2vw,28px)!important}
 html body .site-footer .mc-footer-easter-trigger{display:none!important}
 html body .site-footer .footer-utility{position:relative!important;overflow:visible!important;border-top-color:#fff!important}
-.mc-peeker{position:absolute;z-index:3;left:var(--mc-peeker-x,64px);width:clamp(96px,8vw,124px);aspect-ratio:400/251;pointer-events:none;
-  top:0;transform:translate(-50%,calc(-${(LINE_FRAC * 100).toFixed(2)}% - .5px))}
-.mc-peeker img{display:block;width:100%;height:100%;transform-origin:50% ${(LINE_FRAC * 100).toFixed(2)}%;
-  transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
-.mc-peeker.is-crushed img{transform:scale(1.22,.14);transition:transform .09s cubic-bezier(.55,0,1,.45)}
-.mc-peeker-hit{position:absolute;left:50%;top:${(LINE_FRAC * 100).toFixed(2)}%;width:170%;height:60%;transform:translate(-50%,-92%);overflow:visible;opacity:0}
+.mc-peeker{position:absolute;z-index:3;left:var(--mc-peeker-x,64px);width:clamp(104px,8.6vw,132px);aspect-ratio:400/251;pointer-events:none;
+  top:0;transform:translate(-50%,calc(-${(LINE_FRAC * 100).toFixed(2)}% - .5px));--pk-bg:#2463ff}
+.mc-peeker svg.pk{display:block;width:100%;height:100%;overflow:visible}
+.pk .ln{fill:var(--pk-bg);stroke:#fff;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.pk .ln-o{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.pk .ink{fill:#fff}
+.pk *{transform-box:view-box}
+/* idle loop: look left, right, down at the sign, point */
+.pk-eyes{animation:pk-look 7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes pk-look{0%,8%{transform:none}14%,26%{transform:translate(-9px,1px)}32%,44%{transform:translate(10px,-1px)}50%,80%{transform:translate(4px,9px)}86%,100%{transform:none}}
+.pk-head{transform-origin:205px 197px;animation:pk-nod 7s cubic-bezier(.45,0,.2,1) infinite;
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1) .2s}
+@keyframes pk-nod{0%,8%{rotate:0deg}14%,26%{rotate:-4deg}32%,44%{rotate:4deg}50%,80%{rotate:2deg}86%,100%{rotate:0deg}}
+.pk-grip-r{animation:pk-grip 7s steps(1,end) infinite}
+.pk-point{opacity:0;animation:pk-pointing 7s steps(1,end) infinite}
+@keyframes pk-grip{0%,55%{opacity:1}56%,79%{opacity:0}80%,100%{opacity:1}}
+@keyframes pk-pointing{0%,55%{opacity:0}56%,79%{opacity:1}80%,100%{opacity:0}}
+.pk-point-arm{transform-origin:300px 196px;transform:rotate(var(--pk-angle,60deg));animation:pk-jab 7s ease-in-out infinite}
+@keyframes pk-jab{0%,58%{translate:0 0}62%{translate:4px 3px}66%{translate:0 0}70%{translate:4px 3px}74%,100%{translate:0 0}}
+.pk-hands{transition:transform .5s cubic-bezier(.34,1.56,.64,1) .25s,opacity .3s ease .25s}
+.pk-arms{transform:translateY(170px);transition:transform .26s cubic-bezier(.55,0,1,.45) 0s}
+.pk-arm{transform-origin:0 0}
+/* hit */
+.is-crushed .pk-head{transform:translateY(185px) scale(1.08,.86);animation:none;transition:transform .24s cubic-bezier(.55,0,1,.45) 0s}
+.is-crushed .pk-eyes,.is-crushed .pk-grip-r,.is-crushed .pk-point,.is-crushed .pk-point-arm{animation:none}
+.is-crushed .pk-point{opacity:0}
+.is-crushed .pk-hands{transform:translateY(40px);opacity:0;transition:transform .2s cubic-bezier(.55,0,1,.45) 0s,opacity .12s ease .08s}
+.is-crushed .pk-arms{transform:none;transition:transform .42s cubic-bezier(.34,1.56,.64,1) .26s}
+.is-crushed .pk-arm-l{animation:pk-flail-l .46s ease-in-out .6s infinite alternate}
+.is-crushed .pk-arm-r{animation:pk-flail-r .42s ease-in-out .64s infinite alternate}
+@keyframes pk-flail-l{from{rotate:-24deg}to{rotate:-4deg}}
+@keyframes pk-flail-r{from{rotate:22deg}to{rotate:2deg}}
+.is-crushed .pk-wave{animation:pk-wave .22s ease-in-out .6s infinite alternate}
+@keyframes pk-wave{from{rotate:-14deg}to{rotate:14deg}}
+.mc-peeker-hit{position:absolute;left:50%;top:${(LINE_FRAC * 100).toFixed(2)}%;width:150%;height:55%;transform:translate(-50%,-92%);overflow:visible;opacity:0}
 .mc-peeker-hit path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-.mc-peeker.is-crushed .mc-peeker-hit{animation:mc-peeker-hit .5s ease-out .05s both}
+.mc-peeker.is-crushed .mc-peeker-hit{animation:mc-peeker-hit .45s ease-out .02s both}
 @keyframes mc-peeker-hit{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-92%) scale(1.15)}}
-.site-footer.mc-thud{animation:mc-thud .32s cubic-bezier(.36,.07,.19,.97)}
-@keyframes mc-thud{20%{transform:translateY(5px)}45%{transform:translateY(-3px)}70%{transform:translateY(1.5px)}100%{transform:none}}
-.mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:opacity .2s ease;will-change:transform;mix-blend-mode:difference}
+.site-footer.mc-thud{animation:mc-thud .34s cubic-bezier(.36,.07,.19,.97)}
+@keyframes mc-thud{20%{transform:translateY(6px)}45%{transform:translateY(-3px)}70%{transform:translateY(1.5px)}100%{transform:none}}
+.mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:opacity .2s ease;will-change:transform;mix-blend-mode:difference;transform-origin:50% var(--anvil-foot,50%)}
 .mc-anvil-canvas.is-dropped{mix-blend-mode:normal}
+.mc-anvil-canvas.is-thud{animation:anvil-squash .3s cubic-bezier(.3,.7,.4,1)}
+@keyframes anvil-squash{0%{scale:1 1}22%{scale:1.1 .82}55%{scale:.97 1.05}100%{scale:1 1}}
 body.mc-anvil-ready .mc-anvil-canvas{opacity:1}
 body.mc-anvil-ready .mc-static-header-logo>img{opacity:0!important}
-@media (prefers-reduced-motion:reduce){.mc-peeker img,.site-footer.mc-thud{transition:none;animation:none}}`;
+@media (prefers-reduced-motion:reduce){.pk *,.site-footer.mc-thud,.mc-anvil-canvas{animation:none!important;transition:none!important}}`;
 document.head.append(css);
+
+const RIG = `<svg class="pk" viewBox="0 0 400 251" aria-hidden="true">
+<defs><clipPath id="pk-above"><rect x="-200" y="-300" width="800" height="497"/></clipPath></defs>
+<g clip-path="url(#pk-above)">
+  <g class="pk-arms">
+    <g transform="translate(150 262)"><g class="pk-arm pk-arm-l">
+      <path class="ln" d="M-13 0 L-13 -118 Q-13 -130 0 -130 Q13 -130 13 -118 L13 0 Z"/>
+      <g class="pk-wave" style="transform-origin:0 -128px"><path class="ln" d="M-20 -126 Q-28 -150 -16 -160 L-14 -176 Q-12 -186 -4 -180 L-3 -164 L0 -182 Q4 -192 10 -182 L8 -162 L14 -174 Q20 -182 24 -172 L18 -150 Q22 -132 8 -124 Z"/></g>
+    </g></g>
+    <g transform="translate(262 262)"><g class="pk-arm pk-arm-r">
+      <path class="ln" d="M-13 0 L-13 -118 Q-13 -130 0 -130 Q13 -130 13 -118 L13 0 Z"/>
+      <g class="pk-wave" style="transform-origin:0 -128px"><path class="ln" d="M20 -126 Q28 -150 16 -160 L14 -176 Q12 -186 4 -180 L3 -164 L0 -182 Q-4 -192 -10 -182 L-8 -162 L-14 -174 Q-20 -182 -24 -172 L-18 -150 Q-22 -132 -8 -124 Z"/></g>
+    </g></g>
+  </g>
+  <g class="pk-head">
+    <path class="ln-o" d="M112 132 C 100 64, 196 26, 276 36 C 318 42, 334 62, 326 90"/>
+    <path class="ink" d="M326 22 l4 12 l12 -4 l-9 9 l9 9 l-12 -4 l-4 12 l-4 -12 l-12 4 l9 -9 l-9 -9 l12 4 z"/>
+    <circle class="ln" cx="205" cy="168" r="84"/>
+    <ellipse class="ln" cx="178" cy="150" rx="25" ry="31"/>
+    <ellipse class="ln" cx="236" cy="146" rx="25" ry="31"/>
+    <g class="pk-eyes"><ellipse class="ink" cx="182" cy="156" rx="10" ry="14"/><ellipse class="ink" cx="240" cy="152" rx="10" ry="14"/></g>
+    <circle class="ln" cx="210" cy="185" r="13"/>
+  </g>
+</g>
+<g class="pk-hands">
+  <g class="pk-grip-l"><rect class="ln" x="58" y="176" width="25" height="44" rx="12.5"/><rect class="ln" x="84" y="172" width="25" height="48" rx="12.5"/><rect class="ln" x="110" y="176" width="25" height="44" rx="12.5"/></g>
+  <g class="pk-grip-r"><rect class="ln" x="268" y="176" width="25" height="44" rx="12.5"/><rect class="ln" x="294" y="172" width="25" height="48" rx="12.5"/><rect class="ln" x="320" y="176" width="25" height="44" rx="12.5"/></g>
+  <g class="pk-point"><g class="pk-point-arm">
+    <rect class="ln" x="276" y="180" width="40" height="34" rx="16"/>
+    <rect class="ln" x="306" y="186" width="62" height="17" rx="8.5"/>
+    <rect class="ln" x="300" y="200" width="24" height="15" rx="7.5"/>
+  </g></g>
+</g>
+</svg>`;
 
 let peeker = null;
 if (line) {
   peeker = document.createElement('div');
   peeker.className = 'mc-peeker';
   peeker.setAttribute('aria-hidden', 'true');
-  peeker.innerHTML = '<img alt="" src="assets/brand/footer-peeker.png?v=1"/>'
-    + '<svg class="mc-peeker-hit" viewBox="0 0 200 60"><path d="M30 50 L8 40M34 38 L14 22M42 30 L32 8M170 50 L192 40M166 38 L186 22M158 30 L168 8"/></svg>';
+  peeker.innerHTML = RIG + '<svg class="mc-peeker-hit" viewBox="0 0 200 60"><path d="M30 50 L8 40M34 38 L14 22M42 30 L32 8M170 50 L192 40M166 38 L186 22M158 30 L168 8"/></svg>';
   line.append(peeker);
+  // the pointing hand aims at the "Get in touch" heading
+  const sign = footer.querySelector('.footer-contact h3, .footer-contact strong, .footer-contact');
+  const aim = () => {
+    if (!sign) return;
+    const pr = peeker.getBoundingClientRect(), sr = sign.getBoundingClientRect();
+    if (!pr.width) return;
+    const u = pr.width / 400;
+    const hx = pr.left + 300 * u, hy = pr.top + 196 * u;
+    const tx = sr.left + Math.min(sr.width, 140) / 2, ty = sr.top + sr.height / 2;
+    const a = Math.atan2(ty - hy, tx - hx) * 180 / Math.PI;
+    peeker.style.setProperty('--pk-angle', Math.max(-20, Math.min(110, a)).toFixed(1) + 'deg');
+    const bg = getComputedStyle(footer).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)/.test(bg)) peeker.style.setProperty('--pk-bg', bg);
+  };
+  addEventListener('resize', aim, { passive: true });
+  addEventListener('load', aim);
+  new IntersectionObserver((es) => { if (es[0].isIntersecting) aim(); peeker.style.setProperty('--pk-run', es[0].isIntersecting ? 'running' : 'paused'); }).observe(footer);
+  aim();
 }
 
 // ---------- the anvil ----------
@@ -158,16 +246,22 @@ if (link && img && !reduce) {
   };
 
   // shape on the scroll path
+  // after the turn it keeps sinking down the side of the screen as you scroll, ending about
+  // two thirds of the way down when the fall triggers
   const pathAt = (sy) => {
     const a = smooth(sy / TURN);
     const yA = y0 + DROP * a;
+    const b = clamp((sy - TURN) / Math.max(1, T - TURN));
+    const sink = 1 - Math.pow(1 - b, 1.6);
     return {
       turn: a,
       x: x0,
-      y: yA,
+      y: lerp(yA, innerHeight * .64, sink),
       w: smallW(),
     };
   };
+  // scroll speed pushes it further down for a moment (it feels heavier than the page), then it settles
+  let lastY = scrollY, lastT = 0, vel = 0, lead = 0;
 
   const render = (s) => {
     const turn = s.turn;
@@ -192,6 +286,9 @@ if (link && img && !reduce) {
   const land = () => {
     if (!peeker) return;
     peeker.classList.add('is-crushed');
+    const k = bigW() / eW;
+    canvas.style.setProperty('--anvil-foot', (S / 2 + (eH / 2) * k).toFixed(1) + 'px');
+    canvas.classList.remove('is-thud'); void canvas.offsetWidth; canvas.classList.add('is-thud');
     footer.classList.remove('mc-thud'); void footer.offsetWidth; footer.classList.add('mc-thud');
   };
   const unland = () => { peeker?.classList.remove('is-crushed'); };
@@ -200,9 +297,18 @@ if (link && img && !reduce) {
     raf = 0;
     if (!root) return;
     const sy = scrollY;
+    const dt = lastT ? Math.min(64, now - lastT) : 16;
+    lastT = now;
+    const v = dt > 0 ? (sy - lastY) / dt : 0; // px per ms
+    lastY = sy;
+    vel = vel * .75 + v * .25;
+    const want = clamp(vel * 70, -40, Math.min(120, innerHeight * .14));
+    lead += (want - lead) * .14;
+    if (Math.abs(lead) < .2 && Math.abs(vel) < .002) { lead = 0; vel = 0; }
     let s;
     if (mode === 'path') {
       s = pathAt(sy);
+      s.y = Math.min(innerHeight - 40, s.y + lead * smooth(s.turn));
       if (sy >= T && peeker) { mode = 'fall'; t0 = now; from = s; }
     }
     if (mode === 'fall') {
@@ -212,9 +318,12 @@ if (link && img && !reduce) {
       const p = clamp((now - t0) / dur);
       const g = p * p; // gravity
       s = { turn: 1, x: lerp(from.x, to.x, smooth(p)), y: lerp(from.y, to.y, g), w: from.w };
-      if (p >= 1) { mode = 'landed'; land(); }
+      if (p >= 1) { mode = 'landed'; t0 = now; land(); }
     } else if (mode === 'landed') {
       s = { turn: 1, ...landing(bigW()) };
+      // one small bounce after the hit
+      const q = (now - t0) / 380;
+      if (q < 1) s.y -= Math.sin(q * Math.PI) * 14 * (1 - q);
     } else if (mode === 'rise') {
       const p = clamp((now - t0) / 420);
       const e = 1 - Math.pow(1 - p, 3);
@@ -236,7 +345,8 @@ if (link && img && !reduce) {
     const glow = .18 + .82 * (1 - smooth(s.turn / .6));
     for (const m of meshes) { m.color.copy(tint); if (m.emissive) { m.emissive.setRGB(1, 1, 1); m.emissiveIntensity = glow; } }
     render(s);
-    if (mode === 'fall' || mode === 'rise' || tinting) raf = requestAnimationFrame(frame);
+    const bouncing = mode === 'landed' && now - t0 < 400;
+    if (mode === 'fall' || mode === 'rise' || tinting || bouncing || lead !== 0) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
