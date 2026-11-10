@@ -16,6 +16,16 @@
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
+  // back button: returns to the page you came from on this site, otherwise to the work grid
+  (function addBack(){
+    const bar = document.querySelector('.cx-bar'); if (!bar || bar.querySelector('.cx-back')) return;
+    const a = document.createElement('a'); a.className = 'cx-back'; a.href = '../index.html#work'; a.textContent = '← Back';
+    a.addEventListener('click', (e) => {
+      try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}
+    });
+    bar.insertBefore(a, bar.querySelector('.cx-globe'));
+  })();
+
   // full story sheet (?story=true opens it)
   const sheet = document.getElementById('cx-story');
   const setParam = (on) => { const u = new URL(location.href); on ? u.searchParams.set('story', 'true') : u.searchParams.delete('story'); history.replaceState(null, '', u); };
