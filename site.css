@@ -6858,3 +6858,51 @@ body #capabilities .discipline-stage > .discipline-panel[data-discipline-panel="
  body #capabilities .discipline-stage > .discipline-panel[data-discipline-panel="demand"] .discipline-copy h3,
  body #capabilities .discipline-stage > .discipline-panel[data-discipline-panel="tech"] .discipline-copy h3 {font-size:clamp(30px,7.35vw,39px)!important;}
 }
+
+/* ===== Polish pass ===================================================
+   Motion: UI responses 150-300ms, ease-out, no overshoot, exits faster
+   than entrances, and a small press response on every button.
+   Type: no text under ~10px on phones; footer links readable.
+   Layout: the FIND/DO circles no longer collide on phones.
+   ===================================================================== */
+:root{--mc-ease-out:cubic-bezier(.23,1,.32,1)}
+
+/* Press feedback. `scale` composes with any existing transform. */
+:where(.discipline-explore,.discipline-contact,.discipline-tab,.work-all-button,.project-view,
+  .mc-panel-contact,.mc-panel-close,.mc-contact-submit,.mc-contact-close,.mc-cap-brief,
+  .work-browser-close,.supply-overlay-close,.clear-air-cta,.globe-menu-toggle,.mc-secret-return):active{scale:.97}
+
+/* Consistent keyboard focus where a component has none of its own */
+:where(a,button,[role="button"],summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Tabs: quicker, same curve */
+.discipline-system .discipline-tab{transition:background .2s var(--mc-ease-out),color .18s var(--mc-ease-out),transform .2s var(--mc-ease-out)}
+.discipline-system .discipline-tabs::before{transition:transform .3s var(--mc-ease-out)}
+.work-all-button b{transition:transform .2s var(--mc-ease-out)}
+
+/* Menu: opens in 280ms, closes in 200ms */
+body.mc-static-header .globe-menu-toggle{transition:transform .3s var(--mc-ease-out),background .2s ease!important}
+body.mc-static-header .global-menu{transition:opacity .15s ease,transform .2s var(--mc-ease-out),visibility 0s linear .2s!important}
+body.mc-static-header.menu-open .global-menu{transition:opacity .2s ease,transform .28s var(--mc-ease-out),visibility 0s!important}
+
+/* Card meta labels were 8px */
+.project-meta{font-size:max(.52rem,10px)}
+
+/* Footer links were 9px; they're navigation, so make them readable */
+.site-footer .footer-contact address,.site-footer .footer-contact>a,
+.site-footer .footer-nav a,.site-footer .footer-social a{font-size:max(.75rem,11px)}
+
+@media (max-width:600px){
+  /* Overlapping circles: keep the headlines, drop the 9px copy that collided */
+  .clarity-orbit-copy p{display:none}
+  .clarity-orbit-copy small{font-size:10px}
+  /* Smallest labels up to a legible floor */
+  .project-meta,.project-view,.mc-person-meta,.momentum-progress-label,.hero-coordinates{font-size:10.5px}
+  .work .project-stat > p{font-size:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  :where(.discipline-explore,.discipline-contact,.discipline-tab,.work-all-button,.project-view,
+    .mc-panel-contact,.mc-panel-close,.mc-contact-submit,.mc-contact-close,.mc-cap-brief,
+    .work-browser-close,.supply-overlay-close,.clear-air-cta,.globe-menu-toggle,.mc-secret-return):active{scale:1}
+}
