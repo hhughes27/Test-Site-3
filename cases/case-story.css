@@ -246,3 +246,6 @@ html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
 .cx-home svg{flex:0 0 44px;width:44px;height:54px}
 .cx-globe,.cx-back{margin-top:2px}
 @media (max-width:700px){:root{--bar-h:calc(var(--logo-top) + 58px)}.cx-home{font-size:1.3rem}.cx-home svg{flex-basis:36px;width:36px;height:44px}.cx-globe,.cx-back{margin-top:0}}
+
+/* More breathing room on the right of the media column */
+@media (min-width:1000px){.cx-layout{padding-right:clamp(16px,1.7vw,32px)}}
