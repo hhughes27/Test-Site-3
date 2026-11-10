@@ -1053,20 +1053,27 @@ function renderWorkGlobe() {
     const surfacePitch = -Math.atan2(y,Math.hypot(x,z)) * 180 / Math.PI;
     const tiltY = surfaceYaw * mix(1,.018,layoutSpread);
     const tiltX = surfacePitch * mix(1,.018,layoutSpread);
-    node.style.zIndex = String(10 + Math.round(depth * 90));
-    node.style.opacity = String(mix(.7 + depth * .3,.88 + depth * .12,spread));
-    node.style.filter = `brightness(${mix(.72 + depth * .28,.9 + depth * .1,spread).toFixed(3)}) saturate(${mix(.72 + depth * .28,.9 + depth * .1,spread).toFixed(3)})`;
-    node.style.setProperty('--globe-card-radius',`${mix(.55,1.05,layoutSpread).toFixed(2)}rem`);
+    // Write only what changed: per-frame filter / radius / z-index writes forced a repaint of
+    // every card on every frame, which is what made dragging stutter.
+    const g = node.__g || (node.__g = {});
+    const zi = 10 + Math.round(depth * 90);
+    if (g.z !== zi) { node.style.zIndex = String(zi); g.z = zi; }
+    const op = mix(.62 + depth * .38,.86 + depth * .14,spread).toFixed(2);
+    if (g.o !== op) { node.style.opacity = op; g.o = op; }
+    const rad = mix(.55,1.05,layoutSpread).toFixed(1);
+    if (g.r !== rad) { node.style.setProperty('--globe-card-radius',rad + 'rem'); g.r = rad; }
     node.style.transform = `translate3d(${positionX.toFixed(2)}px,${positionY.toFixed(2)}px,${positionZ.toFixed(2)}px) translate(-50%,-50%) scale(${scale.toFixed(3)}) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg)`;
-    node.toggleAttribute('data-globe-front', depth > .52);
-    node.toggleAttribute('data-globe-back', z < 0 && layoutSpread < .5);
+    const front = depth > .52, back = z < 0 && layoutSpread < .5;
+    if (g.f !== front) { node.toggleAttribute('data-globe-front', front); g.f = front; }
+    if (g.b !== back) { node.toggleAttribute('data-globe-back', back); g.b = back; }
   });
 
   workGlobe?.style.setProperty('--globe-rx', `${workGlobeState.x.toFixed(2)}deg`);
   workGlobe?.style.setProperty('--globe-ry', `${workGlobeState.y.toFixed(2)}deg`);
   if (workGlobeCore) {
-    workGlobeCore.style.opacity = String(mix(.68,.82,workGlobeState.spread));
-    workGlobeCore.style.setProperty('--core-scale',String(mix(.95,1.4,workGlobeState.spread)));
+    const co = mix(.68,.82,workGlobeState.spread).toFixed(3), cs = mix(.95,1.4,workGlobeState.spread).toFixed(3);
+    if (workGlobeCore.__o !== co) { workGlobeCore.style.opacity = co; workGlobeCore.__o = co; }
+    if (workGlobeCore.__s !== cs) { workGlobeCore.style.setProperty('--core-scale',cs); workGlobeCore.__s = cs; }
   }
 }
 
