@@ -1,4 +1,4 @@
-/* V21: isolated organic typography for only the word 'air.'. */
+/* V21: isolated organic typography for only the word 'air'. Loops: crafted, hold, back to Helvetica, hold. */
 (() => {
   'use strict';
   const word=document.querySelector('#clear-air-title [data-mc-air]');
@@ -20,11 +20,12 @@
   const blur=document.createElementNS(ns,'feGaussianBlur');blur.setAttribute('in','grown');blur.setAttribute('stdDeviation','0');blur.setAttribute('result','blurred');
   const matrix=document.createElementNS(ns,'feColorMatrix');matrix.setAttribute('in','blurred');matrix.setAttribute('type','matrix');matrix.setAttribute('values','1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0');
   filter.append(morphology,blur,matrix);filterSvg.append(filter);document.body.append(filterSvg);
-  let running=false,complete=false,visible=false,raf=0,runId=0;
+  let running=false,visible=false,raf=0,runId=0,cur=0,timer=0;
+  const HOLD_ALT=3200,HOLD_BASE=2400;
   const clamp=(v)=>Math.min(1,Math.max(0,v));
   const ease=(v)=>{v=clamp(v);return v*v*(3-2*v)};
   function reset(){
-    runId++;cancelAnimationFrame(raf);raf=0;running=false;complete=false;
+    runId++;cancelAnimationFrame(raf);clearTimeout(timer);raf=0;running=false;cur=0;
     normal.style.opacity='1';wild.style.opacity='0';word.style.removeProperty('filter');
     morphology.setAttribute('radius','0');blur.setAttribute('stdDeviation','0');
   }
@@ -50,23 +51,25 @@
       word.style.width=Math.ceil(naturalWidth())+'px';
     }
   }
+  // Morph to the crafted word, hold, reform back to Helvetica, hold, repeat while in view (same rule as "work").
   function animate(){
-    if(running||complete||!visible||reduced.matches||document.hidden)return;
-    running=true; const thisRun=++runId, start=performance.now();
+    if(running||!visible||reduced.matches||document.hidden)return;
+    running=true; const thisRun=++runId, start=performance.now(), target=1-cur;
     const duration=1450;
     word.style.setProperty('filter',`url(#${id})`,'important');
     function tick(now){
       if(thisRun!==runId||!visible||document.hidden){reset();return}
       const t=clamp((now-start)/duration), swell=Math.pow(Math.sin(t*Math.PI),.85);
       const px=parseFloat(getComputedStyle(heading).fontSize)||70;
-      const smooth=ease((t-.30)/.44);
-      normal.style.opacity=String(1-smooth);
-      wild.style.opacity=String(smooth);
+      const m=ease((t-.30)/.44), mix=target?m:1-m;
+      normal.style.opacity=String(1-mix);
+      wild.style.opacity=String(mix);
       morphology.setAttribute('radius',(Math.min(1.75,px*.014)*swell).toFixed(2));
       blur.setAttribute('stdDeviation',(Math.min(7,px*.075)*swell).toFixed(2));
       matrix.setAttribute('values',`1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 ${(1+12*swell).toFixed(3)} ${(-4*swell).toFixed(3)}`);
       if(t<1)raf=requestAnimationFrame(tick);
-      else {normal.style.opacity='0';wild.style.opacity='1';word.style.removeProperty('filter');running=false;complete=true;raf=0;}
+      else {normal.style.opacity=target?'0':'1';wild.style.opacity=target?'1':'0';word.style.removeProperty('filter');running=false;raf=0;cur=target;
+        timer=setTimeout(animate,target?HOLD_ALT:HOLD_BASE);}
     }
     raf=requestAnimationFrame(tick);
   }
