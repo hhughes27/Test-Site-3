@@ -197,3 +197,13 @@ html.mc-light body.pr{--mc-theme-bg:rgba(255,255,255,.6);--mc-theme-fg:#000;--mc
 html.mc-light .pr-menu nav{background:rgba(255,255,255,.6);border-color:var(--gray30);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 html.mc-light .pr-menu a{color:#000}
 html.mc-light .pr-menu a:hover{background:rgba(0,0,0,.06)}
+
+/* Larger header logo (same spec on every page) */
+.pr-home{gap:.72rem;font-size:clamp(1.45rem,2.05vw,1.95rem)}
+.pr-home svg{flex:0 0 44px;width:44px;height:54px}
+.pr-globe,.pr-back{top:calc(var(--logo-top) + 2px)}
+.pr-menu{top:calc(var(--logo-top) + 2px + 1.575rem)}
+.pr-rail{padding-top:calc(var(--logo-top) + 70px + .75rem - var(--pd2))}
+@media (max-width:912px){.pr-rail{padding-top:calc(18px + 44px + 24px)}}
+@media (max-width:700px){.pr-home{font-size:1.3rem}.pr-home svg{flex-basis:36px;width:36px;height:44px}.pr-globe{top:15px}.pr-back{top:15px}.pr-menu{top:calc(var(--logo-top) + 3.15rem + .5rem)}}
+@media (max-width:912px) and (min-width:701px){.pr-menu{top:calc(var(--logo-top) + 3.15rem + .5rem)}}
