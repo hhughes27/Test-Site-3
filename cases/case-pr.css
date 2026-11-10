@@ -190,3 +190,10 @@ html.mc-light body.pr{--mc-theme-bg:rgba(255,255,255,.6);--mc-theme-fg:#000;--mc
   .pr-menu nav{flex-wrap:wrap;justify-content:flex-end;border-radius:1.2rem}
 }
 @media (max-width:700px){.pr-back{height:2.8rem;top:15px;right:calc(16px + 2.8rem + .5rem);padding:0 .95rem}}
+
+/* menu pill follows the theme: light pill with dark type in light mode, like the globe */
+.pr-menu nav{border:1px solid transparent;transition:background-color .5s,border-color .5s}
+.pr-menu a{transition:color .5s,background-color .2s}
+html.mc-light .pr-menu nav{background:rgba(255,255,255,.6);border-color:var(--gray30);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+html.mc-light .pr-menu a{color:#000}
+html.mc-light .pr-menu a:hover{background:rgba(0,0,0,.06)}
