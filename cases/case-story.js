@@ -1,8 +1,7 @@
-// Case study (story layout): globe menu, story sheet, chapter tracking, scroll-lit preview, wireframes.
+// Case study (story layout): globe menu, story sheet, chapter tracking, wireframes.
 (() => {
   'use strict';
   const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // globe menu, same behaviour as the homepage
   const globe = document.querySelector('.cx-globe');
@@ -29,29 +28,7 @@
   sheet?.addEventListener('close', () => setParam(false));
   if (new URLSearchParams(location.search).get('story') === 'true') openSheet(false);
 
-  // story preview: words go from translucent to ink as the paragraph scrolls toward the button
-  const reveal = document.querySelector('.cx-reveal');
-  let words = [];
-  if (reveal) {
-    const text = reveal.textContent.trim().replace(/\s+/g, ' ');
-    reveal.setAttribute('aria-label', text);
-    reveal.innerHTML = text.split(' ').map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-    words = [...reveal.querySelectorAll('.w')];
-  }
-  function light() {
-    if (!reveal) return;
-    if (reduce) { words.forEach((w) => w.style.setProperty('--a', 1)); return; }
-    const r = reveal.getBoundingClientRect(), vh = innerHeight;
-    // 0 when the paragraph's top reaches 85% of the viewport, 1 when its bottom reaches 55%
-    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
-    const n = words.length, soft = 6; // number of words in the fade band: keeps it gradual
-    words.forEach((w, i) => {
-      const t = Math.min(1, Math.max(0, (p * (n + soft) - i) / soft));
-      w.style.setProperty('--a', (0.16 + 0.84 * t).toFixed(3));
-    });
-  }
-
-  // chapter tracking for the right rail and the phone chips
+  // chapter tracking for the left rail and the phone chips
   const links = [...document.querySelectorAll('.cx-index a, .cx-chips a')];
   const ids = [...new Set(links.map((a) => a.hash.slice(1)))];
   const targets = ids.map((id) => document.getElementById(id)).filter(Boolean);
@@ -71,7 +48,7 @@
   }
 
   let ticking = false;
-  const frame = () => { ticking = false; light(); track(); };
+  const frame = () => { ticking = false; track(); };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame);
   frame();
@@ -79,7 +56,7 @@
   // wireframes draw when they come into view
   const wires = document.querySelectorAll('.cx-wire');
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.35 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.4 });
     wires.forEach((w) => io.observe(w));
   } else wires.forEach((w) => w.classList.add('is-in'));
 })();
