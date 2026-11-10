@@ -53,6 +53,12 @@
   addEventListener('resize', frame);
   frame();
 
+  // thanks card (bottom of the rail) opens and closes
+  document.querySelectorAll('.cx-thanks-toggle').forEach((b) => b.addEventListener('click', () => {
+    const card = b.closest('.cx-thanks-card'); const open = !card.classList.contains('is-open');
+    card.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open));
+  }));
+
   // wireframes draw when they come into view
   const wires = document.querySelectorAll('.cx-wire');
   if ('IntersectionObserver' in window) {
