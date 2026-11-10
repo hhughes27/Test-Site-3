@@ -61,7 +61,15 @@
     pending=false;
     const h=innerHeight;
     for(const item of marks){
-      const rect=item.img.getBoundingClientRect();
+      // Measure only the part of the image its clipping container actually shows.
+      // The footer crops the oversized wordmark box, so the raw image rect never
+      // reaches "fully visible" on desktop and the GIF never started.
+      const raw=item.img.getBoundingClientRect();
+      const clipEl=item.mark.closest('.site-footer');
+      const clip=clipEl?clipEl.getBoundingClientRect():null;
+      const top=clip?Math.max(raw.top,clip.top):raw.top;
+      const bottom=clip?Math.min(raw.bottom,clip.bottom):raw.bottom;
+      const rect={top,bottom,height:Math.max(0,bottom-top)};
       const visible=Math.max(0,Math.min(h,rect.bottom)-Math.max(0,rect.top));
       const fraction=rect.height>0?visible/rect.height:0;
       const complete=(rect.top>=-8 && rect.bottom<=h+8 && fraction>=.89);
