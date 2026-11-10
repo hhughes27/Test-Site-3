@@ -50,6 +50,32 @@
       heading.style.setProperty('font-size',size+'px','important');
       word.style.width=Math.ceil(naturalWidth())+'px';
     }
+    align();
+  }
+  // Pin the crafted word to the Helvetica word: its "a" sits exactly on the Helvetica "a"
+  // (same origin, same baseline, same size) and the rest of the crafted word scales with it.
+  function align(){
+    const svg=wild.querySelector('.mc-configured-end-svg');if(!svg)return;
+    const gN=svg.querySelector('.mc-exported-normal'),gW=svg.querySelector('.mc-exported-wild');
+    const tN=gN&&gN.querySelector('text'),tW=gW&&gW.querySelector('text');if(!tN||!tW)return;
+    const text=[...normal.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(!text)return;
+    word.style.setProperty('margin-inline','0','important');
+    const refSize=parseFloat(tN.style.fontSize)||309.4,wildSize=parseFloat(tW.style.fontSize)||refSize;
+    const ax=+tN.getAttribute('x'),ay=+tN.getAttribute('y'),wx=+tW.getAttribute('x'),wy=+tW.getAttribute('y');
+    const vb=(svg.getAttribute('viewBox')||'0 0 1600 435').split(/[\s,]+/).map(Number);
+    const s=(parseFloat(getComputedStyle(normal).fontSize)||64)/refSize;
+    const range=document.createRange();range.selectNodeContents(text);const tr=range.getBoundingClientRect();
+    const probe=document.createElement('span');probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+    normal.append(probe);const baseline=probe.getBoundingClientRect().bottom;probe.remove();
+    const box=wild.getBoundingClientRect();
+    svg.setAttribute('preserveAspectRatio','xMinYMin meet');
+    const set=(k,v)=>svg.style.setProperty(k,v,'important');
+    set('position','absolute');set('transform','none');set('max-width','none');set('max-height','none');
+    set('width',(vb[2]*s)+'px');set('height',(vb[3]*s)+'px');
+    set('left',(tr.left-box.left-(ax-vb[0])*s)+'px');set('top',(baseline-box.top-(ay-vb[1])*s)+'px');
+    const k=refSize/wildSize;
+    gW.style.setProperty('transform-origin','0 0','important');
+    gW.style.setProperty('transform',`translate(${ax}px,${ay}px) scale(${k}) translate(${-wx}px,${-wy}px)`,'important');
   }
   // Morph to the crafted word, hold, reform back to Helvetica, hold, repeat while in view (same rule as "work").
   function animate(){
