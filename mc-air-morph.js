@@ -73,9 +73,9 @@
     set('position','absolute');set('transform','none');set('max-width','none');set('max-height','none');
     set('width',(vb[2]*s)+'px');set('height',(vb[3]*s)+'px');
     set('left',(tr.left-box.left-(ax-vb[0])*s)+'px');set('top',(baseline-box.top-(ay-vb[1])*s)+'px');
-    const k=refSize/wildSize;
-    gW.style.setProperty('transform-origin','0 0','important');
-    gW.style.setProperty('transform',`translate(${ax}px,${ay}px) scale(${k}) translate(${-wx}px,${-wy}px)`,'important');
+    // each crafted letter is fitted to its Helvetica letter by mc-system.js (same box, same size)
+    gW.style.removeProperty('transform');gW.style.removeProperty('transform-origin');
+    void refSize;void wildSize;void wx;void wy;
   }
   // Morph to the crafted word, hold, reform back to Helvetica, hold, repeat while in view (same rule as "work").
   function animate(){
