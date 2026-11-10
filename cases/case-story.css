@@ -249,3 +249,20 @@ html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
 
 /* More breathing room on the right of the media column */
 @media (min-width:1000px){.cx-layout{padding-right:clamp(16px,1.7vw,32px)}}
+
+/* ---------- "More work": smaller cards on a sideways strip that stacks at the right edge ---------- */
+.cx-cards.is-rail{position:relative;display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;padding-bottom:2px;-webkit-user-select:none;user-select:none}
+.cx-cards.is-rail::-webkit-scrollbar{display:none}
+.cx-cards.is-rail.is-dragging{cursor:grabbing}
+.cx-cards.is-rail .cx-card{position:relative;flex:0 0 clamp(150px,13vw,210px);transform-origin:0 38%;will-change:transform;transition:filter .3s}
+.cx-cards.is-rail .cx-card-img{aspect-ratio:4 / 5;border-radius:10px;box-shadow:-6px 0 18px -10px rgba(11,11,10,calc(var(--stack,0) * .55))}
+.cx-cards.is-rail .cx-card strong{font-size:14px}
+.cx-cards.is-rail .cx-card small{font-size:12px}
+.cx-cards.is-rail .cx-card strong,.cx-cards.is-rail .cx-card small{opacity:calc(1 - var(--stack,0) * 1.6)}
+.cx-cards.is-rail .cx-ph span{font-size:9.5px}
+.cx-rail-nav{display:flex;gap:.4rem;margin-left:auto}
+.cx-rail-nav button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font:400 15px/1 var(--text);cursor:pointer;transition:background .18s var(--ease),color .18s var(--ease),opacity .18s}
+.cx-rail-nav button:hover:not(:disabled){background:var(--ink);color:var(--paper-light);border-color:var(--ink)}
+.cx-rail-nav button:disabled{opacity:.3;cursor:default}
+.cx-more-head{align-items:center}
+@media (prefers-reduced-motion:reduce){.cx-cards.is-rail .cx-card{will-change:auto}}
