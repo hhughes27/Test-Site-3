@@ -38,6 +38,12 @@ body.cx{margin:0;background:var(--paper-light);color:var(--fg);font-family:var(-
 .cx-menu a{padding:.62rem .8rem;border-radius:999px;color:#f5f2ea;text-decoration:none;font:400 .6rem/1 var(--text);letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;transition:background .15s ease}
 .cx-menu a:hover,.cx-menu a:focus-visible{background:rgba(255,255,255,.15);outline:none}
 
+/* back to the previous page */
+.cx-back{margin-left:auto;margin-right:.6rem;height:3.15rem;display:inline-flex;align-items:center;padding:0 1.15rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font:500 11px/1 var(--text);letter-spacing:.11em;text-transform:uppercase;transition:background .18s var(--ease),color .18s var(--ease),opacity .15s ease}
+.cx .cx-back:hover{background:var(--ink);color:var(--paper-light);border-color:var(--ink)}
+.menu-open .cx-back{opacity:0;pointer-events:none}
+@media (max-width:700px){.cx-back{height:2.8rem;margin-top:-3px;padding:0 .95rem}}
+
 /* ---------- page grid: quiet rail on the left, media column on the right (after Koto / Porto Rocha) ---------- */
 .cx-layout{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 clamp(1.5rem,2.6vw,2.75rem);padding:0 var(--edge) var(--edge)}
 .cx-main{min-width:0}
