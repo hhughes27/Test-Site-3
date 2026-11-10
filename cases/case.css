@@ -203,3 +203,11 @@ html{scroll-behavior:smooth}
   .cs-nav .cs-pill.is-optional{display:none}
   .cs-sheet{height:calc(100dvh - 1rem)}
 }
+
+/* Logo matches the homepage header exactly on every page: same mark box, type, size and position */
+.cs-bar.cs-wrap{align-items:flex-start;padding:clamp(24px,2.7vw,39px) clamp(1.5rem,6vw,8rem) 16px}
+.cs-home{display:inline-flex;gap:.56rem;font:700 clamp(1.12rem,1.45vw,1.38rem)/1.1 Helvetica,Arial,sans-serif;letter-spacing:-.038em;color:#0b0b0a}
+.cs-home img{flex:0 0 31px;width:31px;height:38px;object-fit:contain;filter:brightness(0)}
+.cs-home span{font-size:104.5%;line-height:1.05}
+@media(max-width:700px){.cs-bar.cs-wrap{padding:18px 16px 12px}}
+@media(max-width:600px){.cs-home{font-size:1.06rem}}
