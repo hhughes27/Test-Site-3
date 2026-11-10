@@ -6933,3 +6933,11 @@ body.mc-static-header.menu-open .global-menu{transition:opacity .2s ease,transfo
 /* Footer anvil lands larger; cracks start at the anvil's base, not the bottom of its box. */
 body #mc-footer-secret ~ #mc-secret-faller.mc-flight-active .mc-secret-impact,
 body #mc-secret-faller.mc-flight-active .mc-secret-impact{top:calc(64% - 4px)!important;width:clamp(120px,15vw,260px)!important}
+
+/* Clear the air: the crafted "air" sits on the headline baseline, and the period is dropped. */
+body #clear-air-title .mc-exported-wild{transform:translateY(26px)}
+body .clear-air-section #clear-air-title .mc-air-period{display:none!important}
+/* Find what matters: text stays left-aligned, the block is centered on the page. */
+@media (min-width:1000px){
+  body .belief .belief-copy{grid-column:1 / -1!important;justify-self:center!important;margin-inline:auto!important}
+}
