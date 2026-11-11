@@ -44,46 +44,32 @@
     }),{passive:true});
   }
 
-  // The two living wordmarks start as the static Helvetica artwork.
-  // Actual file is a GIF; the manifesto's animated-src was incorrectly a PNG in V36.
-  const POSTER='assets/brand/modern-climate-wordmark-morph-static.png?v=6';
-  const GIF='assets/brand/modern-climate-wordmark-morph.webp?v=6';
+  // The two living wordmarks are a short video (white on black, blended onto the page with "screen").
+  // It plays from the start each time the wordmark comes fully into view and rests on its first frame otherwise.
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const marks=[...document.querySelectorAll('.footer-gif-wordmark')].map((mark,index)=>{
-    const img=mark.querySelector('.footer-morph-gif'); if(!img)return null;
-    img.src=POSTER;
-    img.dataset.staticSrc=POSTER;
-    img.dataset.animatedSrc=GIF;
-    return {img,mark,index,playing:false,armed:true};
+  const marks=[...document.querySelectorAll('.footer-gif-wordmark')].map((mark)=>{
+    const v=mark.querySelector('video.footer-morph-gif'); if(!v)return null;
+    v.muted=true;v.playsInline=true;
+    return {v,mark,playing:false,armed:true};
   }).filter(Boolean);
-  let counter=0,pending=false;
+  let pending=false;
   function update(){
     pending=false;
     const h=innerHeight;
     for(const item of marks){
-      // Measure only the part of the image its clipping container actually shows.
-      // The footer crops the oversized wordmark box, so the raw image rect never
-      // reaches "fully visible" on desktop and the GIF never started.
-      const raw=item.img.getBoundingClientRect();
-      const clipEl=item.mark.closest('.site-footer');
-      const clip=clipEl?clipEl.getBoundingClientRect():null;
-      const top=clip?Math.max(raw.top,clip.top):raw.top;
-      const bottom=clip?Math.min(raw.bottom,clip.bottom):raw.bottom;
-      const rect={top,bottom,height:Math.max(0,bottom-top)};
-      const visible=Math.max(0,Math.min(h,rect.bottom)-Math.max(0,rect.top));
-      const fraction=rect.height>0?visible/rect.height:0;
-      const complete=(rect.top>=-8 && rect.bottom<=h+8 && fraction>=.89);
-      const possible=(rect.height>h*.95 && fraction>=.82 && rect.top<=h*.1);
-      const shouldPlay=!reduced.matches && (complete||possible);
+      const r=item.v.getBoundingClientRect();
+      if(!r.height)continue;
+      const visible=Math.max(0,Math.min(h,r.bottom)-Math.max(0,r.top));
+      const fraction=visible/r.height;
+      const shouldPlay=!reduced.matches && fraction>=.9;
       if(shouldPlay && item.armed && !item.playing){
         item.playing=true;item.armed=false;
-        // Query parameter creates a fresh decoder timeline, rather than resuming the cached GIF midway.
-        const join=GIF.includes('?')?'&':'?';
-        item.img.src=GIF+join+'mc_play='+(++counter);
-      }else if((fraction<.55 || rect.bottom<0 || rect.top>h) && item.playing){
-        item.playing=false;item.img.src=POSTER;
+        try{item.v.currentTime=0}catch(e){}
+        const p=item.v.play();if(p&&p.catch)p.catch(()=>{item.playing=false;item.armed=true});
+      }else if(fraction<.2 && item.playing){
+        item.playing=false;item.v.pause();try{item.v.currentTime=0}catch(e){}
       }
-      if(fraction<.50)item.armed=true;
+      if(fraction<.2)item.armed=true;
     }
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
