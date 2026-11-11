@@ -1,0 +1,100 @@
+/* Copy deck pass: the hero in Fabiola Capitals, one button system, and the new Growth / Work-that-shifts sections.
+   Loads after mc-system.css. */
+:root{
+  --mc-paper:#f4f3ef;--mc-black:#080808;
+  --mc-hero-font:"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mc-col:var(--mc-head-x,clamp(20px,23.5vw,338px));
+}
+
+/* ---------- hero: white Fabiola Capitals, "Made" sits under "change" ---------- */
+html body .hero .hero-title{
+  margin:0!important;align-self:center!important;color:#fff!important;
+  font-family:var(--mc-hero-font)!important;font-weight:400!important;font-style:normal!important;
+  font-size:var(--mc-hero-fs,clamp(52px,9.4vw,152px))!important;line-height:.98!important;letter-spacing:0!important;text-transform:uppercase!important;
+  padding-left:var(--mc-col)!important;padding-right:var(--pad,24px)!important;min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important}
+html body .hero .hero-title .hero-line{display:block!important;white-space:nowrap!important;margin:0!important;letter-spacing:0!important;word-spacing:0!important}
+html body .hero .hero-title .hero-line-two{margin-left:var(--mc-hero-offset,0px)!important;margin-top:.04em!important}
+html body .hero .hero-title span{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+
+/* ---------- one button ---------- */
+html body .mc-btn,
+html body .discipline-system .discipline-tabs .discipline-tab,
+html body .clear-air-section .clear-air-content .clear-air-cta.mc-btn{
+  --b-fg:var(--mc-paper);--b-bg:transparent;--b-line:rgba(244,243,239,.5);--b-fg-h:var(--mc-black);--b-bg-h:var(--mc-paper);
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:var(--btn-h,44px)!important;min-height:0!important;padding:0 22px!important;margin:0!important;
+  border:1px solid var(--b-line)!important;border-radius:999px!important;background:var(--b-bg)!important;color:var(--b-fg)!important;
+  font-family:var(--f-sans)!important;font-size:var(--t-label,11px)!important;font-weight:500!important;line-height:1!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;white-space:nowrap!important;text-decoration:none!important;
+  width:auto!important;box-shadow:none!important;cursor:pointer;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out,scale .15s ease-out!important}
+/* caps sit optically centred: trim the box to cap height, or nudge down where trimming isn't supported */
+html body .mc-btn,html body .discipline-system .discipline-tabs .discipline-tab{padding-top:.1em!important}
+@supports (text-box:trim-both cap alphabetic){
+  html body .mc-btn,html body .discipline-system .discipline-tabs .discipline-tab{padding-top:0!important;text-box:trim-both cap alphabetic}}
+html body .mc-btn::before,html body .mc-btn::after{content:none!important}
+html body .mc-btn *,html body .discipline-system .discipline-tab *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}
+@media (hover:hover){
+  html body .mc-btn:hover,html body .discipline-system .discipline-tabs .discipline-tab:hover{background:var(--b-bg-h)!important;color:var(--b-fg-h)!important;border-color:var(--b-bg-h)!important}}
+html body .mc-btn:active,html body .discipline-system .discipline-tab:active{scale:.96}
+html body .mc-btn:focus-visible,html body .discipline-system .discipline-tab:focus-visible{outline:2px solid var(--mc-paper);outline-offset:3px}
+
+/* tabs: same pill, one row, the active one filled */
+html body .discipline-system .discipline-tabs{
+  display:flex!important;gap:8px!important;flex-wrap:wrap!important;width:auto!important;max-width:none!important;justify-content:flex-start!important;
+  margin-top:0!important;margin-right:0!important;margin-bottom:24px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
+html body .discipline-system .discipline-tabs::before,html body .discipline-system .discipline-tabs::after{content:none!important;display:none!important}
+html body .discipline-system .discipline-tabs .discipline-tab{flex:0 0 auto!important;transform:none!important}
+html body .discipline-system .discipline-tabs .discipline-tab.is-active,
+html body .discipline-system .discipline-tabs .discipline-tab[aria-selected="true"]{background:var(--mc-paper)!important;color:var(--mc-black)!important;border-color:var(--mc-paper)!important}
+html body .discipline-system .discipline-copy{display:block!important}
+html body .discipline-system .discipline-copy h3{
+  margin:0!important;max-width:16ch;font-family:var(--f-sans)!important;font-size:var(--t-h2,38px)!important;font-weight:700!important;
+  line-height:1.04!important;letter-spacing:-.035em!important;word-spacing:normal!important;text-transform:none!important}
+
+/* ---------- belief CTA under the intro copy ---------- */
+html body .belief .belief-copy .belief-cta{margin:40px 0 0!important;align-self:flex-start}
+
+/* ---------- momentum CTA ---------- */
+html body .momentum-section .momentum-cta{padding:0 var(--pad,24px) clamp(64px,8vw,120px) var(--mc-col)}
+html body .momentum-section .momentum-cta .mc-btn{margin:0!important}
+
+/* ---------- clarity CTA ---------- */
+html body .clarity-section .clarity-copy .mc-btn{margin-top:32px!important}
+
+/* ---------- growth + work that shifts ---------- */
+html body .growth-section,html body .shifts-section{
+  position:relative;background:var(--mc-black);color:var(--mc-paper);
+  padding:clamp(96px,11vw,176px) var(--pad,24px) clamp(96px,11vw,176px) var(--mc-col)}
+html body .growth-section h2,html body .shifts-section h2{
+  margin:0 0 24px!important;max-width:14ch;font-family:var(--f-sans)!important;font-size:var(--t-h1,76px)!important;font-weight:700!important;
+  line-height:.96!important;letter-spacing:-.045em!important;color:var(--mc-paper)!important}
+html body .growth-section .growth-deck,html body .shifts-section p{
+  margin:0 0 40px!important;max-width:42em;font-family:var(--f-sans)!important;font-size:var(--t-body,16px)!important;line-height:1.5!important;color:rgba(244,243,239,.72)!important}
+html body .growth-stats{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(244,243,239,.18)}
+html body .growth-stats li{padding:28px 24px 0 0;margin:0}
+html body .growth-stats li+li{padding-left:24px;border-left:1px solid rgba(244,243,239,.18)}
+html body .growth-stats strong{display:block;font-family:var(--f-sans);font-size:var(--t-h1,76px);font-weight:700;line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--mc-paper)}
+html body .growth-stats p{margin:16px 0 0;font-family:var(--f-sans);font-size:var(--t-small,13px);line-height:1.45;color:rgba(244,243,239,.6)}
+@media (max-width:900px){html body .growth-stats{grid-template-columns:1fr 1fr}html body .growth-stats li:nth-child(3){padding-left:0;border-left:0}html body .growth-stats li:nth-child(n+3){border-top:1px solid rgba(244,243,239,.18);margin-top:28px}}
+@media (max-width:520px){html body .growth-stats{grid-template-columns:1fr}html body .growth-stats li,html body .growth-stats li+li{padding-left:0;border-left:0}html body .growth-stats li+li{border-top:1px solid rgba(244,243,239,.18);margin-top:28px}}
+
+/* ---------- clear the air: heading, question, button stacked on the headline column ---------- */
+html body .clear-air-section .clear-air-content{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:0!important}
+html body .clear-air-section .clear-air-content p{display:block!important;margin:16px 0 32px!important;font-family:var(--f-sans)!important;font-size:var(--t-h3,24px)!important;line-height:1.3!important;letter-spacing:-.022em!important;color:#fff!important}
+html body .clear-air-section .clear-air-content .clear-air-cta.mc-btn{position:static!important;transform:none!important;align-self:flex-start!important;margin:0!important;--b-line:rgba(255,255,255,.78)}
+
+/* ---------- footer: icon-only socials, aligned to the same baseline as the nav ---------- */
+html body .footer-social a{display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:32px}
+html body .footer-social a span{display:none!important}
+
+@media (max-width:700px){
+  html body .hero .hero-title{padding-left:var(--pad,20px)!important}
+  html body .growth-section,html body .shifts-section{padding-left:var(--pad,20px)}
+  html body .momentum-section .momentum-cta{padding-left:var(--pad,20px)}
+}
+
+/* deck copy: "Let’s clear the air." keeps its period; the momentum step counter isn't in the deck */
+html body .clear-air-section #clear-air-title .mc-air-period{display:inline!important;opacity:1!important;visibility:visible!important;position:static!important;transform:none!important}
+html body .momentum-section .momentum-progress-label{display:none!important}
+html body .clarity-section .clarity-copy{position:relative;z-index:3;padding-bottom:40px}
