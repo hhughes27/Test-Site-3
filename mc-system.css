@@ -208,3 +208,6 @@ html body .belief .belief-copy>.belief-footer-wordmark.footer-living-wordmark.fo
   position:absolute!important;inset:auto!important;top:50%!important;left:calc(var(--fw)*-6.73%)!important;
   width:calc(var(--fw)*113.4%)!important;max-width:none!important;height:auto!important;transform:translateY(-50%)!important;object-fit:fill!important}
 @media (max-width:760px){html body .belief .belief-copy>.belief-footer-wordmark.footer-living-wordmark.footer-gif-wordmark.belief-footer-wordmark{--fw:.94}}
+
+/* the morph image is now cropped to the wordmark strip (1920 x 280): no blend mode needed on black, and keep it on its own layer */
+html body .footer-gif-wordmark .footer-morph-gif.footer-morph-gif{mix-blend-mode:normal!important;filter:none!important;will-change:transform;backface-visibility:hidden}
