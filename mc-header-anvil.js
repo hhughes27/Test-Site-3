@@ -258,10 +258,16 @@ if (link && img && !reduce) {
   let landedState = false;
   const hit = peeker ? Object.assign(document.createElement('button'), { type: 'button', className: 'mc-anvil-hit' }) : null;
   if (hit) {
-    hit.setAttribute('aria-label', 'Open the anvil store');
+    hit.setAttribute('aria-label', 'Open MC Supply, merch drop 001');
     hit.tabIndex = -1;
     peeker.append(hit);
-    hit.addEventListener('click', () => window.mcOpenAnvilStore?.());
+    hit.addEventListener('click', () => {
+      // the MC Supply / Merch Drop 001 popup that lives in the page (mc-supply/)
+      const d = document.getElementById('supply-overlay');
+      if (!d) return;
+      if (!d.open) d.showModal();
+      document.body.classList.add('supply-overlay-open');
+    });
   }
   const setLanded = (on) => {
     if (on === landedState || !peeker) return;
