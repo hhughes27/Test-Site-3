@@ -18,7 +18,6 @@ html body .hero .hero-title span{font:inherit!important;color:inherit!important;
 
 /* ---------- one button ---------- */
 html body .mc-btn,
-html body .discipline-system .discipline-tabs .discipline-tab,
 html body .clear-air-section .clear-air-content .clear-air-cta.mc-btn{
   --b-fg:var(--mc-paper);--b-bg:transparent;--b-line:rgba(244,243,239,.5);--b-fg-h:var(--mc-black);--b-bg-h:var(--mc-paper);
   box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
@@ -29,28 +28,15 @@ html body .clear-air-section .clear-air-content .clear-air-cta.mc-btn{
   width:auto!important;box-shadow:none!important;cursor:pointer;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out,scale .15s ease-out!important}
 /* caps sit optically centred: trim the box to cap height, or nudge down where trimming isn't supported */
-html body .mc-btn,html body .discipline-system .discipline-tabs .discipline-tab{padding-top:.1em!important}
+html body .mc-btn{padding-top:.1em!important}
 @supports (text-box:trim-both cap alphabetic){
-  html body .mc-btn,html body .discipline-system .discipline-tabs .discipline-tab{padding-top:0!important;text-box:trim-both cap alphabetic}}
+  html body .mc-btn{padding-top:0!important;text-box:trim-both cap alphabetic}}
 html body .mc-btn::before,html body .mc-btn::after{content:none!important}
-html body .mc-btn *,html body .discipline-system .discipline-tab *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}
+html body .mc-btn *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}
 @media (hover:hover){
-  html body .mc-btn:hover,html body .discipline-system .discipline-tabs .discipline-tab:hover{background:var(--b-bg-h)!important;color:var(--b-fg-h)!important;border-color:var(--b-bg-h)!important}}
-html body .mc-btn:active,html body .discipline-system .discipline-tab:active{scale:.96}
-html body .mc-btn:focus-visible,html body .discipline-system .discipline-tab:focus-visible{outline:2px solid var(--mc-paper);outline-offset:3px}
-
-/* tabs: same pill, one row, the active one filled */
-html body .discipline-system .discipline-tabs{
-  display:flex!important;gap:8px!important;flex-wrap:wrap!important;width:auto!important;max-width:none!important;justify-content:flex-start!important;
-  margin-top:0!important;margin-right:0!important;margin-bottom:24px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
-html body .discipline-system .discipline-tabs::before,html body .discipline-system .discipline-tabs::after{content:none!important;display:none!important}
-html body .discipline-system .discipline-tabs .discipline-tab{flex:0 0 auto!important;transform:none!important}
-html body .discipline-system .discipline-tabs .discipline-tab.is-active,
-html body .discipline-system .discipline-tabs .discipline-tab[aria-selected="true"]{background:var(--mc-paper)!important;color:var(--mc-black)!important;border-color:var(--mc-paper)!important}
-html body .discipline-system .discipline-copy{display:block!important}
-html body .discipline-system .discipline-copy h3{
-  margin:0!important;max-width:16ch;font-family:var(--f-sans)!important;font-size:var(--t-h2,38px)!important;font-weight:700!important;
-  line-height:1.04!important;letter-spacing:-.035em!important;word-spacing:normal!important;text-transform:none!important}
+  html body .mc-btn:hover{background:var(--b-bg-h)!important;color:var(--b-fg-h)!important;border-color:var(--b-bg-h)!important}}
+html body .mc-btn:active{scale:.96}
+html body .mc-btn:focus-visible{outline:2px solid var(--mc-paper);outline-offset:3px}
 
 /* ---------- belief CTA under the intro copy ---------- */
 html body .belief .belief-copy .belief-cta{margin:40px 0 0!important;align-self:flex-start}
@@ -98,3 +84,32 @@ html body .footer-social a span{display:none!important}
 html body .clear-air-section #clear-air-title .mc-air-period{display:inline!important;opacity:1!important;visibility:visible!important;position:static!important;transform:none!important}
 html body .momentum-section .momentum-progress-label{display:none!important}
 html body .clarity-section .clarity-copy{position:relative;z-index:3;padding-bottom:40px}
+
+/* ---------- headline type: Fabiola Capitals for headlines, Helvetica for subheads and body ---------- */
+html body .hero .hero-title,
+html body #discipline-title,html body #momentum-title,html body #growth-title,html body #clarity-title,html body #work-title,
+html body #clear-air-title,html body #clear-air-title .mc-air-line,html body #clear-air-title .mc-air-period,
+html body #work-title .mc-work-line,
+html body #capabilities .discipline-stage > .discipline-panel .discipline-copy h3,
+html body #capabilities .discipline-stage > .discipline-panel[data-discipline-panel] .discipline-copy h3,
+html body .mc-panel-hero h2,html body #mc-contact-title,html body .mc-footer-secret-v22 h2{
+  font-family:var(--mc-hero-font)!important;font-weight:400!important;font-style:normal!important;
+  letter-spacing:0!important;word-spacing:0!important;text-transform:uppercase!important}
+html body #discipline-title,html body #momentum-title,html body #growth-title,html body #clarity-title,html body #work-title,html body #clear-air-title{line-height:.96!important}
+
+/* ---------- the sky frame: the site sits a few pixels inside a moving sky, rounded at the top ---------- */
+:root{--mc-frame:10px;--mc-frame-r:16px}
+.mc-sky-frame{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#7fb2e6;clip-path:var(--mc-frame-clip,none)}
+.mc-sky-frame video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:700px){:root{--mc-frame:6px;--mc-frame-r:12px}}
+@media print{.mc-sky-frame{display:none}}
+
+/* ---------- clarity: the merged shape is a window onto the sky, the copy on it is white ---------- */
+html body .clarity-section .clarity-fluid-stage{background:#080808}
+html body .clarity-section .clarity-metaballs{z-index:0!important}
+html body .clarity-section .clarity-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;mix-blend-mode:multiply;pointer-events:none}
+html body .clarity-section .clarity-orbit{z-index:2}
+html body .clarity-section .clarity-fluid-result{z-index:3;color:#fff!important;text-shadow:0 1px 18px rgba(0,40,90,.35)}
+html body .clarity-section .clarity-fluid-result strong,html body .clarity-section .clarity-fluid-result p{color:#fff!important}
+html body .work .work-head #work-title,html body .work .work-head #work-title .mc-work-line{font-size:var(--t-h1,76px)!important;white-space:normal!important}
+html body .work .work-head{align-items:end!important;column-gap:48px!important}
