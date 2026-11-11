@@ -105,7 +105,7 @@ html body #discipline-title,html body #momentum-title,html body #growth-title,ht
 html{background:#7da8c8!important}
 html body{background:transparent!important}
 .mc-sky-frame{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:#7da8c8}
-.mc-sky-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.mc-sky-frame video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(12px);transform:scale(1.08)}
 html body > main{clip-path:inset(var(--mc-frame) var(--mc-frame) 0 var(--mc-frame) round var(--mc-frame-r) var(--mc-frame-r) 0 0)}
 html body .clear-air-section{background:transparent!important}
 html body .clear-air-section .clear-air-video,html body .clear-air-section .clear-air-frost{visibility:hidden!important}
@@ -118,7 +118,35 @@ html body .clarity-section .clarity-sky{position:absolute;inset:0;width:100%;hei
 html body .clarity-section .clarity-orbit{z-index:2}
 html body .clarity-section .clarity-fluid-result{z-index:3;color:#fff!important;text-shadow:0 1px 18px rgba(0,40,90,.35)}
 html body .clarity-section .clarity-fluid-result strong,html body .clarity-section .clarity-fluid-result p{color:#fff!important}
-html body .work .work-head #work-title,html body .work .work-head #work-title .mc-work-line{font-size:var(--t-h1,76px)!important;white-space:normal!important}
 html body .work .work-head{align-items:end!important;column-gap:48px!important}
-html body .clear-air-section .clear-air-shade{opacity:.18!important}
-html body > .footer-stage{clip-path:inset(-60vh var(--mc-frame) 0 var(--mc-frame))}
+
+/* ---------- pass 3 ---------- */
+/* hero: centred, as big as the screen allows (sized in mc-deck.js) */
+html body .hero .hero-title{padding-left:var(--mc-hero-x,var(--pad,24px))!important;padding-right:0!important}
+/* let's clear the air: no fill, no watermark - the site's sky is the background */
+html body .clear-air-section .clear-air-sticky{background:transparent!important}
+html body .clear-air-section .clear-air-shade,html body .clear-air-section .clear-air-ghost{display:none!important}
+/* big headlines fill their column (font size set in mc-deck.js) */
+html body [data-mc-fit]{display:block!important;width:100%!important;max-width:none!important;white-space:nowrap!important;
+  line-height:.9!important}
+html body [data-mc-fit] *{font-size:inherit!important;white-space:nowrap!important}
+html body .discipline-intro,html body .discipline-intro-copy,html body .momentum-heading,html body .momentum-heading>div,
+html body .growth-inner,html body .clarity-copy{max-width:none!important}
+html body .discipline-intro-copy,html body .momentum-heading>div,html body .clarity-copy{width:calc(100% - 0px)!important;flex:1 1 auto!important}
+html body .work .work-head{display:block!important}
+html body .work .work-head .work-head-side{display:flex!important;align-items:center;justify-content:space-between;gap:32px;max-width:none!important;width:100%!important;margin-top:32px!important}
+html body .work .work-head .work-head-side p{max-width:36em!important;margin:0!important}
+/* bell curve labels on the type system */
+html body .momentum-section .momentum-callout h3{font-family:var(--f-sans)!important;font-weight:700!important;font-size:var(--t-h3,24px)!important;letter-spacing:.02em!important;line-height:1.1!important;text-transform:uppercase!important}
+html body .momentum-section .momentum-heading .momentum-btn{margin-top:28px!important}
+/* clarity: the merged shape shows the site's own sky, same blur, fixed like the background */
+html body .clarity-section .clarity-sky{filter:blur(12px);transform:scale(1.08)}
+
+/* header: logo and globe tucked into the corners of the framed page */
+html body .mc-static-header-logo{position:fixed!important;left:calc(var(--mc-frame) + 22px)!important;top:calc(var(--mc-frame) + 20px)!important;margin:0!important;transform:none!important}
+html body .globe-menu-toggle{position:fixed!important;right:calc(var(--mc-frame) + 22px)!important;left:auto!important;top:calc(var(--mc-frame) + 17px)!important;margin:0!important;transform:none!important}
+@media (max-width:700px){
+  html body .mc-static-header-logo{left:calc(var(--mc-frame) + 14px)!important;top:calc(var(--mc-frame) + 14px)!important}
+  html body .globe-menu-toggle{right:calc(var(--mc-frame) + 12px)!important;top:calc(var(--mc-frame) + 11px)!important}
+}
+html body .work .work-head #work-title .mc-work-line{font-size:inherit!important;letter-spacing:0!important}
