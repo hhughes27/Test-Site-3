@@ -97,12 +97,19 @@ html body .mc-panel-hero h2,html body #mc-contact-title,html body .mc-footer-sec
   letter-spacing:0!important;word-spacing:0!important;text-transform:uppercase!important}
 html body #discipline-title,html body #momentum-title,html body #growth-title,html body #clarity-title,html body #work-title,html body #clear-air-title{line-height:.96!important}
 
-/* ---------- the sky frame: the site sits a few pixels inside a moving sky, rounded at the top ---------- */
-:root{--mc-frame:10px;--mc-frame-r:16px}
-.mc-sky-frame{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#7fb2e6;clip-path:var(--mc-frame-clip,none)}
+/* ---------- the sky: one fixed "Let's clear the air" sky behind the whole site ----------
+   The site is inset a few pixels on the sides and top (rounded top corners), so the sky frames it;
+   at "Let's clear the air" the section goes clear and the same sky fills the screen. */
+:root{--mc-frame:16px;--mc-frame-r:22px}
+@media (max-width:700px){:root{--mc-frame:8px;--mc-frame-r:14px}}
+html{background:#7da8c8!important}
+html body{background:transparent!important}
+.mc-sky-frame{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:#7da8c8}
 .mc-sky-frame video{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:700px){:root{--mc-frame:6px;--mc-frame-r:12px}}
-@media print{.mc-sky-frame{display:none}}
+html body > main{clip-path:inset(var(--mc-frame) var(--mc-frame) 0 var(--mc-frame) round var(--mc-frame-r) var(--mc-frame-r) 0 0)}
+html body .clear-air-section{background:transparent!important}
+html body .clear-air-section .clear-air-video,html body .clear-air-section .clear-air-frost{visibility:hidden!important}
+@media print{.mc-sky-frame{display:none}html body > main,html body > .footer-stage{clip-path:none}}
 
 /* ---------- clarity: the merged shape is a window onto the sky, the copy on it is white ---------- */
 html body .clarity-section .clarity-fluid-stage{background:#080808}
@@ -113,3 +120,5 @@ html body .clarity-section .clarity-fluid-result{z-index:3;color:#fff!important;
 html body .clarity-section .clarity-fluid-result strong,html body .clarity-section .clarity-fluid-result p{color:#fff!important}
 html body .work .work-head #work-title,html body .work .work-head #work-title .mc-work-line{font-size:var(--t-h1,76px)!important;white-space:normal!important}
 html body .work .work-head{align-items:end!important;column-gap:48px!important}
+html body .clear-air-section .clear-air-shade{opacity:.18!important}
+html body > .footer-stage{clip-path:inset(-60vh var(--mc-frame) 0 var(--mc-frame))}
