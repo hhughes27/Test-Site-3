@@ -46,8 +46,8 @@
 
   // The two living wordmarks start as the static Helvetica artwork.
   // Actual file is a GIF; the manifesto's animated-src was incorrectly a PNG in V36.
-  const POSTER='assets/brand/modern-climate-wordmark-morph-static.png?v=3';
-  const GIF='assets/brand/modern-climate-wordmark-morph.webp?v=3';
+  const POSTER='assets/brand/modern-climate-wordmark-morph-static.png?v=4';
+  const GIF='assets/brand/modern-climate-wordmark-morph.webp?v=4';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const marks=[...document.querySelectorAll('.footer-gif-wordmark')].map((mark,index)=>{
     const img=mark.querySelector('.footer-morph-gif'); if(!img)return null;
