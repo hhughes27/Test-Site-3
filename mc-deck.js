@@ -49,23 +49,21 @@
   };
   document.addEventListener('click', (e) => { if (e.target.closest('.discipline-tab')) setTimeout(fitHeads, 60); });
 
-  // 3. The sky frame: the page sits inside the sky on the left, right and top edge, all the way down.
-  const main = document.querySelector('body > main');
-  let raf = 0;
+  // 3. The sky frame's top edge: a fixed strip with rounded inner corners; its shape only changes on resize.
+  const topStrip = document.querySelector('.mc-sky-top');
   const frame = () => {
-    raf = 0;
-    if (!main) return;
+    if (!topStrip) return;
     const cs = getComputedStyle(root);
     const f = parseFloat(cs.getPropertyValue('--mc-frame')) || 16, r = parseFloat(cs.getPropertyValue('--mc-frame-r')) || 22;
-    const top = Math.max(0, -main.getBoundingClientRect().top) + f;
-    main.style.clipPath = `inset(${top}px ${f}px 0 ${f}px round ${r}px ${r}px 0 0)`;
+    const w = topStrip.clientWidth, h = f + r + 2;
+    topStrip.style.setProperty('--mc-top-clip', `path(evenodd, "M0 0H${w}V${h}H0Z M${f} ${h}V${f + r}A${r} ${r} 0 0 1 ${f + r} ${f}H${w - f - r}A${r} ${r} 0 0 1 ${w - f} ${f + r}V${h}Z")`);
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const kick = () => {};
 
   // 4. Clarity's window shows the same sky, in step with the background.
   const bg = document.querySelector('.mc-sky-frame video');
-  const win = document.querySelector('.clarity-sky');
-  if (bg && win) setInterval(() => { if (Math.abs(win.currentTime - bg.currentTime) > .15) win.currentTime = bg.currentTime; }, 1000);
+  const followers = [document.querySelector('.clarity-sky'), document.querySelector('.mc-sky-top video')].filter(Boolean);
+  if (bg) setInterval(() => { for (const v of followers) if (Math.abs(v.currentTime - bg.currentTime) > .12) v.currentTime = bg.currentTime; }, 1000);
 
   // 5. Hero small copy sits under the wordmark text.
   const placeKicker = () => {

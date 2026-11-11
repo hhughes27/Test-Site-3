@@ -7,7 +7,6 @@
 // Model: assets/3d/modern-climate-logo-base-transition.glb (same one the hidden 515 story uses).
 import * as THREE from 'three';
 import { GLTFLoader } from './assets/3d/vendor/GLTFLoader.js';
-import { ironify, setIron, setReveal, studioEnvironment } from './assets/3d/mc-iron.js';
 
 const link = document.querySelector('.mc-static-header-logo');
 const img = link?.querySelector(':scope > img');
@@ -122,6 +121,24 @@ if (line) {
 // and drifts over to sit above the guy's head. Below "Let's clear the air" it drops straight onto him:
 // the moment its base touches his head he is shoved down, and it settles exactly on the footer line,
 // never below it, never bouncing. As it becomes the anvil it takes on a forged-iron finish.
+// the iron finish loads on its own: if it ever fails, the anvil still works in plain white
+const IRON = import('./assets/3d/mc-iron.js?v=2').catch((e) => { console.error('[MC anvil] iron finish did not load', e); return null; });
+const plain = {
+  ironify: (m) => m, setIron: () => {}, studioEnvironment: () => null,
+  setReveal: (m, t) => { if (m.userData.uReveal) m.userData.uReveal.value = t; },
+};
+const plainReveal = (m) => {
+  m.userData.uReveal = { value: 0 };
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uReveal = m.userData.uReveal;
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRevealLocal;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRevealLocal=position;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRevealLocal;\nuniform float uReveal;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat diagonal=vRevealLocal.x-vRevealLocal.y;\nfloat inward=140.0*uReveal;\nif(!(diagonal<=(-140.0+inward)||diagonal>=(140.0-inward))) discard;');
+  };
+  m.customProgramCacheKey = () => 'mc-anvil-connector-plain';
+  return m;
+};
+const startAnvil = async () => {
+const { ironify, setIron, setReveal, studioEnvironment } = (await IRON) || plain;
 if (link && img && !reduce) {
   const canvas = document.createElement('canvas');
   canvas.className = 'mc-anvil-canvas';
@@ -136,7 +153,7 @@ if (link && img && !reduce) {
   renderer.toneMappingExposure = 1.2;
 
   const scene = new THREE.Scene();
-  scene.environment = studioEnvironment(renderer);
+  try { scene.environment = studioEnvironment(renderer); } catch (e) { console.error('[MC anvil] no reflections', e); }
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 2000);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.1));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-150, 190, 250); scene.add(key);
@@ -169,7 +186,7 @@ if (link && img && !reduce) {
     S = Math.ceil(Math.max(markH * 3, smallW() * GROW * 1.6));
     if (peeker && line) {
       const lr = line.getBoundingClientRect(), pw = peeker.getBoundingClientRect().width;
-      const cx = Math.max(x0, lr.left + pw * HEAD_FRAC) - lr.left;
+      const cx = x0 - lr.left;   // his head sits straight under the emblem, so the anvil falls without drifting
       line.style.setProperty('--mc-peeker-x', cx.toFixed(1) + 'px');
     }
     canvas.style.width = canvas.style.height = S + 'px';
@@ -296,7 +313,7 @@ if (link && img && !reduce) {
       tgt.traverse((o) => {
         if (!o.isMesh) return;
         const m = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .05, roughness: .7, emissive: 0xffffff, emissiveIntensity: 1, envMapIntensity: 0 });
-        o.material = ironify(m, { reveal: tgt === connectorFill });
+        o.material = (tgt === connectorFill && ironify === plain.ironify) ? plainReveal(m) : ironify(m, { reveal: tgt === connectorFill });
         meshes.push(o.material);
       });
     }
@@ -322,3 +339,5 @@ if (link && img && !reduce) {
   (document.fonts?.ready || Promise.resolve()).then(() => { layout(); kick(); });
   new ResizeObserver(() => { layout(); kick(); }).observe(document.body);
 }
+};
+startAnvil().catch((e) => console.error('[MC anvil] the anvil could not start', e));

@@ -106,7 +106,7 @@ html{background:#7da8c8!important}
 html body{background:transparent!important}
 .mc-sky-frame{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:#7da8c8}
 .mc-sky-frame video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(12px);transform:scale(1.08)}
-html body > main{clip-path:inset(var(--mc-frame) var(--mc-frame) 0 var(--mc-frame) round var(--mc-frame-r) var(--mc-frame-r) 0 0)}
+html body > main{clip-path:inset(0 var(--mc-frame) 0 var(--mc-frame))}
 html body .clear-air-section{background:transparent!important}
 html body .clear-air-section .clear-air-video,html body .clear-air-section .clear-air-frost{visibility:hidden!important}
 @media print{.mc-sky-frame{display:none}html body > main,html body > .footer-stage{clip-path:none}}
@@ -150,3 +150,9 @@ html body .globe-menu-toggle{position:fixed!important;right:calc(var(--mc-frame)
   html body .globe-menu-toggle{right:calc(var(--mc-frame) + 12px)!important;top:calc(var(--mc-frame) + 11px)!important}
 }
 html body .work .work-head #work-title .mc-work-line{font-size:inherit!important;letter-spacing:0!important}
+
+/* the top edge of the frame: a fixed strip of the same sky over the page, so nothing has to move while scrolling */
+.mc-sky-top{position:fixed;top:0;left:0;width:100%;height:calc(var(--mc-frame) + var(--mc-frame-r) + 2px);z-index:2147482000;pointer-events:none;overflow:hidden;clip-path:var(--mc-top-clip,inset(0 0 calc(100% - var(--mc-frame)) 0));background:#7da8c8}
+.mc-sky-top video{position:absolute;top:0;left:0;width:100vw;height:100vh;object-fit:cover;filter:blur(12px);transform:scale(1.08)}
+/* footer: the line runs from the left edge, the guy sits right under the emblem */
+html body .site-footer .footer-utility{margin-left:calc(-1 * var(--pad,24px))!important;padding-left:var(--pad,24px)!important}
