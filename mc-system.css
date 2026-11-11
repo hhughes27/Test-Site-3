@@ -236,3 +236,40 @@ html body.cx .cx-side-foot .cx-btn{width:auto!important}
 html body.cx .cx-side{padding-left:14px!important;margin-left:-14px!important;padding-top:0!important}
 /* the content column ends on the same right edge as the header (Back / globe) */
 @media (min-width:821px){html body.cx .cx-layout{padding-right:var(--edge)!important}}
+
+/* ---------- polish pass (make-interfaces-feel-better review) ---------- */
+/* one text rendering on every page: case pages already did this, the homepage did not */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* headings break into even lines; paragraphs never leave a single word on the last line.
+   text-wrap-style only: headings that are set not to wrap stay that way */
+:where(h1,h2,h3){text-wrap-style:balance}
+:where(p,li,figcaption,blockquote,dd){text-wrap-style:pretty}
+/* one press: 0.96 everywhere */
+:where(.discipline-explore,.discipline-contact,.discipline-tab,.work-all-button,.project-view,
+  .mc-panel-contact,.mc-panel-close,.mc-contact-submit,.mc-contact-close,.mc-cap-brief,
+  .work-browser-close,.supply-overlay-close,.clear-air-cta,.globe-menu-toggle,.mc-secret-return,
+  .cx-globe,.cx-btn,.cx-close):active{scale:.96}
+/* bigger click areas without moving anything: an invisible extension around small links,
+   sized to fill the gap to the next link (never overlapping it) */
+html body .site-footer :is(.footer-nav,.footer-social,.footer-contact) a,
+html body .clarity-copy a,
+html body.cx .cx-index a,
+html body.cx .cx-btn[data-cx-story]{position:relative}
+html body .site-footer :is(.footer-nav,.footer-social,.footer-contact) a::after{content:"";position:absolute;inset:-4px -6px}
+html body .clarity-copy a::after{content:"";position:absolute;inset:-14px -8px}
+html body.cx .cx-index a::after{content:"";position:absolute;inset:-1px 0}
+html body.cx .cx-btn[data-cx-story]::after{content:"";position:absolute;inset:-9px -8px}
+/* the hidden-footer anvil only moves with transform; "top" cannot be GPU-composited */
+html body .mc-secret-faller{will-change:transform}
+/* case study images: a faint neutral edge so light photos don't bleed into the page */
+html body.cx .cx-main img{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+
+/* ---------- one hover for every button: filled in the brand blue ---------- */
+html body :is(.mc-btn,.work-all-button,.project-view,.discipline-explore,.discipline-contact,.clear-air-cta,.mc-panel-contact,.mc-contact-submit,.supply-overlay-close,.work-browser-close,.mc-panel-close,.mc-contact-close),
+html body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out,scale .15s ease-out!important}
+@media (hover:hover){
+  html body :is(.mc-btn,.work-all-button,.project-view,.discipline-explore,.discipline-contact,.clear-air-cta,.mc-panel-contact,.mc-contact-submit,.supply-overlay-close,.work-browser-close,.mc-panel-close,.mc-contact-close):hover,
+  html body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#2463ff!important;border-color:#2463ff!important;color:#fff!important}
+}
+/* case pages: the side button matches the site's buttons (no per-client colour) */
+html body.cx .cx-btn:not([data-cx-story]):not(.is-ghost){background:#0b0b0a!important;border-color:#0b0b0a!important;color:#f4f3ef!important}

@@ -186,7 +186,7 @@ if (link && img && !reduce) {
     S = Math.ceil(Math.max(markH * 3, smallW() * GROW * 1.6));
     if (peeker && line) {
       const lr = line.getBoundingClientRect(), pw = peeker.getBoundingClientRect().width;
-      const cx = x0 - lr.left;   // his head sits straight under the emblem, so the anvil falls without drifting
+      const cx = Math.max(x0, 14 + pw * HEAD_FRAC) - lr.left;   // under the emblem, but never with a hand off the page
       line.style.setProperty('--mc-peeker-x', cx.toFixed(1) + 'px');
     }
     canvas.style.width = canvas.style.height = S + 'px';

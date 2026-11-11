@@ -26,8 +26,8 @@
 
   // 2. Big headlines fill their column: one size per headline, set so its longest line spans the width.
   const FIT = [
-    ['#discipline-title', 260], ['#momentum-title', 260], ['#growth-title', 220], ['#clarity-title', 260], ['#work-title', 320],
-    ['#capabilities .discipline-panel .discipline-copy h3', 150],
+    ['#discipline-title', 150], ['#momentum-title', 104], ['#growth-title', 150], ['#clarity-title', 170], ['#work-title', 200],
+    ['#capabilities .discipline-panel .discipline-copy h3', 92],
   ];
   const fitHeads = () => {
     const wh = document.querySelector('.work .work-head');

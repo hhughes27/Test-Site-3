@@ -34,7 +34,7 @@ html body .mc-btn{padding-top:.1em!important}
 html body .mc-btn::before,html body .mc-btn::after{content:none!important}
 html body .mc-btn *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}
 @media (hover:hover){
-  html body .mc-btn:hover{background:var(--b-bg-h)!important;color:var(--b-fg-h)!important;border-color:var(--b-bg-h)!important}}
+  html body .mc-btn:hover{background:#2463ff!important;color:#fff!important;border-color:#2463ff!important}}
 html body .mc-btn:active{scale:.96}
 html body .mc-btn:focus-visible{outline:2px solid var(--mc-paper);outline-offset:3px}
 
@@ -156,3 +156,18 @@ html body .work .work-head #work-title .mc-work-line{font-size:inherit!important
 .mc-sky-top video{position:absolute;top:0;left:0;width:100vw;height:100vh;object-fit:cover;filter:blur(12px);transform:scale(1.08)}
 /* footer: the line runs from the left edge, the guy sits right under the emblem */
 html body .site-footer .footer-utility{margin-left:calc(-1 * var(--pad,24px))!important;padding-left:var(--pad,24px)!important}
+
+/* ---------- pass 4 ---------- */
+html body .hero .hero-title{line-height:.84!important}
+html body .hero .hero-title .hero-line-two{margin-top:0!important}
+html body #capabilities .discipline-stage > .discipline-panel .discipline-copy h3[data-mc-fit]{line-height:.92!important}
+/* work: headline sits with the cards */
+html body .work{padding-top:clamp(64px,7vw,104px)!important}
+html body .work .work-head{margin-bottom:clamp(24px,3vw,40px)!important;padding-bottom:clamp(24px,3vw,40px)!important}
+html body .work .project-grid{margin-top:0!important;padding-top:0!important}
+/* what we do: tighter top and bottom */
+html body .discipline-system .discipline-intro{padding-top:clamp(56px,6vw,96px)!important;padding-bottom:clamp(24px,3vw,40px)!important;min-height:0!important}
+/* work archive pop-out */
+html body #work-browser-title{font-family:var(--mc-hero-font)!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase!important}
+html body .work-list-row small{font-size:10px!important;letter-spacing:.1em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;max-width:100%!important}
+html body .work .work-head #work-title{margin-bottom:28px!important}
