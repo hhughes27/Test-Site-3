@@ -3,6 +3,7 @@
 // emblem (the same 3D model the site header uses) turns into the anvil, then keeps a slow turn.
 import * as THREE from 'three';
 import { GLTFLoader } from '../assets/3d/vendor/GLTFLoader.js';
+import { ironify, setIron, setReveal, studioEnvironment } from '../assets/3d/mc-iron.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
@@ -30,6 +31,7 @@ if (hero && canvas) {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
+  scene.environment = studioEnvironment(renderer);
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 4000);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6a60, 1.1));
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-160, 220, 260); scene.add(key);
@@ -44,25 +46,8 @@ if (hero && canvas) {
   const qFinal = qYaw.clone().multiply(qTilt).multiply(qRoll);
   const yAxis = new THREE.Vector3(0, 1, 0);
 
-  const reveal = (source) => {
-    const m = source.clone();
-    m.onBeforeCompile = (shader) => {
-      shader.uniforms.uReveal = { value: 0 };
-      m.userData.revealShader = shader;
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vRevealLocal;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRevealLocal=position;');
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vRevealLocal;\nuniform float uReveal;')
-        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat diagonal=vRevealLocal.x-vRevealLocal.y;\nfloat inward=140.0*uReveal;\nif(!(diagonal<=(-140.0+inward)||diagonal>=(140.0-inward))) discard;');
-    };
-    m.customProgramCacheKey = () => 'mc-supply-connector';
-    return m;
-  };
-
   let root, connectorFill, base, sH, eW, eH, c0, c1, raf = 0;
   const meshes = [];
-  const INK = new THREE.Color(0x0d0d0d), STEEL = new THREE.Color(0x5c5f64);
 
   const progress = () => {
     const r = hero.getBoundingClientRect();
@@ -84,8 +69,7 @@ if (hero && canvas) {
     root.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(yAxis, spin));
     const rv = smooth((turn - .3) / .3), grow = smooth((turn - .62) / .3);
     connectorFill.visible = rv > .001;
-    const sh = connectorFill.material.userData.revealShader;
-    if (sh) sh.uniforms.uReveal.value = rv;
+    setReveal(connectorFill.material, rv);
     base.visible = rv >= .999 && grow > .001;
     base.scale.z = Math.max(.001, grow);
     // the mark stands about half the stage high; the anvil spans about 60% of its width
@@ -95,12 +79,9 @@ if (hero && canvas) {
     const c = c0.clone().lerp(c1, turn);
     camera.position.set(c.x, c.y - (h * .04) / k, 1200); camera.lookAt(c.x, c.y - (h * .04) / k, 0);
     camera.updateProjectionMatrix();
-    // flat ink like the printed mark, then steel shading as it becomes the anvil
-    const col = INK.clone().lerp(STEEL, smooth((turn - .2) / .6));
-    for (const m of meshes) {
-      m.color.copy(col);
-      if (m.emissive) { m.emissive.copy(INK); m.emissiveIntensity = 1 - smooth(turn / .5); }
-    }
+    // flat black like the printed mark; as it turns into the anvil it forges into iron
+    const iron = smooth((turn - .35) / .55);
+    for (const m of meshes) setIron(m, iron);
     renderer.render(scene, camera);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
@@ -115,22 +96,16 @@ if (hero && canvas) {
     for (const tgt of [normalLogo, connectorFill, base]) {
       tgt.traverse((o) => {
         if (!o.isMesh) return;
-        o.material = o.material.clone();
-        if (o.material.color) meshes.push(o.material);
-        if ('metalness' in o.material) o.material.metalness = .35;
-        if ('roughness' in o.material) o.material.roughness = .48;
+        const m = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, metalness: 0, roughness: 1, envMapIntensity: 0 });
+        o.material = ironify(m, { reveal: tgt === connectorFill });
+        meshes.push(o.material);
       });
     }
-    if (connectorFill.isMesh) {
-      const i = meshes.indexOf(connectorFill.material);
-      connectorFill.material = reveal(connectorFill.material);
-      if (i > -1) meshes[i] = connectorFill.material;
-    }
     root.quaternion.identity(); gltf.scene.updateMatrixWorld(true);
-    const startBox = new THREE.Box3().setFromObject(normalLogo);
+    const startBox = new THREE.Box3().setFromObject(normalLogo, true);
     root.quaternion.copy(qFinal); base.scale.z = 1; base.visible = true; connectorFill.visible = true;
     gltf.scene.updateMatrixWorld(true);
-    const endBox = new THREE.Box3().setFromObject(root);
+    const endBox = new THREE.Box3().setFromObject(root, true);
     root.quaternion.identity(); connectorFill.visible = false; base.visible = false;
     sH = startBox.max.y - startBox.min.y;
     eW = endBox.max.x - endBox.min.x; eH = endBox.max.y - endBox.min.y;
