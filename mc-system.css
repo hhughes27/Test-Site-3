@@ -189,12 +189,14 @@ html body .work-globe-scene .work-placeholder-node .work-placeholder-art{box-sha
    The morph video is 1920x1080 with the word in the middle (x 5.9%-94.1%, y 41%-59%) and the morph
    frames spill past the plain word. The box is sized to the word plus room for the spill, nothing clips it,
    and the word starts on the content column. --fw = how much of the column the word spans. */
-html body footer.site-footer.site-footer{padding-bottom:clamp(40px,4.2vw,72px)!important}
+html body footer.site-footer.site-footer{padding-bottom:clamp(20px,2.2vw,36px)!important}
 html body footer.site-footer.site-footer>.footer-living-wordmark.footer-gif-wordmark.footer-gif-wordmark{
   --fw:.74;overflow:visible!important;clip-path:none!important;height:auto!important;min-height:0!important;max-height:none!important;
-  aspect-ratio:100/calc(var(--fw)*15)!important;width:100%!important;margin-top:clamp(28px,3.4vw,56px)!important}
+  aspect-ratio:100/calc(var(--fw)*14)!important;width:100%!important;max-width:none!important;
+  margin:clamp(28px,3.4vw,56px) 0 0!important;left:auto!important;right:auto!important;inset:auto!important;transform:none!important;align-self:stretch!important;justify-self:stretch!important}
+/* centred in the footer */
 html body footer.site-footer.site-footer>.footer-living-wordmark.footer-gif-wordmark.footer-gif-wordmark img{
-  position:absolute!important;inset:auto!important;top:50%!important;left:calc(var(--fw)*-6.73%)!important;
+  position:absolute!important;inset:auto!important;top:50%!important;left:calc((100% - var(--fw)*113.4%)/2)!important;
   width:calc(var(--fw)*113.4%)!important;max-width:none!important;height:auto!important;transform:translateY(-50%)!important;object-fit:fill!important}
 @media (max-width:760px){html body footer.site-footer.site-footer>.footer-living-wordmark.footer-gif-wordmark.footer-gif-wordmark{--fw:.96}}
 
