@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MC Supply / 001 — 515. A small merch drop from Modern Climate.">
   <title>MC Supply / Merch Drop 001</title>
-  <link rel="stylesheet" href="https://use.typekit.net/qxd1xsx.css">
-  <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=14">
+  <script type="importmap">{"imports":{"three":"../assets/3d/vendor/three.module.js"}}</script>
 </head>
 <body>
   <header class="supply-nav">
@@ -21,23 +21,15 @@
   <main class="supply-layout">
     <div class="supply-main">
       <section class="supply-hero" aria-labelledby="supply-title">
-        <div class="hero-heading">
-          <p>515 Washington Ave N · Minneapolis</p>
-          <h1 id="supply-title"><span>MC SUPPLY</span><strong>MERCH DROP / 001</strong></h1>
+        <div class="hero-pin">
+          <h1 id="supply-title">The drop</h1>
+          <canvas class="hero-anvil" aria-label="The Modern Climate emblem turning into an anvil as you scroll"></canvas>
+          <p class="object-note">Scroll to turn the object</p>
         </div>
-        <div class="hero-object" aria-label="A sculptural graphite anvil wrapped in a woven Modern Climate ribbon">
-          <div class="hero-object-stage">
-            <div class="hero-object-float">
-              <img class="anvil-original" src="../assets/mc-supply/anvil-ribbon-v2.png" alt="Graphite anvil intertwined with the original stitched cobalt Modern Climate ribbon">
-              <span class="object-shadow" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
-        <p class="object-note">Drag your pointer to turn the object</p>
       </section>
 
       <section class="supply-drop" aria-labelledby="drop-title">
-        <header><p>Available objects / 001—004</p><h2 id="drop-title">THE DROP</h2></header>
+        <header><h2 id="drop-title">Available objects / 001—004</h2></header>
         <div class="supply-grid">
           <article class="supply-item item-shirt">
             <div class="item-visual"><div class="shirt-object"><span>515</span><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 5h38c5 0 8 2 11 5l9 1-3 7H44c-4 0-7 2-9 6l-2 4h12v7H12v-7h11l4-9H15C8 19 4 15 3 9V5Z"></path></svg></div></div>
@@ -48,7 +40,7 @@
             <div class="item-meta"><span>002</span><h3>Custom 515 Brick Candle</h3><p>Molded from the proportions of the building.</p></div>
           </article>
           <article class="supply-item item-matches">
-            <div class="item-visual"><div class="match-object"><span>MODERN<br>CLIMATE</span><b>515</b></div></div>
+            <div class="item-visual"><div class="match-object"><span>Modern<br>Climate</span><b>515</b></div></div>
             <div class="item-meta"><span>003</span><h3>Custom Matchbox</h3><p>Textured stock, cobalt strike edge, permanent mark.</p></div>
           </article>
           <article class="supply-item item-process">
@@ -61,9 +53,9 @@
 
     <aside class="supply-story" aria-labelledby="story-title">
       <p>About the drop</p>
-      <h2 id="story-title">BUILT TO CHANGE.<br>MADE TO LAST.</h2>
+      <h2 id="story-title">Built to change.<br>Made to last.</h2>
       <div class="story-copy">
-        <h3>THE HOME / 515</h3>
+        <h3>The home / 515</h3>
         <p>515 Washington Ave N is more than the address in our footer. It is the physical reference point for MC Supply—the place where people, disciplines, and unfinished ideas meet.</p>
         <p>The building’s brick, repetition, weight, and utility shape the drop. The brick candle borrows from the facade, 515 becomes a maker’s mark, and the anvil stands for the time, pressure, and judgment required to make durable work.</p>
         <p>The collection carries a piece of the building outward: a reminder that modern ideas still need a place, a team, and something solid to be made against.</p>
@@ -78,6 +70,6 @@
     </aside>
   </main>
 
-  <script src="app.js?v=12"></script>
+  <script type="module" src="app.js?v=13"></script>
 </body>
 </html>
