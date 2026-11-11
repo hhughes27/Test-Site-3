@@ -1,0 +1,236 @@
+/* The contact popup, exactly as on the homepage (extracted from site.css) so every "Let's connect" opens the same dark form. */
+.mc-contact-dialog{border:0;border-radius:1.5rem;padding:0;width:min(640px,calc(100vw - 2rem));max-height:90vh;box-shadow:0 20px 90px #0007;color:#111;background:#f1eee7}
+.mc-contact-dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(5px)}
+.mc-contact-shell{padding:clamp(2rem,5vw,4rem);display:flex;flex-direction:column;gap:1.35rem}
+.mc-contact-shell h2{font-size:clamp(2.4rem,6vw,5rem);line-height:.9;margin:0}
+.mc-contact-shell select{font:inherit;border:1px solid #444;background:transparent;padding:1rem}
+.mc-contact-close{align-self:end;border:0;background:transparent;font:inherit;cursor:pointer}
+.mc-contact-shell small{opacity:.65}
+dialog.mc-contact-dialog-v32{border:1px solid rgba(255,255,255,.22)!important;outline:none!important;border-radius:18px!important;padding:0!important;background:#f3f1e9!important;color:#0e0e0e!important;width:min(970px,calc(100% - 32px))!important;max-width:970px!important;max-height:min(94dvh,950px)!important;overflow:auto!important;box-shadow:0 40px 120px rgba(0,0,0,.35);inset:0;margin:auto}
+.mc-contact-dialog-v32::backdrop{background:rgba(0,0,0,.70);backdrop-filter:blur(10px)}
+.mc-contact-dialog-v32 .mc-contact-shell{display:block!important;min-height:0!important;background:transparent!important;color:#0b0b0b!important;padding:clamp(24px,4.5vw,64px)!important;max-width:none!important;width:auto!important}
+.mc-contact-head{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.mc-contact-dialog-v32 .mc-contact-close{border:1px solid #bbb;background:none;color:#111;padding:11px 16px;font-size:13px;font-weight:700;border-radius:25px;cursor:pointer}
+.mc-contact-dialog-v32 h2{font-family:Helvetica,Arial,sans-serif!important;font-size:clamp(54px,7.4vw,112px)!important;letter-spacing:-.085em!important;line-height:.85!important;margin:32px 0 19px!important;font-weight:750!important}
+.mc-contact-deck{font-size:clamp(16px,1.8vw,22px);letter-spacing:-.04em;line-height:1.2;max-width:650px;margin:0 0 34px!important}
+.mc-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 25px}
+.mc-contact-grid label{display:flex;flex-direction:column;gap:9px;font-size:10px;line-height:1.4;font-weight:800;letter-spacing:.12em}
+.mc-contact-grid label.full{grid-column:1/-1}
+.mc-contact-dialog-v32 input,.mc-contact-dialog-v32 textarea,.mc-contact-dialog-v32 select{font-family:Helvetica,Arial,sans-serif;box-sizing:border-box;width:100%;background:transparent;color:#111;border:0;border-bottom:1px solid #9e9d96;border-radius:0;font-size:17px;line-height:1.4;letter-spacing:-.03em;padding:12px 0;outline-offset:5px;min-height:44px;resize:vertical}
+.mc-contact-dialog-v32 textarea{max-height:170px}
+.mc-contact-dialog-v32 input:focus,.mc-contact-dialog-v32 select:focus,.mc-contact-dialog-v32 textarea:focus{border-bottom:2px solid #2862f5}
+.mc-contact-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px}
+.mc-contact-submit{background:#2862f5;border:none;border-radius:40px;color:white;min-width:170px;font:750 15px Helvetica,Arial,sans-serif;display:flex;gap:32px;justify-content:space-between;align-items:center;cursor:pointer;padding:17px 23px}
+.mc-contact-submit[disabled]{opacity:.56;cursor:wait}
+.mc-contact-status{font-size:12px;line-height:1.4;color:#5b5b56;max-width:360px;margin:0!important}
+.mc-contact-status[data-state="error"]{color:#a12c21}
+.mc-contact-status[data-state="sent"]{color:#165636}
+.mc-honeypot{position:absolute!important;width:1px!important;height:1px!important;clip:rect(0 0 0 0)!important;overflow:hidden!important}
+@media(max-width:800px){.mc-contact-grid{grid-template-columns:1fr}
+.mc-contact-actions{flex-direction:column;align-items:stretch}
+.mc-contact-dialog-v32{max-height:96dvh!important}
+.mc-contact-dialog-v32 .mc-contact-shell{padding:26px!important}}
+@media(prefers-reduced-motion:reduce){.mc-content-panel,.mc-contact-dialog-v32{scroll-behavior:auto!important}}
+dialog.mc-contact-dialog-v32 {
+  box-sizing: border-box;
+  color-scheme: dark !important;
+  background: linear-gradient(145deg,rgba(39,47,63,.85) 0%,rgba(17,21,30,.91) 39%,rgba(9,12,18,.91) 100%) !important;
+  color: #f5f5f2 !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(30px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%) !important;
+  box-shadow: 0 42px 130px rgba(0,0,0,.65), inset 0 1px rgba(255,255,255,.09) !important;
+  width: min(960px,calc(100vw - 40px)) !important;
+  max-width: 960px !important;
+  max-height: min(94dvh, 910px) !important;
+  scrollbar-color: rgba(255,255,255,.3) transparent;
+}
+dialog.mc-contact-dialog-v32::backdrop {
+  background: rgba(3,5,10,.55) !important;
+  backdrop-filter: blur(17px) saturate(.75) !important;
+  -webkit-backdrop-filter: blur(17px) saturate(.75) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  color: #f5f5f2 !important;
+  padding: clamp(28px,4.5vw,62px) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-head .mc-panel-eyebrow {
+  color: #b4bfce !important;
+  letter-spacing: .16em !important;
+}
+.mc-contact-dialog-v32 .mc-contact-close {
+  color: #e9ebf1 !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  background: rgba(255,255,255,.045) !important;
+  transition: background .2s ease, border-color .2s ease;
+}
+.mc-contact-dialog-v32 .mc-contact-close:hover,
+.mc-contact-dialog-v32 .mc-contact-close:focus-visible {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.85) !important;
+}
+.mc-contact-dialog-v32 h2#mc-contact-title {
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(52px, 6.6vw, 94px) !important;
+  line-height: .975 !important;
+  letter-spacing: -.044em !important;
+  font-kerning: normal !important;
+  font-feature-settings: "kern" 1 !important;
+  color: #fff !important;
+  margin: clamp(24px,3vw,35px) 0 clamp(16px,2vw,24px) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-deck {
+  color: rgba(244,246,250,.75) !important;
+  font-size: clamp(16px,1.65vw,21px) !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.3 !important;
+  margin-bottom: clamp(26px,3.1vw,38px) !important;
+}
+.mc-contact-dialog-v32 .mc-contact-grid {gap: clamp(17px,2.3vw,25px) clamp(20px,3vw,32px)}
+.mc-contact-dialog-v32 .mc-contact-grid label {
+  color: rgba(240,243,248,.73) !important;
+  letter-spacing: .12em !important;
+}
+.mc-contact-dialog-v32 input,
+.mc-contact-dialog-v32 textarea,
+.mc-contact-dialog-v32 select {
+  color: #fff !important;
+  background: transparent !important;
+  caret-color: #a9c0ff;
+  border-bottom: 1px solid rgba(255,255,255,.33) !important;
+  font-size: 17px !important;
+  letter-spacing: -.015em !important;
+  transition: border-color .2s ease;
+}
+.mc-contact-dialog-v32 input::placeholder,
+.mc-contact-dialog-v32 textarea::placeholder {color: rgba(236,241,248,.48) !important;opacity:1}
+.mc-contact-dialog-v32 select {color-scheme: dark !important}
+.mc-contact-dialog-v32 select option {background: #121825; color: #fff}
+.mc-contact-dialog-v32 input:focus,
+.mc-contact-dialog-v32 textarea:focus,
+.mc-contact-dialog-v32 select:focus {
+  border-color: #a5bdff !important;
+  border-bottom-width: 2px !important;
+  outline: none !important;
+}
+.mc-contact-dialog-v32 input:focus-visible,
+.mc-contact-dialog-v32 textarea:focus-visible,
+.mc-contact-dialog-v32 select:focus-visible,
+.mc-contact-dialog-v32 button:focus-visible {outline: 2px solid #a5bdff !important;outline-offset: 4px !important}
+.mc-contact-dialog-v32 .mc-contact-actions {margin-top: clamp(25px,3.2vw,38px)}
+.mc-contact-dialog-v32 .mc-contact-submit {
+  background: #2862f5 !important;
+  color: #fff !important;
+  box-shadow: 0 10px 30px rgba(20,57,138,.22);
+}
+.mc-contact-dialog-v32 .mc-contact-submit:hover {background: #3974ff !important}
+.mc-contact-dialog-v32 .mc-contact-status {color: rgba(239,243,249,.59) !important}
+.mc-contact-dialog-v32 .mc-contact-status[data-state="error"] {color: #ffbbb3 !important}
+.mc-contact-dialog-v32 .mc-contact-status[data-state="sent"] {color: #b4f4cb !important}
+@media(max-width:800px) {dialog.mc-contact-dialog-v32 {width: calc(100vw - 20px) !important;max-height: min(95dvh, 920px) !important;border-radius: 14px !important}
+.mc-contact-dialog-v32 .mc-contact-shell {padding: 26px !important}
+.mc-contact-dialog-v32 h2#mc-contact-title {font-size: clamp(46px,10.4vw,70px) !important;letter-spacing: -.041em !important;line-height: .985 !important}}
+.mc-contact-dialog-v32 .mc-contact-close {
+  white-space: nowrap !important;
+  flex: 0 0 auto;
+  min-width: 91px;
+  text-align: center;
+}
+@media(max-width: 480px) {.mc-contact-dialog-v32 .mc-contact-head {gap: 10px !important}
+.mc-contact-dialog-v32 .mc-contact-head .mc-panel-eyebrow {
+    font-size: 9px !important;
+    letter-spacing: .10em !important;
+    max-width: 185px;
+  }
+.mc-contact-dialog-v32 .mc-contact-close {
+    font-size: 12px !important;
+    padding: 10px 12px !important;
+  }}
+dialog#mc-contact-dialog.mc-contact-dialog-v32{
+  width:min(880px,calc(100vw - 32px))!important;
+  max-width:880px!important;
+  max-height:min(90dvh,780px)!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:4px!important;
+  background:rgba(17,21,28,.91)!important;
+  box-shadow:0 35px 120px rgba(0,0,0,.58)!important;
+  backdrop-filter:blur(26px)!important;
+  -webkit-backdrop-filter:blur(26px)!important;
+}
+#mc-contact-dialog::backdrop{background:rgba(4,6,10,.51)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+#mc-contact-dialog .mc-contact-shell{padding:clamp(25px,4vw,48px)!important}
+#mc-contact-dialog .mc-contact-head .mc-panel-eyebrow{color:#eee!important;font-size:11px!important}
+#mc-contact-dialog #mc-contact-title{
+  font-family:Helvetica,"Helvetica Neue",Arial,sans-serif!important;
+  font-weight:700!important;font-size:clamp(44px,5vw,66px)!important;
+  line-height:1!important;letter-spacing:-.045em!important;
+  margin:28px 0 9px!important;
+}
+#mc-contact-dialog .mc-contact-deck{
+  font-size:clamp(15px,1.3vw,18px)!important;
+  line-height:1.4!important;letter-spacing:0!important;
+  margin:0 0 clamp(28px,3.5vw,42px)!important;
+  color:rgba(255,255,255,.70)!important;
+}
+#mc-contact-dialog .mc-contact-grid-minimal{
+  display:grid!important;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important;
+  gap:clamp(30px,4.8vw,72px)!important;
+}
+#mc-contact-dialog .mc-contact-fields{display:flex;flex-direction:column;gap:21px;min-width:0}
+#mc-contact-dialog .mc-contact-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#fff!important}
+#mc-contact-dialog .mc-contact-field span{
+  color:rgba(255,255,255,.58)!important;
+  font:700 10px/1.25 Helvetica,Arial,sans-serif;
+  letter-spacing:.115em;
+}
+#mc-contact-dialog .mc-contact-field input,#mc-contact-dialog .mc-contact-field textarea{
+  display:block;width:100%;border-radius:0!important;
+  font-family:Helvetica,"Helvetica Neue",Arial,sans-serif!important;
+  font-size:17px!important;line-height:1.35!important;
+  color:white!important;background:transparent!important;
+  border:0!important;border-bottom:1px solid rgba(255,255,255,.40)!important;
+  outline:none!important;min-height:47px!important;
+  padding:10px 0 12px!important;
+}
+#mc-contact-dialog .mc-contact-field textarea{
+  resize:vertical;min-height:196px!important;height:196px;
+}
+#mc-contact-dialog .mc-contact-field input::placeholder,#mc-contact-dialog .mc-contact-field textarea::placeholder{
+  color:rgba(255,255,255,.7)!important;
+}
+#mc-contact-dialog .mc-contact-field input:focus,#mc-contact-dialog .mc-contact-field textarea:focus{
+  border-bottom-color:white!important;
+  border-bottom-width:2px!important;
+}
+#mc-contact-dialog .mc-contact-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;margin-top:clamp(24px,3vw,36px)!important}
+#mc-contact-dialog .mc-contact-submit{
+  background:transparent!important;border:1px solid rgba(255,255,255,.72)!important;
+  color:#fff!important;border-radius:50px!important;
+  font-size:15px!important;min-width:139px!important;
+  padding:13px 19px!important;box-shadow:none!important;
+  gap:22px!important;transition:background .2s,color .2s;
+}
+#mc-contact-dialog .mc-contact-submit:hover{background:white!important;color:#111!important}
+#mc-contact-dialog .mc-contact-status.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}
+#mc-contact-dialog .mc-contact-status[data-state="error"],#mc-contact-dialog .mc-contact-status[data-state="sent"]{
+  position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;
+  color:#fff!important;font-size:13px!important;max-width:350px!important;
+}
+@media(max-width:660px){#mc-contact-dialog .mc-contact-grid-minimal{grid-template-columns:1fr!important;gap:21px!important}
+#mc-contact-dialog .mc-contact-fields{gap:15px!important}
+#mc-contact-dialog .mc-contact-field textarea{min-height:130px!important;height:130px}
+#mc-contact-dialog #mc-contact-title{font-size:clamp(40px,10vw,54px)!important}
+#mc-contact-dialog .mc-contact-shell{padding:24px!important}
+#mc-contact-dialog .mc-contact-deck{margin-bottom:24px!important}}
+body #mc-contact-dialog.mc-contact-dialog-v32 { border-radius:14px!important; }
+:where(.discipline-explore,.discipline-contact,.discipline-tab,.work-all-button,.project-view,
+  .mc-panel-contact,.mc-panel-close,.mc-contact-submit,.mc-contact-close,.mc-cap-brief,
+  .work-browser-close,.supply-overlay-close,.clear-air-cta,.globe-menu-toggle,.mc-secret-return):active{scale:.97}
+@media (prefers-reduced-motion:reduce){:where(.discipline-explore,.discipline-contact,.discipline-tab,.work-all-button,.project-view,
+    .mc-panel-contact,.mc-panel-close,.mc-contact-submit,.mc-contact-close,.mc-cap-brief,
+    .work-browser-close,.supply-overlay-close,.clear-air-cta,.globe-menu-toggle,.mc-secret-return):active{scale:1}}
