@@ -171,3 +171,6 @@ html body .discipline-system .discipline-intro{padding-top:clamp(56px,6vw,96px)!
 html body #work-browser-title{font-family:var(--mc-hero-font)!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase!important}
 html body .work-list-row small{font-size:10px!important;letter-spacing:.1em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;max-width:100%!important}
 html body .work .work-head #work-title{margin-bottom:28px!important}
+/* work card stats: Helvetica like the rest of the numbers */
+html body .project-stat,html body .project-stat *{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
+html body .project-stat strong,html body .project-stat strong *{font-weight:700!important;letter-spacing:-.04em!important}
