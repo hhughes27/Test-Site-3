@@ -93,3 +93,15 @@ body.is-overlay .supply-nav button{visibility:hidden}
   .object-note{display:none}
   .supply-grid{grid-template-columns:1fr}
 }
+
+/* Upload 37 — use the same condensed display face as the main website. */
+.hero-pin h1, .supply-story h2 {
+  font-family:"Totally", "Arial Narrow", Impact, sans-serif;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:-.012em;
+}
+.hero-pin h1 {font-size:clamp(58px,7.4vw,112px); line-height:.89;}
+.supply-story h2 {font-size:clamp(32px,3.15vw,52px); line-height:.94; letter-spacing:-.01em;}
+.hero-anvil{z-index:1}
+@media(max-width:640px){.supply-story h2{font-size:clamp(34px,9vw,56px)}}

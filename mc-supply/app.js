@@ -47,6 +47,9 @@ if (hero && canvas) {
   const yAxis = new THREE.Vector3(0, 1, 0);
 
   let root, connectorFill, base, sH, eW, eH, c0, c1, raf = 0;
+  let detailRoot = null;
+  const detailMats = [];
+  let oldReady = false, detailReady = false, initialized = false;
   const meshes = [];
 
   const progress = () => {
@@ -62,7 +65,7 @@ if (hero && canvas) {
     if (!w || !h) return;
     if (canvas.width !== Math.round(w * renderer.getPixelRatio())) renderer.setSize(w, h, false);
     const p = reduceMotion ? 1 : progress();
-    // 0 – .7: emblem turns into the anvil; .7 – 1: the anvil keeps turning slowly
+    // On entry we start near p=1 (fully detailed anvil). Scroll UP to undo the transition.
     const turn = smooth(p / .7);
     const spin = THREE.MathUtils.degToRad(-14 * smooth((p - .62) / .38));
     root.quaternion.slerpQuaternions(qIdentity, qFinal, turn);
@@ -81,7 +84,22 @@ if (hero && canvas) {
     camera.updateProjectionMatrix();
     // flat black like the printed mark; as it turns into the anvil it forges into iron
     const iron = smooth((turn - .35) / .55);
-    for (const m of meshes) setIron(m, iron);
+    // Detailed replacement enters only after the low-poly anvil has reached its side view.
+    // Keeping both in the same scene/camera makes the hand-off reversible on scroll.
+    const handoff = detailReady ? smooth((p - .73) / .16) : 0;
+    for (const m of meshes) {
+      setIron(m, iron);
+      m.transparent = handoff > .001;
+      m.opacity = 1 - handoff;
+      m.depthWrite = handoff < .999;
+    }
+    if (detailRoot) {
+      detailRoot.visible = handoff > .001;
+      // The Meshy model is supplied in anvil-side orientation already. Keep that
+      // orientation, applying only the final subtle yaw instead of the emblem's roll.
+      detailRoot.quaternion.setFromAxisAngle(yAxis, THREE.MathUtils.degToRad(7) + spin);
+      detailMats.forEach((m) => {m.transparent = true; m.opacity = handoff; m.depthWrite = handoff > .99;});
+    }
     renderer.render(scene, camera);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
@@ -110,8 +128,59 @@ if (hero && canvas) {
     sH = startBox.max.y - startBox.min.y;
     eW = endBox.max.x - endBox.min.x; eH = endBox.max.y - endBox.min.y;
     c0 = startBox.getCenter(new THREE.Vector3()); c1 = endBox.getCenter(new THREE.Vector3());
-    draw();
+    oldReady = true;
+    prepareDetail();
   });
+
+  // On opening the store, position the scroll inside the pinned anvil hero at its
+  // finished state. Users can immediately scroll upward to recover the MC emblem.
+  const initializeAtAnvil = () => {
+    if (initialized || !oldReady || !detailReady) return;
+    initialized = true;
+    if (params.get('emblem') !== '1') {
+      const r = hero.getBoundingClientRect();
+      const run = Math.max(1, r.height - innerHeight);
+      // .94 is beyond the crossfade yet leaves the object stage pinned and visible.
+      window.scrollTo({ top: window.scrollY + r.top + run * .94, behavior: 'instant' });
+    }
+    kick();
+  };
+  const prepareDetail = () => {
+    if (!oldReady) return;
+    new GLTFLoader().load('../assets/3d/mc-anvil-high-detail.glb', (gltf) => {
+      detailRoot = new THREE.Group();
+      scene.add(detailRoot);
+      const geometryRoot = gltf.scene;
+      detailRoot.add(geometryRoot);
+      // A Meshy model has very different source units from the original emblem;
+      // normalize its geometry and align its projected envelope to the final anvil.
+      geometryRoot.updateMatrixWorld(true);
+      const b = new THREE.Box3().setFromObject(geometryRoot, true);
+      const size = b.getSize(new THREE.Vector3());
+      const ctr = b.getCenter(new THREE.Vector3());
+      // Center in source units; the scale is then applied to the entire geometry.
+      geometryRoot.position.copy(ctr).multiplyScalar(-1);
+      // Parent is rotated using the same quaternion as the original at the transition.
+      // Fit the detailed mesh within the low-poly final silhouette, avoiding a jump.
+      const targetSize = Math.min(eW / Math.max(size.x, .001), eH / Math.max(size.y, .001));
+      geometryRoot.scale.setScalar(targetSize);
+      detailRoot.position.copy(c1);
+      detailRoot.visible = false;
+      geometryRoot.traverse((o) => {
+        if (!o.isMesh) return;
+        o.castShadow = false;
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        const cloned = mats.map((m) => {
+          const n = m.clone();
+          n.transparent = true; n.opacity = 0; n.depthWrite = false;
+          detailMats.push(n); return n;
+        });
+        o.material = Array.isArray(o.material) ? cloned : cloned[0];
+      });
+      detailReady = true;
+      requestAnimationFrame(() => { initializeAtAnvil(); kick(); });
+    }, undefined, (err) => {console.warn('[MC Supply] detailed anvil model failed to load', err); detailReady = true; initializeAtAnvil(); draw();});
+  };
 
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick, { passive: true });
