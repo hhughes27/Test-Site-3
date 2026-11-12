@@ -103,32 +103,118 @@
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 80); kick(); }, { passive: true });
 })();
 
-// Dark / sky mode. Dark is the site as built; sky mode drops the black so the whole site sits on the
-// (muted, blurred) sky. The switch - a sun and a moon - shows under the globe when the menu is open.
+// Colour modes, switched from under the globe while the menu is open:
+//   dark  - the site as built (solid black)                                    (default)
+//   black - solid black, but as you scroll, circles open up in the empty space and show the sky behind
+//   day   - no black: the whole site sits on the bright, blurred day sky
+//   night - the same, on the blurred night sky
 (() => {
   const root = document.documentElement;
   const KEY = 'mc-mode';
-  const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
+  const MODES = ['dark', 'black', 'day', 'night'];
+  const read = () => { try { const m = localStorage.getItem(KEY); return MODES.includes(m) ? m : (m === 'sky' ? 'day' : 'dark'); } catch (_) { return 'dark'; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
-  const apply = (m) => { root.classList.toggle('mc-sky-mode', m === 'sky'); sw && sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); };
-  let sw = null;
+  const SRC = { day: 'assets/video/clarity-loop.mp4', night: 'assets/video/night-loop.mp4' };
+  let sw = null, mode = 'dark';
+  const setVideos = (src) => {
+    document.querySelectorAll('.mc-sky-frame video, .mc-sky-top video').forEach((v) => {
+      if (v.getAttribute('src') === src) return;
+      v.setAttribute('src', src); v.load(); const p = v.play(); if (p && p.catch) p.catch(() => {});
+    });
+  };
+  const apply = (m) => {
+    mode = m;
+    root.classList.toggle('mc-sky-mode', m === 'day' || m === 'night');
+    root.classList.toggle('mc-night-mode', m === 'night');
+    root.classList.toggle('mc-holes-mode', m === 'black');
+    setVideos(m === 'night' ? SRC.night : SRC.day);
+    if (sw) sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    holes.toggle(m === 'black');
+  };
+
+  // ---- black mode: a black layer over the sky with circles that open in the empty space as you scroll ----
+  const holes = (() => {
+    let cv, ctx, spots = [], raf = 0, live = false;
+    const CONTENT = 'main h1, main h2, main h3, main p, main a, main button, main img, main video, main figure, main svg, main li, main .project-copy, main .discipline-stage, main .discipline-tabs, main .mc-cap-brief, main .momentum-graph, main .growth-stats, main .clarity-fluid-stage, main .belief-footer-wordmark, main .hero-identity';
+    const plan = () => {
+      const docH = document.documentElement.scrollHeight, W = innerWidth, sy = scrollY;
+      const hero = document.querySelector('#belief') || document.querySelector('.hero'), clear = document.querySelector('#clear-air');
+      const top0 = hero ? hero.getBoundingClientRect().bottom + sy : 0;
+      const end = clear ? clear.getBoundingClientRect().top + sy : docH;
+      const rects = [...document.querySelectorAll(CONTENT)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height)
+        .map((r) => ({ l: r.left - 28, r: r.right + 28, t: r.top + sy - 28, b: r.bottom + sy + 28 }));
+      const free = (cx, cy, rx, ry) => rects.every((q) => q.r < cx - rx || q.l > cx + rx || q.b < cy - ry || q.t > cy + ry);
+      spots = [];
+      let k = 0;
+      for (let y = top0 + 140; y < end - 140; y += Math.max(220, innerHeight * .42)) {
+        const want = 2;
+        for (let tries = 0, got = 0; tries < 40 && got < want; tries++) {
+          k++;
+          const rx = (0.06 + ((k * 37) % 9) / 100) * W, ry = rx * (0.62 + ((k * 13) % 5) / 10);
+          const cx = (((k * 271) % 100) / 100) * W, cy = y + (((k * 53) % 60) - 30);
+          if (cx - rx < 24 || cx + rx > W - 24) continue;
+          if (!free(cx, cy, rx, ry)) continue;
+          if (spots.some((s) => Math.hypot(s.x - cx, s.y - cy) < (s.rx + rx) * 1.1)) continue;
+          spots.push({ x: cx, y: cy, rx, ry }); got++;
+        }
+      }
+    };
+    const draw = () => {
+      raf = 0;
+      if (!live) return;
+      const w = innerWidth, h = innerHeight, sy = scrollY;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#080808'; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'destination-out';
+      for (const s of spots) {
+        const vy = s.y - sy;
+        if (vy < -s.ry * 1.2 || vy > h + s.ry * 1.2) continue;
+        const t = Math.min(1, Math.max(0, (h - vy) / (h * .75)));      // opens as it rises up the screen
+        const e = t * t * (3 - 2 * t);
+        if (e <= .01) continue;
+        ctx.beginPath(); ctx.ellipse(s.x, vy, s.rx * e, s.ry * e, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    let rt;
+    const replan = () => { clearTimeout(rt); rt = setTimeout(() => { if (live) { plan(); kick(); } }, 150); };
+    return {
+      toggle(on) {
+        live = on;
+        if (on && !cv) {
+          cv = document.createElement('canvas'); cv.className = 'mc-holes'; cv.setAttribute('aria-hidden', 'true');
+          const sky = document.querySelector('.mc-sky-frame');
+          (sky ? sky.after(cv) : document.body.prepend(cv));
+          ctx = cv.getContext('2d');
+          addEventListener('scroll', () => live && kick(), { passive: true });
+          addEventListener('resize', replan, { passive: true });
+          addEventListener('load', replan);
+        }
+        if (on) { plan(); kick(); setTimeout(replan, 600); }
+      },
+    };
+  })();
+
+  const ICON = {
+    dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" class="fill"/></svg>',
+    black: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="2.2"/><circle cx="15" cy="14.5" r="1.4"/></svg>',
+    day: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+    night: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>',
+  };
+  const LABEL = { dark: 'Dark mode', black: 'Black mode with sky reveals', day: 'Day sky mode', night: 'Night sky mode' };
   const start = () => {
     const globe = document.querySelector('.globe-menu-toggle');
     if (!globe) return;
     sw = document.createElement('div');
-    sw.className = 'mc-mode-switch';
-    sw.setAttribute('role', 'group');
-    sw.setAttribute('aria-label', 'Colour mode');
-    sw.innerHTML =
-      '<button type="button" data-mode="sky" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>' +
-      '<button type="button" data-mode="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button>';
+    sw.className = 'mc-mode-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Colour mode');
+    sw.innerHTML = MODES.map((m) => `<button type="button" data-mode="${m}" aria-label="${LABEL[m]}" title="${LABEL[m]}">${ICON[m]}</button>`).join('');
     document.body.append(sw);
     sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; save(b.dataset.mode); apply(b.dataset.mode); });
     const place = () => { const r = globe.getBoundingClientRect(); if (!r.width) return; sw.style.top = (r.bottom + 10) + 'px'; sw.style.right = (innerWidth - r.right) + 'px'; };
     place(); addEventListener('resize', place, { passive: true }); addEventListener('load', place);
-    apply(read() === 'sky' ? 'sky' : 'dark');
+    apply(read());
   };
-  apply(read() === 'sky' ? 'sky' : 'dark');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
