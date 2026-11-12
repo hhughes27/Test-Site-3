@@ -283,7 +283,7 @@ html body #work .project{grid-template-rows:auto 1fr!important;align-content:sta
 
 /* ---------- sky mode: no black - the site sits on the muted, blurred sky ---------- */
 html.mc-sky-mode .mc-sky-frame video,html.mc-sky-mode .mc-sky-top video{filter:blur(28px) saturate(1.05)!important;transform:scale(1.12)!important}
-html.mc-night-mode .mc-sky-frame video,html.mc-night-mode .mc-sky-top video{filter:blur(22px) saturate(1.1)!important}
+html.mc-night-mode .mc-sky-frame video,html.mc-night-mode .mc-sky-top video{filter:blur(3px) saturate(1.1)!important;transform:scale(1.02)!important}
 html.mc-sky-mode body > main{clip-path:none!important}
 html.mc-sky-mode .mc-sky-top{display:none!important}
 html.mc-sky-mode body :is(#belief,#work,#capabilities,#momentum,#growth,#clarity),
@@ -328,7 +328,15 @@ html.mc-sky-mode body #work .project-stat strong,html.mc-sky-mode body #work .pr
 html.mc-sky-mode body #momentum .momentum-ui-ball{stroke:#fff!important;stroke-width:5px!important}
 
 /* ---------- black mode: black layer with sky circles opening in the empty space ---------- */
-.mc-holes{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
-html.mc-holes-mode .mc-holes{display:block}
+.mc-holes{position:fixed;top:0;bottom:0;left:var(--mc-frame);right:var(--mc-frame);width:calc(100% - 2 * var(--mc-frame));height:100%;z-index:-1;pointer-events:none;display:none}
+html:is(.mc-holes-mode,.mc-dark-mode) .mc-holes{display:block}
 html.mc-holes-mode body :is(#work,#capabilities,#momentum,#growth),
 html.mc-holes-mode body :is(#work,#capabilities,#momentum,#growth) :is(.momentum-scroll,.momentum-sticky,.discipline-intro,.discipline-stage,.work-head,.project-grid,.belief-copy,.growth-inner,.module-heading){background:transparent!important;background-color:transparent!important;background-image:none!important}
+
+/* the bell curve: no dot texture; the ignite opens up to the sky in dark and black modes (drawn on the canvas) */
+html body #momentum .momentum-sticky::before{display:none!important}
+html:is(.mc-dark-mode,.mc-holes-mode) body #momentum,
+html:is(.mc-dark-mode,.mc-holes-mode) body #momentum :is(.momentum-scroll,.momentum-sticky,.module-heading){background:transparent!important;background-color:transparent!important;background-image:none!important}
+html body #momentum .momentum-ignite-burst{display:none!important}
+/* the intro is masked by its circles in black mode, so keep its own black behind the words */
+html.mc-holes-mode body #belief{background:#080808!important;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
