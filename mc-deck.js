@@ -302,3 +302,11 @@
   };
   new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(tick); } else if (!v) on = false; }).observe(line);
 })();
+
+/* upload-36: keep the night glow out of the graph's clipped drawing area.
+   Relocating, rather than duplicating, preserves the existing scroll-driven opacity. */
+(() => {
+  const stage = document.querySelector('#momentum .momentum-sticky');
+  const burst = document.querySelector('#momentum .momentum-ignite-burst');
+  if (stage && burst && burst.parentElement !== stage) stage.appendChild(burst);
+})();
