@@ -31,12 +31,20 @@
   };
 
   // 2. Section headlines: one font, one line, one size - the size the longest one needs to fit on a line.
-  const SECTION = ['#discipline-title', '#momentum-title', '#growth-title', '#clarity-title', '#work-title'];
+  const SECTION = ['#discipline-title', '#momentum-title', '#growth-title', '#clarity-title', '#work-title', '#clear-air-title'];
   const CARD = '#capabilities .discipline-panel .discipline-copy h3';
   const prep = (el) => { el.setAttribute('data-mc-fit', ''); for (const [k, v] of [['display', 'block'], ['width', '100%'], ['max-width', 'none'], ['white-space', 'nowrap'], ['font-size', '200px']]) el.style.setProperty(k, v, 'important'); };
   const fitHeads = () => {
     const wh = document.querySelector('.work .work-head');
-    if (wh) wh.style.setProperty('display', 'block', 'important');
+    if (wh) {
+      wh.style.setProperty('display', 'block', 'important');
+      wh.style.setProperty('padding-left', '0px', 'important');
+      const ref = document.querySelector('#discipline-title');
+      const dx = ref ? ref.getBoundingClientRect().left - wh.getBoundingClientRect().left : 0;
+      if (dx > 0) wh.style.setProperty('padding-left', Math.round(dx) + 'px', 'important');
+    }
+    const ca = document.getElementById('clear-air-title');
+    if (ca) for (const el of [ca, ...ca.querySelectorAll('*')]) for (const [k, v] of [['font-family', '"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif'], ['font-weight', '400'], ['letter-spacing', '0'], ['text-transform', 'uppercase'], ['text-shadow', 'none']]) el.style.setProperty(k, v, 'important');
     const heads = SECTION.map((s) => document.querySelector(s)).filter(Boolean);
     let size = vw() < 700 ? 64 : 150;
     for (const el of heads) {
@@ -76,7 +84,7 @@
     const logo = document.querySelector('.mc-static-header-logo'), globe = document.querySelector('.globe-menu-toggle');
     const set = (el, o) => { if (el) for (const k in o) el.style.setProperty(k, o[k], 'important'); };
     set(logo, { position: 'fixed', left: (f + (small ? 14 : 22)) + 'px', top: (f + (small ? 14 : 20)) + 'px', margin: '0', padding: '0', transform: 'none' });
-    set(globe, { position: 'fixed', right: (f + (small ? 12 : 20)) + 'px', left: 'auto', top: (f + (small ? 11 : 16)) + 'px', margin: '0', transform: 'none' });
+    set(globe, { background: 'transparent', 'background-color': 'transparent', 'box-shadow': 'none', color: '#fff', 'border-color': '#fff', 'mix-blend-mode': 'normal', position: 'fixed', right: (f + (small ? 12 : 20)) + 'px', left: 'auto', top: (f + (small ? 11 : 16)) + 'px', margin: '0', transform: 'none' });
     const word = document.querySelector('.mc-static-header-logo span'), id = document.querySelector('.hero-identity');
     if (!word || !id || !id.offsetParent) return;
     const host = id.offsetParent.getBoundingClientRect();
