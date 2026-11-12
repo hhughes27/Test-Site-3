@@ -361,45 +361,8 @@ html.mc-sky-mode:not(.mc-night-mode) .mc-sky-frame::after{background:rgba(18,64,
 html.mc-night-mode body #momentum .momentum-ignite-burst{display:block!important;mix-blend-mode:screen;background:radial-gradient(circle,#fff 0 8%,#cfd9ff 26%,#6f8cff 55%,rgba(111,140,255,0) 72%)!important;box-shadow:none!important}
 html:not(.mc-sky-mode) body #clarity .clarity-fluid-stage{background:#080808!important}
 
-/* ===== MC upload-36: two isolated fixes ===== */
-/* Keep the CTA label visible when its button fills white. */
-html body #clarity .clarity-fluid-result .clarity-cta {
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease !important;
-}
-@media (hover:hover) {
-  html body #clarity .clarity-fluid-result .clarity-cta:hover {
-    background-color:#ffffff !important;
-    color:#101010 !important;
-    border-color:#ffffff !important;
-    text-shadow:none !important;
-  }
-}
-html body #clarity .clarity-fluid-result .clarity-cta:focus-visible {
-  background-color:#ffffff !important;
-  color:#101010 !important;
-  border-color:#ffffff !important;
-  outline:2px solid #6f8cff;outline-offset:3px;
-}
-/* The glow belongs to the whole sticky stage, not a clipped graph rectangle. */
-html.mc-night-mode body #momentum .momentum-sticky > .momentum-ignite-burst {
-  display:block !important;
-  position:absolute !important;
-  left:77% !important;top:48% !important;
-  width:150vmax !important;height:150vmax !important;
-  aspect-ratio:1; border-radius:50% !important;
-  z-index:1 !important;pointer-events:none !important;
-  opacity:calc(var(--ignite-burst,0) * .88) !important;
-  transform:translate(-50%,-50%) scale(calc(.16 + var(--ignite-burst,0) * .85)) !important;
-  background:radial-gradient(circle at 50% 50%,
-    rgba(229,238,255,.88) 0%,
-    rgba(164,187,255,.82) 18%,
-    rgba(110,143,255,.62) 34%,
-    rgba(80,122,243,.30) 48%,
-    rgba(62,101,221,.08) 62%,
-    rgba(62,101,221,0) 75%) !important;
-  filter:none !important;box-shadow:none !important;
-  mix-blend-mode:screen !important;
-}
-@media (prefers-reduced-motion:reduce){
-  html.mc-night-mode body #momentum .momentum-sticky > .momentum-ignite-burst {display:none !important;}
+/* Upload 38: crisp vector sky cutouts, no stacked CSS gradient masks. */
+html:is(.mc-holes-mode,.mc-dark-mode) body :is(#belief,#work,#capabilities,#growth,#momentum .momentum-sticky){
+  -webkit-mask-image:none!important;mask-image:none!important;
+  -webkit-mask-composite:source-over!important;mask-composite:add!important;
 }

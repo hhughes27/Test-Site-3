@@ -743,12 +743,22 @@ if (changeRandomWord) {
 const supplyOverlay = document.querySelector('#supply-overlay');
 const supplyOpen = document.querySelector('[data-open-supply]');
 const supplyClose = supplyOverlay?.querySelector('.supply-overlay-close');
+const supplyFrame = supplyOverlay?.querySelector('.supply-overlay-frame');
+const notifySupplyShown = () => {
+  // The child iframe might have loaded while <dialog> was hidden. The message
+  // tells its 3D scene to position itself on the finished anvil *after* showing.
+  supplyFrame?.contentWindow?.postMessage({ type:'mc-supply-show' }, location.origin);
+};
 const setSupplyOpen = (open) => {
   if (!supplyOverlay) return;
-  if (open && !supplyOverlay.open) supplyOverlay.showModal();
+  if (open && !supplyOverlay.open) {
+    supplyOverlay.showModal();
+    requestAnimationFrame(() => requestAnimationFrame(notifySupplyShown));
+  }
   if (!open && supplyOverlay.open) supplyOverlay.close();
   document.body.classList.toggle('supply-overlay-open', open);
 };
+supplyFrame?.addEventListener('load', () => { if (supplyOverlay?.open) notifySupplyShown(); });
 supplyOpen?.addEventListener('click', () => setSupplyOpen(true));
 supplyClose?.addEventListener('click', () => setSupplyOpen(false));
 supplyOverlay?.addEventListener('close', () => document.body.classList.remove('supply-overlay-open'));

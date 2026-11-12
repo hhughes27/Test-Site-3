@@ -133,123 +133,163 @@
     holes.set(m);
   };
 
-  // ---- holes: crisp circles cut out of each section (a mask per section), showing the sky behind.
-  //   'black' mode: 16 circles a section - mostly tiny, a few up to a half-dollar coin, never bigger. Circles in
-  //                 empty space open ahead of you; circles over words, cards or boxes only open once that part has
-  //                 scrolled up past where you read. Some open a second, slightly larger step. The bell curve gets
-  //                 circles only in its empty side space. Never on the landing video.
-  //   'dark' + 'black': the curve's ignite opens the curve's screen to the sky at the very end (the one full fill).
+  // Upload 38: scroll-delayed circles reveal the *real moving sky* under each
+  // black section. A single vector even-odd clip path replaces the legacy stack
+  // of tiny radial CSS masks. Large circles can cross the page edge; letter
+  // overlap is intentionally delayed until the section has mostly been read.
   const holes = (() => {
-    const mom = document.querySelector('[data-momentum-scroll]');
     const sticky = document.querySelector('#momentum .momentum-sticky');
+    const mom = document.querySelector('[data-momentum-scroll]');
     const graph = document.querySelector('#momentum .momentum-graph');
-    const momEl = document.querySelector('#momentum');
-    const SECTIONS = ['#belief', '#work', '#capabilities', '#growth'];
-    const CONTENT = 'h1, h2, h3, p, a, button, img, video, figure, li, .project-copy, .discipline-stage, .discipline-tabs, .growth-stats, .belief-footer-wordmark, .section-label';
-    const MAXR = 55;
-    let mode = null, groups = [], momSpots = [], raf = 0, seed = 11;
-    const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    const sizes = () => {
-      const s = [];
-      for (let i = 0; i < 9; i++) s.push(3 + rnd() * 8);       // pin-pricks
-      for (let i = 0; i < 4; i++) s.push(12 + rnd() * 12);     // small
-      for (let i = 0; i < 3; i++) s.push(28 + rnd() * 22);     // up to a half dollar
-      return s;
+    const momEl = document.getElementById('momentum');
+    const SECTIONS = ['#belief','#work','#capabilities','#growth'];
+    const CONTENT = 'h1,h2,h3,p,a,button,img,video,figure,li,.project-copy,.discipline-stage,.discipline-tabs,.growth-stats,.belief-footer-wordmark,.section-label';
+    let mode = null, groups = [], momentumSpots = [], raf = 0, seed = 38;
+    let active = false, resizeTimer = 0;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const smooth = (v) => { const t = clamp(v); return t*t*(3-2*t); };
+    const rnd = () => {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
-    const hits = (rects, x, y, r, pad) => rects.some((q) => !(q.r < x - r - pad || q.l > x + r + pad || q.b < y - r - pad || q.t > y + r + pad));
-    const place = (W, H, rects, list, mustBeClear) => {
+    const contentRectangles = (el, localRect, selector) => [...el.querySelectorAll(selector)]
+      .map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0)
+      .map(r => ({l:r.left-localRect.left,r:r.right-localRect.left,t:r.top-localRect.top,b:r.bottom-localRect.top}));
+    const hits = (rects,x,y,r) => rects.some(q =>
+      q.r >= x-r && q.l <= x+r && q.b >= y-r && q.t <= y+r);
+
+    function createSpots(W,H,rects,momentum = false) {
+      if (W < 10 || H < 10) return [];
+      const fit = Math.max(.55,Math.min(1.15,W/1200));
+      // Biggest shapes are placed first so they don't get squeezed out by dots.
+      const radii = [
+        ...Array.from({length:momentum ? 1 : 3}, () => (80+rnd()*90)*fit),
+        ...Array.from({length:momentum ? 4 : 8}, () => (34+rnd()*48)*fit),
+        ...Array.from({length:momentum ? 7 : 10}, () => (11+rnd()*22)*fit),
+        ...Array.from({length:momentum ? 8 : 14}, () => (2.5+rnd()*9)*fit),
+      ];
       const out = [];
-      for (const r of sizes()) {
-        for (let t = 0; t < 80; t++) {
-          const x = r + 6 + rnd() * (W - 2 * r - 12), y = r + 20 + rnd() * (H - 2 * r - 40);
-          if (out.some((s) => Math.hypot(s.x - x, s.y - y) < s.r2 + r + 18)) continue;
-          const onContent = hits(rects, x, y, r, 10);
-          if (mustBeClear && onContent) continue;
-          const grows = rnd() < .35;
-          out.push({ x, y, r, r2: grows ? Math.min(MAXR, r * (1.4 + rnd() * .6)) : r, onContent, k: rnd(), k2: rnd(), cur: 0 });
+      for (let i=0;i<radii.length;i++) {
+        const radius = Math.min(radii[i], Math.max(20,Math.min(W,H)*.25));
+        for(let tries=0;tries<90;tries++) {
+          const edge = !momentum && i<10 && rnd()<.34;
+          const x = edge ? (rnd()<.5 ? -radius*(.15+rnd()*.42) : W+radius*(.15+rnd()*.42))
+            : radius*.32+rnd()*Math.max(1,W-radius*.64);
+          const y = radius*.36 + rnd()*Math.max(1,H-radius*.72);
+          if (out.some(c => Math.hypot(c.x-x,c.y-y)<(c.r+radius)*(.47 + (i<3 ? .16 : .04)))) continue;
+          const overlapsText = hits(rects,x,y,radius*1.16+12);
+          if (momentum && overlapsText) continue;
+          out.push({x,y,r:radius*(1+rnd()*.20),cur:0,delay:rnd(),onContent:overlapsText});
           break;
         }
       }
       return out;
-    };
-    const plan = () => {
-      seed = 11; groups = [];
-      for (const sel of SECTIONS) {
-        const el = document.querySelector(sel); if (!el) continue;
-        const br = el.getBoundingClientRect();
-        const rects = [...el.querySelectorAll(CONTENT)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height)
-          .map((r) => ({ l: r.left - br.left, r: r.right - br.left, t: r.top - br.top, b: r.bottom - br.top }));
-        groups.push({ el, spots: place(br.width, br.height, rects), last: '' });
+    }
+    const frameGroup = (el, spots) => ({el,spots,last:'',width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height});
+    function buildPlan() {
+      seed=38; groups=[];
+      SECTIONS.forEach(selector => {
+        const el=document.querySelector(selector); if (!el) return;
+        const b=el.getBoundingClientRect();
+        groups.push(frameGroup(el,createSpots(b.width,b.height,contentRectangles(el,b,CONTENT))));
+      });
+      momentumSpots=[];
+      if(sticky){
+        const b=sticky.getBoundingClientRect();
+        momentumSpots=createSpots(b.width,b.height,contentRectangles(sticky,b,'h2,p,a,.momentum-callout,[data-momentum-progress],.momentum-curve-base'),true);
       }
-      momSpots = [];
-      if (sticky && graph) {
-        const sr = sticky.getBoundingClientRect();
-        const rects = [...sticky.querySelectorAll('h2, p, a, .momentum-callout, [data-momentum-progress], .momentum-curve-base')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height)
-          .map((r) => ({ l: r.left - sr.left, r: r.right - sr.left, t: r.top - sr.top, b: r.bottom - sr.top }));
-        momSpots = place(sr.width, sr.height, rects, true);
-      }
-    };
-    const ease = (c, t) => { const d = t - c; return Math.abs(d) < .25 ? t : c + d * .1; };
-    const grad = (x, y, r) => `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent ${r.toFixed(2)}px, #000 ${(r + .5).toFixed(2)}px)`;
-    const setMask = (g, m) => { if (g.last === m) return; g.last = m; g.el.style.webkitMaskImage = m; g.el.style.maskImage = m; };
-    const momGroup = { el: sticky, last: '' };
-    const frame = () => {
-      raf = 0;
-      if (!mode) return;
-      const h = innerHeight; let moving = false;
-      if (mode === 'black') {
-        for (const g of groups) {
-          const br = g.el.getBoundingClientRect();
-          if (br.bottom < -200 || br.top > h + 200) { if (g.spots.some((s) => s.cur)) { /* keep state */ } continue; }
-          const layers = [];
-          for (const s of g.spots) {
-            const vy = br.top + s.y;                                   // where it sits on screen now
-            // over content: only once it has gone up past the reading area; in empty space: as it comes up the screen
-            const open = s.onContent ? vy < h * (.1 + s.k * .16) : vy < h * (.55 + s.k * .35);
-            const more = s.onContent ? vy < h * (.02 + s.k2 * .08) : vy < h * (.25 + s.k2 * .25);
-            const target = open ? (more ? s.r2 : s.r) : 0;
-            const n = ease(s.cur, target); if (n !== s.cur) moving = true; s.cur = n;
-            if (s.cur > .3) layers.push(grad(s.x, s.y, s.cur));
+    }
+    function pathFor(group, spots) {
+      const W=group.width.toFixed(2), H=group.height.toFixed(2);
+      const circles=spots.filter(s=>s.cur>.5).map(s=>{
+        const x=s.x.toFixed(2),y=s.y.toFixed(2),r=s.cur.toFixed(2),d=(2*s.cur).toFixed(2);
+        return ` M${(s.x-s.cur).toFixed(2)} ${y}a${r} ${r} 0 1 0 ${d} 0a${r} ${r} 0 1 0 -${d} 0Z`;
+      }).join('');
+      return circles ? `path(evenodd, "M0 0H${W}V${H}H0Z${circles}")` : '';
+    }
+    function setClip(g,spots){
+      if(!g.el) return;
+      const p=pathFor(g,spots);
+      if(g.last===p) return;
+      g.last=p;
+      g.el.style.clipPath=p;
+      g.el.style.webkitClipPath=p;
+    }
+    const momentumGroup = {el:sticky,spots:[],width:0,height:0,last:''};
+    function animate() {
+      raf=0;
+      if(!mode) return;
+      const vh=innerHeight;
+      let moving=false, momentumLive=false;
+      if(mode==='black') {
+        for(const g of groups) {
+          const r=g.el.getBoundingClientRect();
+          if(r.bottom < -60 || r.top > vh+80) continue;
+          const p=clamp((vh-r.top)/(Math.max(1,r.height)+vh));
+          for(const s of g.spots){
+            // Large holes remain in safe space at first. Circles which would
+            // touch copy wait until ~70% of the section is behind the viewer.
+            const from=s.onContent ? .69+s.delay*.06 : .27+s.delay*.12;
+            const to=s.onContent ? .96 : .84;
+            const screenY=r.top+s.y;
+            const safe=s.onContent ? smooth((vh*.33-screenY)/(vh*.24)) : 1;
+            const goal=s.r*smooth((p-from)/Math.max(.01,to-from))*safe;
+            const difference=goal-s.cur;
+            if(Math.abs(difference)>.24){s.cur+=difference*.23; moving=true;}
+            else s.cur=goal;
           }
-          setMask(g, layers.length ? layers.join(',') : 'none');
+          setClip(g,g.spots);
         }
       }
-      let live = false;
-      if (sticky && mom) {
-        const r = mom.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < h) {
-          live = true;
-          const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - h)));
-          const sr = sticky.getBoundingClientRect(), layers = [];
-          if (mode === 'black') {
-            for (const s of momSpots) {
-              const target = p > .04 + s.k * .6 ? (p > .3 + s.k2 * .5 ? s.r2 : s.r) : 0;
-              const n = ease(s.cur, target); if (n !== s.cur) moving = true; s.cur = n;
-              if (s.cur > .3) layers.push(grad(s.x, s.y, s.cur));
-            }
+      if(sticky && mom){
+        const r=mom.getBoundingClientRect();
+        if(r.bottom > 0 && r.top < vh){
+          momentumLive=true;
+          const p=clamp(-r.top/Math.max(1,r.height-vh));
+          momentumGroup.width=sticky.getBoundingClientRect().width;
+          momentumGroup.height=sticky.getBoundingClientRect().height;
+          const local=momentumSpots.map(s=>{
+            const goal=mode==='black'?s.r*smooth((p-(.5+s.delay*.16))/.3):0;
+            const diff=goal-s.cur;
+            if(Math.abs(diff)>.24){s.cur+=diff*.23;moving=true;}
+            else s.cur=goal;
+            return s;
+          });
+          const burst=parseFloat(getComputedStyle(momEl).getPropertyValue('--ignite-burst'))||0;
+          if(burst>.002 && graph){
+            const sr=sticky.getBoundingClientRect(),gr=graph.getBoundingClientRect();
+            local.push({x:gr.left-sr.left+gr.width*.765,y:gr.top-sr.top+gr.height*.46,
+              cur:burst*burst*Math.hypot(innerWidth,vh)*1.15});
           }
-          const burst = parseFloat(getComputedStyle(momEl).getPropertyValue('--ignite-burst')) || 0;
-          if (burst > .002 && graph) {
-            const gr = graph.getBoundingClientRect();
-            layers.push(grad(gr.left - sr.left + gr.width * .765, gr.top - sr.top + gr.height * .46, burst * burst * Math.hypot(innerWidth, h) * 1.15));
-          }
-          setMask(momGroup, layers.length ? layers.join(',') : 'none');
+          setClip(momentumGroup,local);
         }
       }
-      if (moving || live) raf = requestAnimationFrame(frame);
+      if(moving) raf=requestAnimationFrame(animate);
+    }
+    const kick=()=>{if(mode&&!raf)raf=requestAnimationFrame(animate);};
+    function clearClips(){
+      for(const g of groups.concat([momentumGroup])) if(g.el){
+        g.last='';g.el.style.clipPath='';g.el.style.webkitClipPath='';
+        g.el.style.maskImage='';g.el.style.webkitMaskImage='';
+      }
+    }
+    const replan=()=>{
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(()=>{if(mode){clearClips();buildPlan();kick();}},180);
     };
-    const kick = () => { if (!raf && mode) raf = requestAnimationFrame(frame); };
-    const clearAll = () => { for (const g of groups.concat([momGroup])) if (g.el) { g.last = ''; g.el.style.webkitMaskImage = ''; g.el.style.maskImage = ''; } };
-    let rt, wired = false;
-    const replan = () => { clearTimeout(rt); rt = setTimeout(() => { if (mode) { plan(); kick(); } }, 200); };
-    return {
-      set(m) {
-        mode = m === 'black' || m === 'dark' ? m : null;
-        if (!wired) { wired = true; addEventListener('scroll', kick, { passive: true }); addEventListener('resize', replan, { passive: true }); addEventListener('load', replan); }
-        clearAll();
-        if (mode) { plan(); kick(); setTimeout(replan, 900); }
-      },
-    };
+    return {set(m){
+      mode=(m==='black'||m==='dark')?m:null;
+      if(!active){
+        active=true;
+        addEventListener('scroll',kick,{passive:true});
+        addEventListener('resize',replan,{passive:true});
+        addEventListener('load',replan);
+      }
+      clearClips();
+      if(mode){buildPlan();kick();}
+    }};
   })();
 
   const ICON = {
@@ -301,12 +341,4 @@
     requestAnimationFrame(tick);
   };
   new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(tick); } else if (!v) on = false; }).observe(line);
-})();
-
-/* upload-36: keep the night glow out of the graph's clipped drawing area.
-   Relocating, rather than duplicating, preserves the existing scroll-driven opacity. */
-(() => {
-  const stage = document.querySelector('#momentum .momentum-sticky');
-  const burst = document.querySelector('#momentum .momentum-ignite-burst');
-  if (stage && burst && burst.parentElement !== stage) stage.appendChild(burst);
 })();
