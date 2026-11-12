@@ -1,9 +1,11 @@
-// Modern Climate Supply / Upload 38
+// Modern Climate Supply / Upload 41: earlier-angle continuous silhouette morph
 // Opening state = fully formed detailed anvil. Scrolling up reverses the side-view
 // transition to the original MC emblem. No source iron textures in this version.
 import * as THREE from 'three';
 import { GLTFLoader } from '../assets/3d/vendor/GLTFLoader.js';
-import { mcSolidMaterial, mcNeutralize, mcMountDetailed, mcRevealHandoff, mcEase } from '../assets/3d/mc-anvil-handoff.js';
+import { mcNeutralize, mcEase } from '../assets/3d/mc-anvil-handoff.js';
+import { createAnvilMorphOverlay } from '../assets/3d/mc-anvil-early-morph.js';
+import { makeFinalAnvil } from '../assets/3d/mc-anvil-final-model.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
@@ -22,6 +24,7 @@ const smooth = mcEase;
 const lerp = (a, b, t) => a + (b - a) * t;
 const hero = document.querySelector('.supply-hero');
 const canvas = document.querySelector('.hero-anvil');
+const morph = canvas ? createAnvilMorphOverlay(canvas,'../assets/3d/mc-anvil-early-angle-atlas.webp?v=41') : null;
 
 if (hero && canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -68,7 +71,7 @@ if (hero && canvas) {
     // not the untransformed emblem. The actual scroll position takes over on entry.
     const p = reduceMotion ? 1 : (pendingEntry && !hasUserInput ? 1 : progress());
     const turn = smooth(p / .69);
-    const spin = THREE.MathUtils.degToRad(-12 * smooth((p - .7) / .3));
+    const spin = THREE.MathUtils.degToRad(21 * smooth((p - .60) / .12));
     root.quaternion.slerpQuaternions(qIdentity, qFinal, turn);
     spinQ.setFromAxisAngle(axisY, spin);
     root.quaternion.premultiply(spinQ);
@@ -90,24 +93,47 @@ if (hero && canvas) {
     camera.lookAt(center.x, center.y - (h*.04)/k, 0);
     camera.updateProjectionMatrix();
 
-    const handoff = detail ? smooth((p - .73) / .22) : 0;
-    mcRevealHandoff(oldMaterials, detail, handoff, endBox);
-    if (detail) detail.mount.rotation.y = THREE.MathUtils.degToRad(7) + spin;
+    // Stage 1 stays the existing exact MC-emblem rotation. At the earlier
+    // anvil angle, one matched continuous silhouette resolves into the new
+    // detailed model; the old model is NEVER visible underneath a small one.
+    const cutIn=.67, cutOut=.98;
+    if (detail && morph && morph.ready && p>=cutIn && p<cutOut) {
+      root.visible=false;
+      detail.mount.visible=false;
+      morph.draw((p-cutIn)/(cutOut-cutIn),w*.5,h*.46,
+                 endWidth*k,endHeight*k);
+    } else {
+      morph?.hide();
+      const finished=Boolean(detail && morph?.ready && p>=cutOut);
+      root.visible=!finished;
+      root.scale.setScalar(1);
+      root.position.set(0,0,0);
+      if (detail) {
+        detail.mount.visible=finished;
+        detail.mount.scale.setScalar(detail.scale);
+        detail.mount.position.copy(detail.center);
+        detail.mount.rotation.set(0,0,0);
+      }
+    }
     renderer.render(scene, camera);
+    if (detailReady && !document.body.classList.contains('mc-anvil-ready')) {
+      document.body.classList.add('mc-anvil-ready');
+    }
   }
   const requestDraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  morph?.overlay.addEventListener('mc-ready',requestDraw);
 
   // A hidden dialog can load its iframe with a zero-size canvas. Initializing
   // scroll at that moment did nothing in v37, leaving the emblem on screen.
   // Retry only when visible and both models are ready, and again on dialog open.
   function setEntryPosition() {
     entryRaf = 0;
-    if (!pendingEntry || !oldReady || !detailReady || hasUserInput) return;
+    if (!pendingEntry || hasUserInput) return;
     const r = hero.getBoundingClientRect();
     if (canvas.clientWidth < 100 || canvas.clientHeight < 100 || r.height < innerHeight * 1.1) return;
     const run = Math.max(1, r.height - innerHeight);
     const dest = scrollY + r.top + run * .985;
-    window.scrollTo({top: dest, behavior: 'instant'});
+    window.scrollTo({top: dest, behavior: 'auto'});
     requestAnimationFrame(() => {
       if (progress() > .88) {
         pendingEntry = false;
@@ -117,7 +143,14 @@ if (hero && canvas) {
     });
   }
   const scheduleEntry = () => { if (!entryRaf) entryRaf = requestAnimationFrame(setEntryPosition); };
-  const markInput = () => { if (!entryPlaced) return; hasUserInput = true; pendingEntry = false; };
+  const markInput = () => {
+    // If the popup was hidden when loaded, ensure its starting scroll location
+    // is set before consuming the visitor's first reverse-scroll gesture.
+    if (!entryPlaced) setEntryPosition();
+    if (!entryPlaced) return;
+    hasUserInput = true;
+    pendingEntry = false;
+  };
   addEventListener('wheel', markInput, { passive: true });
   addEventListener('touchstart', markInput, { passive: true });
   addEventListener('keydown', markInput, { passive: true });
@@ -146,6 +179,8 @@ if (hero && canvas) {
     root.quaternion.identity(); gltf.scene.updateMatrixWorld(true);
     const startBox = new THREE.Box3().setFromObject(normal, true);
     root.quaternion.copy(qFinal);
+    spinQ.setFromAxisAngle(axisY, THREE.MathUtils.degToRad(21));
+    root.quaternion.premultiply(spinQ);
     connector.visible = true; base.visible = true; base.scale.z = 1;
     gltf.scene.updateMatrixWorld(true);
     endBox = new THREE.Box3().setFromObject(root, true);
@@ -158,8 +193,8 @@ if (hero && canvas) {
     oldReady = true;
     requestDraw(); scheduleEntry();
 
-    loader.load('../assets/3d/mc-anvil-high-detail.glb', (g) => {
-      detail = mcMountDetailed(g.scene, endBox);
+    loader.load('../assets/3d/mc-anvil-high-detail.glb?v=41', (g) => {
+      detail = makeFinalAnvil(g.scene, endBox);
       scene.add(detail.mount);
       detailReady = true;
       requestDraw(); scheduleEntry();
