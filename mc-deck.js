@@ -131,3 +131,32 @@
   apply(read() === 'sky' ? 'sky' : 'dark');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+// Footer line: cut real gaps in the line where the guy's hands and chin cross it. The rig marks those
+// spots with its .pk-mask rectangles (which switch as he grips / points); we read whichever are showing
+// and turn them into a mask on the line, so the sky or the blue shows through - nothing is painted over.
+(() => {
+  const line = document.querySelector('.site-footer .footer-utility');
+  if (!line) return;
+  let on = false, last = '';
+  const tick = () => {
+    if (!on) return;
+    const peeker = line.querySelector('.mc-peeker');
+    if (peeker) {
+      const lr = line.getBoundingClientRect();
+      const x0 = lr.left - innerWidth, W = lr.width + innerWidth * 2;   // the ::before line runs 100vw past both sides
+      const gaps = [];
+      peeker.querySelectorAll('.pk-mask').forEach((g) => {
+        if (parseFloat(getComputedStyle(g).opacity) < .5) return;
+        g.querySelectorAll('rect').forEach((r) => { const b = r.getBoundingClientRect(); if (b.width) gaps.push([b.left - x0, b.right - x0]); });
+      });
+      gaps.sort((a, b) => a[0] - b[0]);
+      let stops = [], at = 0;
+      for (const [a, b] of gaps) { stops.push(`#000 ${at}px`, `#000 ${a}px`, `transparent ${a}px`, `transparent ${b}px`); at = b; }
+      const mask = gaps.length ? `linear-gradient(90deg, ${stops.join(', ')}, #000 ${at}px, #000 ${W}px)` : 'none';
+      if (mask !== last) { line.style.setProperty('--mc-line-mask', mask); last = mask; }
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(tick); } else if (!v) on = false; }).observe(line);
+})();

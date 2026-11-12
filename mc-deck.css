@@ -292,3 +292,9 @@ html.mc-sky-mode body .clarity-section .clarity-sky{display:none!important}
 html.mc-sky-mode body .clarity-section .clarity-blob-field{opacity:.22}
 html.mc-sky-mode body .site-footer{background:transparent!important}
 html.mc-sky-mode body .mc-peeker{--pk-bg:transparent}
+
+/* Brand / Media & Demand / Technology switch: frosted glass like the nav, in both modes */
+html body #capabilities .discipline-tabs{background:rgba(32,34,38,.38)!important;-webkit-backdrop-filter:blur(18px) saturate(1.15)!important;backdrop-filter:blur(18px) saturate(1.15)!important;
+  border:1px solid rgba(255,255,255,.32)!important;box-shadow:0 8px 30px rgba(0,0,0,.18)!important}
+html body #capabilities .discipline-tabs .discipline-tab:not(.is-active):not([aria-selected="true"]){color:rgba(255,255,255,.78)!important;background:transparent!important}
+html body #capabilities .discipline-tabs .discipline-tab:not(.is-active):not([aria-selected="true"]) *{color:inherit!important}

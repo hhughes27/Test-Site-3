@@ -585,8 +585,8 @@ function draw() {
       // distant copy fall away more decisively, without making it disappear.
       const strength = clamp(1 - Math.abs(centerY - revealCenter) / (vh * .48));
       const eased = Math.pow(strength * strength * (3 - 2 * strength), 1.25);
-      const light = Math.round(37 + eased * 211);
-      word.style.color = `rgb(${light}, ${Math.max(49, light - 3)}, ${Math.max(44, light - 11)})`;
+      // one colour (paper white); only its opacity moves, from faint to full
+      word.style.color = `rgba(244, 243, 239, ${(0.12 + eased * 0.88).toFixed(3)})`;
       word.style.transform = `translateY(${(1 - eased) * .035}em)`;
     });
 
