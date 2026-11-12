@@ -144,7 +144,7 @@ html body .clarity-section .clarity-sky{filter:blur(12px) brightness(.72);transf
 
 /* header: logo and globe tucked into the corners of the framed page */
 html body .mc-static-header-logo{position:fixed!important;left:calc(var(--mc-frame) + 22px)!important;top:calc(var(--mc-frame) + 20px)!important;margin:0!important;transform:none!important}
-html body .globe-menu-toggle{position:fixed!important;right:calc(var(--mc-frame) + 22px)!important;left:auto!important;top:calc(var(--mc-frame) + 17px)!important;margin:0!important;transform:none!important}
+html body .globe-menu-toggle{position:fixed!important;right:calc(var(--mc-frame) + 22px)!important;left:auto!important;top:calc(var(--mc-frame) + 17px)!important;margin:0!important}
 @media (max-width:700px){
   html body .mc-static-header-logo{left:calc(var(--mc-frame) + 14px)!important;top:calc(var(--mc-frame) + 14px)!important}
   html body .globe-menu-toggle{right:calc(var(--mc-frame) + 12px)!important;top:calc(var(--mc-frame) + 11px)!important}
@@ -270,3 +270,25 @@ html body #work .project-stat p{margin:4px 0 0!important;font-size:10px!importan
 html body #work .project-view{margin-top:10px!important}
 html body #work .work-head{margin-bottom:20px!important;padding-bottom:20px!important}
 html body #work .project{grid-template-rows:auto 1fr!important;align-content:start!important;row-gap:8px!important}html body #work .project > a{display:block!important;margin:0!important}
+
+/* ---------- dark / sky mode switch (shows under the globe while the menu is open) ---------- */
+.mc-mode-switch{position:fixed;z-index:103;display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.7);border-radius:999px;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .2s ease,transform .25s cubic-bezier(.23,1,.32,1),visibility 0s linear .25s}
+.menu-open .mc-mode-switch{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.23,1,.32,1),visibility 0s}
+.mc-mode-switch button{width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background-color .18s ease-out,color .18s ease-out}
+.mc-mode-switch button[aria-pressed="true"]{background:#fff;color:#0b0b0a}
+@media (hover:hover){.mc-mode-switch button:hover{background:#fff;color:#0b0b0a}}
+.mc-mode-switch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.mc-mode-switch button[data-mode="dark"] svg path{fill:currentColor;stroke:none}
+
+/* ---------- sky mode: no black - the site sits on the muted, blurred sky ---------- */
+html.mc-sky-mode .mc-sky-frame video,html.mc-sky-mode .mc-sky-top video{filter:blur(26px) brightness(.66) saturate(.9)!important;transform:scale(1.12)!important}
+html.mc-sky-mode body > main{clip-path:none!important}
+html.mc-sky-mode .mc-sky-top{display:none!important}
+html.mc-sky-mode body :is(#belief,#work,#capabilities,#momentum,#growth,#clarity,.footer-stage,.site-footer),
+html.mc-sky-mode body :is(#belief,#work,#capabilities,#momentum,#growth,#clarity) :is(.momentum-scroll,.momentum-sticky,.clarity-sticky,.clarity-fluid-stage,.discipline-intro,.discipline-stage,.work-head,.project-grid,.belief-copy,.growth-inner,.module-heading){background:transparent!important;background-color:transparent!important;background-image:none!important}
+html.mc-sky-mode body #work .project-copy,html.mc-sky-mode body #work .project-ph{background:rgba(8,12,20,.32)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.mc-sky-mode body .clarity-section .clarity-sky{display:none!important}
+html.mc-sky-mode body .clarity-section .clarity-blob-field{opacity:.22}
+html.mc-sky-mode body .site-footer{background:transparent!important}
+html.mc-sky-mode body .mc-peeker{--pk-bg:transparent}

@@ -84,7 +84,7 @@
     const logo = document.querySelector('.mc-static-header-logo'), globe = document.querySelector('.globe-menu-toggle');
     const set = (el, o) => { if (el) for (const k in o) el.style.setProperty(k, o[k], 'important'); };
     set(logo, { position: 'fixed', left: (f + (small ? 14 : 22)) + 'px', top: (f + (small ? 14 : 20)) + 'px', margin: '0', padding: '0', transform: 'none' });
-    set(globe, { background: 'transparent', 'background-color': 'transparent', 'box-shadow': 'none', color: '#fff', 'border-color': '#fff', 'mix-blend-mode': 'normal', position: 'fixed', right: (f + (small ? 12 : 20)) + 'px', left: 'auto', top: (f + (small ? 11 : 16)) + 'px', margin: '0', transform: 'none' });
+    set(globe, { background: 'transparent', 'background-color': 'transparent', 'box-shadow': 'none', color: '#fff', 'border-color': '#fff', 'mix-blend-mode': 'normal', position: 'fixed', right: (f + (small ? 12 : 20)) + 'px', left: 'auto', top: (f + (small ? 11 : 16)) + 'px', margin: '0' });
     const word = document.querySelector('.mc-static-header-logo span'), id = document.querySelector('.hero-identity');
     if (!word || !id || !id.offsetParent) return;
     const host = id.offsetParent.getBoundingClientRect();
@@ -101,4 +101,33 @@
   addEventListener('load', run);
   addEventListener('scroll', kick, { passive: true });
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 80); kick(); }, { passive: true });
+})();
+
+// Dark / sky mode. Dark is the site as built; sky mode drops the black so the whole site sits on the
+// (muted, blurred) sky. The switch - a sun and a moon - shows under the globe when the menu is open.
+(() => {
+  const root = document.documentElement;
+  const KEY = 'mc-mode';
+  const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
+  const apply = (m) => { root.classList.toggle('mc-sky-mode', m === 'sky'); sw && sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); };
+  let sw = null;
+  const start = () => {
+    const globe = document.querySelector('.globe-menu-toggle');
+    if (!globe) return;
+    sw = document.createElement('div');
+    sw.className = 'mc-mode-switch';
+    sw.setAttribute('role', 'group');
+    sw.setAttribute('aria-label', 'Colour mode');
+    sw.innerHTML =
+      '<button type="button" data-mode="sky" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>' +
+      '<button type="button" data-mode="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button>';
+    document.body.append(sw);
+    sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; save(b.dataset.mode); apply(b.dataset.mode); });
+    const place = () => { const r = globe.getBoundingClientRect(); if (!r.width) return; sw.style.top = (r.bottom + 10) + 'px'; sw.style.right = (innerWidth - r.right) + 'px'; };
+    place(); addEventListener('resize', place, { passive: true }); addEventListener('load', place);
+    apply(read() === 'sky' ? 'sky' : 'dark');
+  };
+  apply(read() === 'sky' ? 'sky' : 'dark');
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
