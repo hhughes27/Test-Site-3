@@ -133,93 +133,121 @@
     holes.set(m);
   };
 
-  // ---- holes: circles cut through the page itself (a mask on <main>), so the sky behind shows and whatever
-  // sits in the circle - words, cards, boxes - disappears inside it.
-  //   'black' mode: ~16 circles per section, mostly small, a couple big. Each starts closed and opens when
-  //                 you reach its point - some ahead of you in the empty space, some after you've read past -
-  //                 and some keep growing a second time. They ease open on their own (not scrubbed).
-  //                 The bell curve fills with sky from a small circle at the dot to the whole section.
-  //   'dark'  mode: solid black; only the bell curve's ignite opens to the sky.
+  // ---- holes: crisp circles cut out of each section (a mask per section), showing the sky behind.
+  //   'black' mode: 16 circles a section - mostly tiny, a few up to a half-dollar coin, never bigger. Circles in
+  //                 empty space open ahead of you; circles over words, cards or boxes only open once that part has
+  //                 scrolled up past where you read. Some open a second, slightly larger step. The bell curve gets
+  //                 circles only in its empty side space. Never on the landing video.
+  //   'dark' + 'black': the curve's ignite opens the curve's screen to the sky at the very end (the one full fill).
   const holes = (() => {
-    const main = document.querySelector('body > main');
+    const mom = document.querySelector('[data-momentum-scroll]');
+    const sticky = document.querySelector('#momentum .momentum-sticky');
+    const graph = document.querySelector('#momentum .momentum-graph');
     const momEl = document.querySelector('#momentum');
-    const mom = document.querySelector('[data-momentum-scroll]') || momEl;
-    const ball = document.querySelector('[data-momentum-ui-ball]');
     const SECTIONS = ['#belief', '#work', '#capabilities', '#growth'];
-    let mode = null, spots = [], raf = 0, seed = 11;
+    const CONTENT = 'h1, h2, h3, p, a, button, img, video, figure, li, .project-copy, .discipline-stage, .discipline-tabs, .growth-stats, .belief-footer-wordmark, .section-label';
+    const MAXR = 55;
+    let mode = null, groups = [], momSpots = [], raf = 0, seed = 11;
     const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const sizes = () => {
+      const s = [];
+      for (let i = 0; i < 9; i++) s.push(3 + rnd() * 8);       // pin-pricks
+      for (let i = 0; i < 4; i++) s.push(12 + rnd() * 12);     // small
+      for (let i = 0; i < 3; i++) s.push(28 + rnd() * 22);     // up to a half dollar
+      return s;
+    };
+    const hits = (rects, x, y, r, pad) => rects.some((q) => !(q.r < x - r - pad || q.l > x + r + pad || q.b < y - r - pad || q.t > y + r + pad));
+    const place = (W, H, rects, list, mustBeClear) => {
+      const out = [];
+      for (const r of sizes()) {
+        for (let t = 0; t < 80; t++) {
+          const x = r + 6 + rnd() * (W - 2 * r - 12), y = r + 20 + rnd() * (H - 2 * r - 40);
+          if (out.some((s) => Math.hypot(s.x - x, s.y - y) < s.r2 + r + 18)) continue;
+          const onContent = hits(rects, x, y, r, 10);
+          if (mustBeClear && onContent) continue;
+          const grows = rnd() < .35;
+          out.push({ x, y, r, r2: grows ? Math.min(MAXR, r * (1.4 + rnd() * .6)) : r, onContent, k: rnd(), k2: rnd(), cur: 0 });
+          break;
+        }
+      }
+      return out;
+    };
     const plan = () => {
-      seed = 11; spots = [];
-      if (!main) return;
-      const sy = scrollY, W = main.clientWidth, vh = innerHeight, k = Math.max(.6, W / 1440);
+      seed = 11; groups = [];
       for (const sel of SECTIONS) {
         const el = document.querySelector(sel); if (!el) continue;
-        const r0 = el.getBoundingClientRect(), top = r0.top + sy, H = r0.height;
-        const mine = [];
-        const sizes = [];
-        for (let i = 0; i < 11; i++) sizes.push((4 + rnd() * 16) * k);          // tiny
-        for (let i = 0; i < 3; i++) sizes.push((30 + rnd() * 40) * k);          // medium
-        for (let i = 0; i < 2; i++) sizes.push((95 + rnd() * 110) * k);         // big
-        for (const r of sizes) {
-          for (let t = 0; t < 60; t++) {
-            const x = r * .4 + rnd() * (W - r * .8), y = top + rnd() * H;
-            if (mine.some((s) => Math.hypot(s.x - x, s.y - y) < s.r2 + r + 14)) continue;
-            const ahead = rnd() < .55;                                          // ahead: opens low on screen; else after you pass it
-            const at = y - vh * (ahead ? .62 + rnd() * .3 : .12 + rnd() * .3);
-            const grows = rnd() < .4;
-            const r2 = grows ? r * (1.7 + rnd() * 1.3) : r;
-            mine.push({ x, y, r, r2, at, at2: at + vh * (.25 + rnd() * .45), cur: 0 });
-            break;
-          }
-        }
-        spots.push(...mine);
+        const br = el.getBoundingClientRect();
+        const rects = [...el.querySelectorAll(CONTENT)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height)
+          .map((r) => ({ l: r.left - br.left, r: r.right - br.left, t: r.top - br.top, b: r.bottom - br.top }));
+        groups.push({ el, spots: place(br.width, br.height, rects), last: '' });
+      }
+      momSpots = [];
+      if (sticky && graph) {
+        const sr = sticky.getBoundingClientRect();
+        const rects = [...sticky.querySelectorAll('h2, p, a, .momentum-callout, [data-momentum-progress], .momentum-curve-base')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height)
+          .map((r) => ({ l: r.left - sr.left, r: r.right - sr.left, t: r.top - sr.top, b: r.bottom - sr.top }));
+        momSpots = place(sr.width, sr.height, rects, true);
       }
     };
-    const easeTo = (c, t) => { const d = t - c; return Math.abs(d) < .3 ? t : c + d * .09; };
+    const ease = (c, t) => { const d = t - c; return Math.abs(d) < .25 ? t : c + d * .1; };
+    const grad = (x, y, r) => `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent ${r.toFixed(2)}px, #000 ${(r + .5).toFixed(2)}px)`;
+    const setMask = (g, m) => { if (g.last === m) return; g.last = m; g.el.style.webkitMaskImage = m; g.el.style.maskImage = m; };
+    const momGroup = { el: sticky, last: '' };
     const frame = () => {
       raf = 0;
-      if (!mode || !main) return;
-      const sy = scrollY, mr = main.getBoundingClientRect(), mtop = mr.top + sy;
-      const layers = []; let moving = false;
+      if (!mode) return;
+      const h = innerHeight; let moving = false;
       if (mode === 'black') {
-        for (const s of spots) {
-          const target = sy >= s.at2 ? s.r2 : sy >= s.at ? s.r : 0;
-          const n = easeTo(s.cur, target); if (n !== s.cur) moving = true; s.cur = n;
-          if (s.cur > .4) layers.push([s.x - mr.left, s.y - mtop, s.cur]);
-        }
-      }
-      // the bell curve fill
-      let curveLive = false;
-      if (mom && momEl) {
-        const r = mom.getBoundingClientRect(), h = innerHeight;
-        if (r.bottom > 0 && r.top < h) {
-          curveLive = true;
-          const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - h)));
-          const burst = parseFloat(getComputedStyle(momEl).getPropertyValue('--ignite-burst')) || 0;
-          const diag = Math.hypot(innerWidth, h);
-          let rad = mode === 'black' ? 8 + Math.pow(p, 2.4) * diag : burst * burst * diag * 1.1;
-          if (mode === 'black' && r.top > h * .5) rad = 0;
-          if (rad > .5) {
-            const b = ball && ball.getBoundingClientRect();
-            const cx = b && b.width ? b.left + b.width / 2 : innerWidth / 2, cy = b && b.width ? b.top + b.height / 2 : h * .6;
-            layers.push([cx - mr.left, cy - mr.top, rad]);
+        for (const g of groups) {
+          const br = g.el.getBoundingClientRect();
+          if (br.bottom < -200 || br.top > h + 200) { if (g.spots.some((s) => s.cur)) { /* keep state */ } continue; }
+          const layers = [];
+          for (const s of g.spots) {
+            const vy = br.top + s.y;                                   // where it sits on screen now
+            // over content: only once it has gone up past the reading area; in empty space: as it comes up the screen
+            const open = s.onContent ? vy < h * (.1 + s.k * .16) : vy < h * (.55 + s.k * .35);
+            const more = s.onContent ? vy < h * (.02 + s.k2 * .08) : vy < h * (.25 + s.k2 * .25);
+            const target = open ? (more ? s.r2 : s.r) : 0;
+            const n = ease(s.cur, target); if (n !== s.cur) moving = true; s.cur = n;
+            if (s.cur > .3) layers.push(grad(s.x, s.y, s.cur));
           }
+          setMask(g, layers.length ? layers.join(',') : 'none');
         }
       }
-      const m = layers.length ? layers.map(([x, y, r]) => `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent ${r.toFixed(1)}px, #000 ${(r + .7).toFixed(1)}px)`).join(',') : 'none';
-      main.style.webkitMaskImage = m; main.style.maskImage = m;
-      if (moving || curveLive) raf = requestAnimationFrame(frame);
+      let live = false;
+      if (sticky && mom) {
+        const r = mom.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < h) {
+          live = true;
+          const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - h)));
+          const sr = sticky.getBoundingClientRect(), layers = [];
+          if (mode === 'black') {
+            for (const s of momSpots) {
+              const target = p > .04 + s.k * .6 ? (p > .3 + s.k2 * .5 ? s.r2 : s.r) : 0;
+              const n = ease(s.cur, target); if (n !== s.cur) moving = true; s.cur = n;
+              if (s.cur > .3) layers.push(grad(s.x, s.y, s.cur));
+            }
+          }
+          const burst = parseFloat(getComputedStyle(momEl).getPropertyValue('--ignite-burst')) || 0;
+          if (burst > .002 && graph) {
+            const gr = graph.getBoundingClientRect();
+            layers.push(grad(gr.left - sr.left + gr.width * .765, gr.top - sr.top + gr.height * .46, burst * burst * Math.hypot(innerWidth, h) * 1.15));
+          }
+          setMask(momGroup, layers.length ? layers.join(',') : 'none');
+        }
+      }
+      if (moving || live) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf && mode) raf = requestAnimationFrame(frame); };
-    let rt;
-    const replan = () => { clearTimeout(rt); rt = setTimeout(() => { if (mode) { const keep = spots.map((s) => s.cur); plan(); spots.forEach((s, i) => { s.cur = keep[i] || 0; }); kick(); } }, 200); };
-    let wired = false;
+    const clearAll = () => { for (const g of groups.concat([momGroup])) if (g.el) { g.last = ''; g.el.style.webkitMaskImage = ''; g.el.style.maskImage = ''; } };
+    let rt, wired = false;
+    const replan = () => { clearTimeout(rt); rt = setTimeout(() => { if (mode) { plan(); kick(); } }, 200); };
     return {
       set(m) {
         mode = m === 'black' || m === 'dark' ? m : null;
         if (!wired) { wired = true; addEventListener('scroll', kick, { passive: true }); addEventListener('resize', replan, { passive: true }); addEventListener('load', replan); }
-        if (!mode && main) { main.style.webkitMaskImage = ''; main.style.maskImage = ''; }
-        if (mode) { plan(); kick(); setTimeout(replan, 800); }
+        clearAll();
+        if (mode) { plan(); kick(); setTimeout(replan, 900); }
       },
     };
   })();
