@@ -1,0 +1,107 @@
+/* MC Supply / Merch Drop 001 — on the site's type and control system (mc-system.css):
+   Helvetica Neue only; label 11 / small 13 / body 16 / h3 24 / h2 38 / h1 76; one 44px pill button. */
+:root{
+  --ink:#0d0d0d;--paper:#f2f0e9;--blue:#2463ff;--line:rgba(13,13,13,.16);
+  --f-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --t-h1:clamp(40px,5.28vw,76px);--t-h2:clamp(26px,2.64vw,38px);--t-h3:clamp(19px,1.67vw,24px);
+  --t-body:16px;--t-small:13px;--t-label:11px;--btn-h:44px;
+  --pad:clamp(20px,2.4vw,32px);--nav-h:72px;
+}
+*{box-sizing:border-box}
+html{background:transparent}
+body{margin:0;background:rgba(242,240,233,.96);color:var(--ink);font-family:var(--f-sans);font-size:var(--t-body);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit}
+/* the shared label role */
+.supply-nav>span,.object-note,.supply-drop header h2,.supply-story>p,.story-copy h3,.supply-story dl>div,.item-meta>span,.process-frame span,.process-frame strong{
+  font-family:var(--f-sans);font-size:var(--t-label);font-weight:500;line-height:1.2;letter-spacing:.12em;text-transform:uppercase}
+/* the one button */
+.supply-nav button,.supply-story button{height:var(--btn-h);padding:0 22px;border-radius:999px;font-family:var(--f-sans);font-size:var(--t-label);font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+
+/* ---------- nav: the site logo, emblem and word at the header's proportions ---------- */
+.supply-nav{position:sticky;z-index:20;top:0;height:var(--nav-h);padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  border-bottom:1px solid var(--line);background:rgba(242,240,233,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.supply-brand{--logo:22px;width:max-content;display:inline-flex;align-items:center;gap:calc(var(--logo) * .37);text-decoration:none}
+.supply-brand img{display:block;height:calc(var(--logo) * 1.74);width:auto}
+.supply-brand span{font:700 var(--logo)/1 var(--f-sans);letter-spacing:-.038em}
+.supply-nav>span{text-align:center}
+.supply-nav button{justify-self:end;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.supply-nav button:hover{background:var(--ink);color:var(--paper)}
+body.is-overlay .supply-nav button{visibility:hidden}
+
+/* ---------- layout ---------- */
+.supply-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,28%);align-items:start}
+.supply-main{min-width:0;border-right:1px solid var(--line)}
+
+/* ---------- hero: "The drop" + the 3D mark that turns into the anvil as you scroll ---------- */
+.supply-hero{position:relative;height:calc(220svh - var(--nav-h))}
+.hero-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));padding:var(--pad);overflow:hidden}
+.hero-pin h1{position:relative;z-index:2;margin:0;font:700 var(--t-h1)/.96 var(--f-sans);letter-spacing:-.045em}
+.hero-anvil{position:absolute;inset:0;width:100%;height:100%;display:block}
+.object-note{position:absolute;z-index:2;right:var(--pad);bottom:var(--pad);margin:0;opacity:.5}
+
+/* ---------- the drop ---------- */
+.supply-drop{padding:clamp(48px,6vw,96px) var(--pad) var(--pad);background:var(--ink);color:var(--paper)}
+.supply-drop header{margin-bottom:32px}
+.supply-drop header h2{margin:0;opacity:.6}
+.supply-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(242,240,233,.18);border-left:1px solid rgba(242,240,233,.18)}
+.supply-item{border-right:1px solid rgba(242,240,233,.18);border-bottom:1px solid rgba(242,240,233,.18)}
+.item-visual{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#151515}
+.item-meta{padding:20px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:baseline}
+.item-meta>span{opacity:.5}
+.item-meta h3{margin:0;font:500 var(--t-h3)/1.15 var(--f-sans);letter-spacing:-.022em}
+.item-meta p{grid-column:2;margin:0;color:rgba(242,240,233,.6);font-size:var(--t-small);line-height:1.45}
+
+/* product stand-ins, lettering on the same sans */
+.shirt-object{position:relative;width:43%;aspect-ratio:.78;background:var(--paper);clip-path:polygon(22% 0,38% 0,41% 8%,59% 8%,62% 0,78% 0,100% 17%,86% 35%,75% 29%,75% 100%,25% 100%,25% 29%,14% 35%,0 17%);box-shadow:0 1.5rem 4rem rgba(0,0,0,.3)}
+.shirt-object span{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);color:var(--blue);font:700 clamp(28px,3vw,44px)/1 var(--f-sans);letter-spacing:-.05em}
+.shirt-object svg{position:absolute;left:50%;bottom:36%;width:28%;transform:translateX(-50%);fill:var(--blue)}
+.brick-object{position:relative;width:55%;aspect-ratio:1.8;background:#d7c5ad;box-shadow:inset -1.5rem -1rem 2rem rgba(63,38,20,.16),1.1rem 1.2rem 0 #9f866c,2rem 3rem 4rem rgba(0,0,0,.25);transform:rotate(-8deg) skewY(2deg)}
+.brick-object i{position:absolute;top:0;width:.5rem;height:1.7rem;border-radius:0 0 1rem 1rem;background:#f1e6d4}.brick-object i:nth-child(1){left:24%}.brick-object i:nth-child(2){left:50%}.brick-object i:nth-child(3){left:74%}
+.brick-object span{position:absolute;right:8%;bottom:10%;font:700 clamp(20px,2vw,30px)/1 var(--f-sans);letter-spacing:-.05em;color:#715c48}
+.match-object{width:52%;aspect-ratio:1.42;padding:7%;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper);color:var(--ink);border-right:.75rem solid var(--blue);box-shadow:2rem 2.4rem 3.2rem rgba(0,0,0,.28);transform:rotate(6deg)}
+.match-object span{font:700 clamp(22px,2.6vw,40px)/.96 var(--f-sans);letter-spacing:-.045em}
+.match-object b{font:500 var(--t-label)/1.2 var(--f-sans);letter-spacing:.12em}
+.process-frame{padding:20px;align-content:space-between;justify-items:start;background:linear-gradient(135deg,#2c2c2c,#111 60%,#2463ff);color:#fff}
+.process-frame::before{content:"";position:absolute;inset:13% 18%;border:1px solid rgba(255,255,255,.38);background:repeating-linear-gradient(90deg,transparent 0 12%,rgba(255,255,255,.07) 12% 12.4%),linear-gradient(145deg,transparent 0 54%,rgba(255,255,255,.12) 54% 56%,transparent 56%);transform:perspective(700px) rotateY(-18deg)}
+.process-frame span,.process-frame strong{position:relative;z-index:1}.process-frame strong{align-self:end}
+
+/* ---------- story column: one 32px rhythm, top to bottom ---------- */
+.supply-story{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));overflow-y:auto;padding:var(--pad);display:flex;flex-direction:column;gap:32px;background:rgba(242,240,233,.72);scrollbar-width:none}
+.supply-story>p{margin:0;opacity:.55}
+.supply-story h2{margin:-16px 0 0;font:700 var(--t-h2)/1.04 var(--f-sans);letter-spacing:-.035em}
+.story-copy{margin:0}
+.story-copy h3{margin:0 0 12px}
+.story-copy p{margin:0;font-size:var(--t-body);line-height:1.5}
+.story-copy p+p{margin-top:.8em}
+.supply-story dl{margin:auto 0 0;border-top:1px solid var(--line)}
+.supply-story dl>div{padding:14px 0;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.supply-story dt{opacity:.5}.supply-story dd{margin:0}
+.supply-story button{align-self:flex-start;border:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+.supply-story button:hover{background:transparent;color:var(--ink)}
+
+@media(max-width:950px){
+  .supply-layout{grid-template-columns:1fr}.supply-main{border-right:0}
+  .supply-story{position:relative;top:auto;height:auto;border-top:1px solid var(--line)}
+  .supply-story dl{margin-top:0}
+}
+@media(max-width:640px){
+  :root{--nav-h:60px}
+  .supply-nav{grid-template-columns:1fr auto}.supply-nav>span{display:none}
+  .supply-brand{--logo:18px}
+  .supply-hero{height:calc(180svh - var(--nav-h))}
+  .object-note{display:none}
+  .supply-grid{grid-template-columns:1fr}
+}
+
+/* Upload 37 — use the same condensed display face as the main website. */
+.hero-pin h1, .supply-story h2 {
+  font-family:"Totally", "Arial Narrow", Impact, sans-serif;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:-.012em;
+}
+.hero-pin h1 {font-size:clamp(58px,7.4vw,112px); line-height:.89;}
+.supply-story h2 {font-size:clamp(32px,3.15vw,52px); line-height:.94; letter-spacing:-.01em;}
+.hero-anvil{z-index:1}
+@media(max-width:640px){.supply-story h2{font-size:clamp(34px,9vw,56px)}}
