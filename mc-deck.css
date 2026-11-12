@@ -345,3 +345,8 @@ html.mc-sky-mode body #capabilities .discipline-panel{background:rgba(244,243,23
 /* day: the faintest blue wash over the sky - keeps the white type readable without dulling the sky */
 .mc-sky-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(18,64,160,.16);opacity:0;transition:opacity .3s ease}
 html.mc-sky-mode:not(.mc-night-mode) .mc-sky-frame::after{opacity:1}
+
+/* the morphing wordmarks: blend inside their own box (on the footer blue / the intro black) so the video's
+   black can never show as a box, whatever else on the page is composited */
+html:not(.mc-sky-mode) body .site-footer .footer-living-wordmark{isolation:isolate!important;background:#2463ff!important}
+html:not(.mc-sky-mode) body #belief .belief-footer-wordmark{isolation:isolate!important;background:#080808!important}
