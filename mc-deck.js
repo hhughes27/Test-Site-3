@@ -41,7 +41,7 @@
     let size = vw() < 700 ? 64 : 150;
     for (const el of heads) {
       prep(el);
-      const w = vw() - el.getBoundingClientRect().left - 64, sw = rangeWidth(el);
+      const w = vw() - 2 * el.getBoundingClientRect().left, sw = rangeWidth(el);   // same blank space left and right
       if (w > 0 && sw) size = Math.min(size, 200 * w / sw * .985);
     }
     for (const el of heads) el.style.setProperty('font-size', size + 'px', 'important');
