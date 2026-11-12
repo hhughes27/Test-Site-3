@@ -269,7 +269,8 @@ html body :is(.mc-btn,.work-all-button,.project-view,.discipline-explore,.discip
 html body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out,scale .15s ease-out!important}
 @media (hover:hover){
   html body :is(.mc-btn,.work-all-button,.project-view,.discipline-explore,.discipline-contact,.clear-air-cta,.mc-panel-contact,.mc-contact-submit,.supply-overlay-close,.work-browser-close,.mc-panel-close,.mc-contact-close):hover,
-  html body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#2463ff!important;border-color:#2463ff!important;color:#fff!important}
+  html body .cs .cs-btn:hover,html body .cs-end .cs-btn:hover,
+  html body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#fff!important;border-color:#fff!important;color:#0b0b0a!important}
 }
 /* case pages: the side button matches the site's buttons (no per-client colour) */
-html body.cx .cx-btn:not([data-cx-story]):not(.is-ghost){background:#0b0b0a!important;border-color:#0b0b0a!important;color:#f4f3ef!important}
+html body.cx .cx-btn:not([data-cx-story]){background:transparent!important;border:1px solid rgba(244,243,239,.5)!important;color:#f4f3ef!important;height:var(--btn-h)!important;box-shadow:none!important}

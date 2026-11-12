@@ -22,30 +22,35 @@
     title.style.setProperty('--mc-hero-fs', fs + 'px');
     title.style.setProperty('--mc-hero-offset', Math.round(off * k) + 'px');
     title.style.setProperty('--mc-hero-x', Math.max(0, Math.round((vw() - need * k) / 2)) + 'px');
+    // measure what actually rendered and even out the space left of line one and right of line two
+    const r1 = document.createRange(); r1.selectNodeContents(one);
+    const r2 = document.createRange(); r2.selectNodeContents(two);
+    const gapL = r1.getBoundingClientRect().left, gapR = vw() - r2.getBoundingClientRect().right;
+    const x = parseFloat(title.style.getPropertyValue('--mc-hero-x')) + (gapR - gapL) / 2;
+    title.style.setProperty('--mc-hero-x', Math.max(0, Math.round(x)) + 'px');
   };
 
-  // 2. Big headlines fill their column: one size per headline, set so its longest line spans the width.
-  const FIT = [
-    ['#discipline-title', 150], ['#momentum-title', 104], ['#growth-title', 150], ['#clarity-title', 170], ['#work-title', 200],
-    ['#capabilities .discipline-panel .discipline-copy h3', 92],
-  ];
+  // 2. Section headlines: one font, one line, one size - the size the longest one needs to fit on a line.
+  const SECTION = ['#discipline-title', '#momentum-title', '#growth-title', '#clarity-title', '#work-title'];
+  const CARD = '#capabilities .discipline-panel .discipline-copy h3';
+  const prep = (el) => { el.setAttribute('data-mc-fit', ''); for (const [k, v] of [['display', 'block'], ['width', '100%'], ['max-width', 'none'], ['white-space', 'nowrap'], ['font-size', '200px']]) el.style.setProperty(k, v, 'important'); };
   const fitHeads = () => {
     const wh = document.querySelector('.work .work-head');
     if (wh) wh.style.setProperty('display', 'block', 'important');
-    for (const [sel, max] of FIT) {
-      document.querySelectorAll(sel).forEach((el) => {
-        el.setAttribute('data-mc-fit', '');
-        const hidden = !el.offsetParent && el.closest('.discipline-panel');
-        if (hidden) return;                     // inactive tabs are sized when they open
-        for (const [k, v] of [['display', 'block'], ['width', '100%'], ['max-width', 'none'], ['white-space', 'nowrap'], ['font-size', '200px']]) el.style.setProperty(k, v, 'important');
-        const left = el.getBoundingClientRect().left;
-        const pad = parseFloat(getComputedStyle(root).getPropertyValue('--pad')) || 32;
-        const inCard = el.closest('.discipline-panel');
-        const w = inCard ? el.clientWidth : vw() - left - 64, sw = rangeWidth(el);
-        if (!w || !sw) return;
-        el.style.setProperty('font-size', Math.min(max, 200 * w / sw * .985) + 'px', 'important');
-      });
+    const heads = SECTION.map((s) => document.querySelector(s)).filter(Boolean);
+    let size = vw() < 700 ? 64 : 150;
+    for (const el of heads) {
+      prep(el);
+      const w = vw() - el.getBoundingClientRect().left - 64, sw = rangeWidth(el);
+      if (w > 0 && sw) size = Math.min(size, 200 * w / sw * .985);
     }
+    for (const el of heads) el.style.setProperty('font-size', size + 'px', 'important');
+    document.querySelectorAll(CARD).forEach((el) => {
+      if (!el.offsetParent) return;             // inactive tabs are sized when they open
+      prep(el);
+      const w = el.clientWidth, sw = rangeWidth(el);
+      if (w && sw) el.style.setProperty('font-size', Math.min(92, 200 * w / sw * .985) + 'px', 'important');
+    });
   };
   document.addEventListener('click', (e) => { if (e.target.closest('.discipline-tab')) setTimeout(fitHeads, 60); });
 
@@ -78,7 +83,11 @@
     id.style.setProperty('left', Math.round(word.getBoundingClientRect().left - host.left) + 'px', 'important');
   };
 
-  const run = () => { fitHero(); fitHeads(); frame(); placeKicker(); };
+  const workTitle = () => {
+    const t = document.getElementById('work-browser-title');
+    if (t) for (const [k, v] of [['font-family', '"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif'], ['font-weight', '400'], ['letter-spacing', '0'], ['text-transform', 'uppercase']]) t.style.setProperty(k, v, 'important');
+  };
+  const run = () => { fitHero(); fitHeads(); frame(); placeKicker(); workTitle(); };
   run();
   if (document.fonts) document.fonts.ready.then(run);
   addEventListener('load', run);

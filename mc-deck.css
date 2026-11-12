@@ -34,7 +34,7 @@ html body .mc-btn{padding-top:.1em!important}
 html body .mc-btn::before,html body .mc-btn::after{content:none!important}
 html body .mc-btn *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}
 @media (hover:hover){
-  html body .mc-btn:hover{background:#2463ff!important;color:#fff!important;border-color:#2463ff!important}}
+  html body .mc-btn:hover{background:#fff!important;color:#0b0b0a!important;border-color:#fff!important}}
 html body .mc-btn:active{scale:.96}
 html body .mc-btn:focus-visible{outline:2px solid var(--mc-paper);outline-offset:3px}
 
@@ -174,3 +174,47 @@ html body .work .work-head #work-title{margin-bottom:28px!important}
 /* work card stats: Helvetica like the rest of the numbers */
 html body .project-stat,html body .project-stat *{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
 html body .project-stat strong,html body .project-stat strong *{font-weight:700!important;letter-spacing:-.04em!important}
+
+/* ---------- work section, inverted: black, white type, white pops ---------- */
+html body .work{background:#080808!important;color:#f4f3ef!important}
+html body .work .work-head{border-color:rgba(244,243,239,.18)!important}
+html body .work #work-title,html body .work #work-title *{color:#f4f3ef!important}
+html body .work .work-head-side p{color:rgba(244,243,239,.66)!important}
+html body #work .work-all-button{background:transparent!important;color:#f4f3ef!important;border:1px solid rgba(244,243,239,.5)!important;height:var(--btn-h,44px)!important;padding:0 22px!important;box-shadow:none!important}
+html body .work .project-grid{margin-top:0!important}
+html body .work .project-copy{background:#151515!important;border-color:rgba(244,243,239,.14)!important;color:#f4f3ef!important;box-shadow:none!important}
+html body .work .project-copy h3,html body .work .project-meta span:first-child{color:#f4f3ef!important}
+html body .work .project-meta{border-color:rgba(244,243,239,.16)!important}
+html body .work .project-meta span+span,html body .work .project-description{color:rgba(244,243,239,.6)!important}
+html body .work .project-stat{background:#f4f3ef!important;color:#080808!important}
+html body .work .project-stat *{color:#080808!important}
+html body .work .project-stat p{color:rgba(8,8,8,.62)!important}
+html body .work .project-view{background:transparent!important;color:#f4f3ef!important;border:1px solid rgba(244,243,239,.5)!important}
+html body .work .project-ph{background-color:#151515!important;border-color:rgba(244,243,239,.14)!important}
+html body .work figure{border-color:rgba(244,243,239,.14)!important}
+html body .work #work-title,html body .work #work-title *{-webkit-text-fill-color:#f4f3ef!important;opacity:1!important;fill:#f4f3ef!important}
+
+/* work section: compact - headline, line, cards read as one block */
+html body #work{padding-top:clamp(56px,6vw,88px)!important;padding-bottom:clamp(56px,6vw,88px)!important}
+html body #work .work-head{margin:0 0 32px!important;padding:0 0 32px!important}
+html body #work .work-head-side{margin-top:20px!important}
+/* work archive: the List / Globe / Grid switch - pills sit inside the track */
+html body .work-browser-tabs{display:inline-flex!important;align-items:center!important;gap:2px!important;padding:4px!important;height:auto!important;min-height:0!important;border-radius:999px!important;box-sizing:border-box!important;overflow:hidden}
+html body .work-browser-tabs button{height:36px!important;min-height:36px!important;padding:0 20px!important;margin:0!important;border:0!important;box-shadow:none!important;transform:none!important}
+html body .work-browser-tabs::before,html body .work-browser-tabs::after{display:none!important}
+
+/* ---------- work archive pop-out: black, white type ---------- */
+html body #work-browser.work-browser,html body #work-browser.work-browser .work-browser-shell{background:#080808!important;color:#f4f3ef!important}
+html body #work-browser.work-browser::backdrop{background:rgba(0,0,0,.6)!important}
+html body #work-browser.work-browser .work-browser-head{border-color:rgba(244,243,239,.24)!important;background:transparent!important}
+html body #work-browser.work-browser #work-browser-title{color:#f4f3ef!important;-webkit-text-fill-color:#f4f3ef!important}
+html body #work-browser.work-browser .work-list-row{border-color:rgba(244,243,239,.16)!important;color:#f4f3ef!important;background:transparent!important}
+html body #work-browser.work-browser .work-list-row strong{color:#f4f3ef!important}
+html body #work-browser.work-browser .work-list-row span,html body #work-browser.work-browser .work-list-row small{color:rgba(244,243,239,.55)!important}
+html body #work-browser.work-browser .work-browser-tabs{background:transparent!important;border:1px solid rgba(244,243,239,.4)!important}
+html body #work-browser.work-browser .work-browser-tabs button{background:transparent!important;color:#f4f3ef!important}
+html body #work-browser.work-browser .work-browser-tabs button:is(.is-active,[aria-selected="true"]){background:#f4f3ef!important;color:#080808!important}
+html body #work-browser.work-browser :is(select,.work-filter,[class*="filter"]){background:transparent!important;color:#f4f3ef!important;border-color:rgba(244,243,239,.4)!important}
+html body #work-browser.work-browser .work-browser-close{background:transparent!important;color:#f4f3ef!important;border:1px solid rgba(244,243,239,.5)!important}
+html body #work-browser.work-browser .work-browser-close:hover{background:#fff!important;color:#0b0b0a!important}
+html body #work-browser.work-browser .work-list-rows,html body #work-browser.work-browser .work-browser-view{background:transparent!important}
