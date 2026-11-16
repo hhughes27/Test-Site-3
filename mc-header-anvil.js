@@ -4,9 +4,9 @@
 // - Scrolling on, the anvil drifts toward the middle of the screen and grows.
 // - When the "Modern Climate" wordmark reaches the top of "Let's clear the air", the anvil falls
 //   onto the little guy peeking over the footer line and flattens him. Scroll back up and it lifts off.
-// Model: assets/3d/modern-climate-logo-base-transition.glb (same one the hidden 515 story uses).
-import * as THREE from 'three';
-import { GLTFLoader } from './assets/3d/vendor/GLTFLoader.js';
+// Approved neutral Blender sequence: assets/3d/mc-morph/frames/.
+import { MCSequencePlayer, warmAnvilFrames } from './mc-anvil-sequence-v42.js?v=mc-v42-geometry-sequence';
+import { openMCSupply } from './mc-anvil-handoff-v42.js?v=mc-v42-geometry-sequence';
 
 const link = document.querySelector('.mc-static-header-logo');
 const img = link?.querySelector(':scope > img');
@@ -83,12 +83,13 @@ html body .site-footer .footer-utility{position:relative!important;overflow:visi
 @keyframes mc-peeker-hit{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-92%) scale(1.15)}}
 .site-footer.mc-thud{animation:mc-thud .34s cubic-bezier(.36,.07,.19,.97)}
 @keyframes mc-thud{20%{transform:translateY(6px)}45%{transform:translateY(-3px)}70%{transform:translateY(1.5px)}100%{transform:none}}
-.mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:opacity .2s ease;will-change:transform;transform-origin:50% var(--anvil-foot,50%)}
+.mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:none;will-change:transform;transform-origin:50% var(--anvil-foot,50%)}
 @keyframes anvil-squash{0%{scale:1 1}22%{scale:1.1 .82}55%{scale:.97 1.05}100%{scale:1 1}}
 body.mc-anvil-ready .mc-anvil-canvas{opacity:1}
-.mc-anvil-hit{position:absolute;left:${(HEAD_FRAC * 100).toFixed(2)}%;top:${(LINE_FRAC * 100).toFixed(2)}%;width:var(--anvil-w,60px);height:var(--anvil-h,50px);
+.mc-anvil-hit{position:absolute;left:var(--mc-peeker-x,64px);top:0;width:var(--anvil-w,60px);height:var(--anvil-h,50px);min-width:44px;min-height:44px;
   transform:translate(-50%,calc(-100% - var(--anvil-dy,0px)));border:0;padding:0;margin:0;background:transparent;cursor:pointer;pointer-events:none;border-radius:6px}
-.mc-peeker.is-crushed .mc-anvil-hit{pointer-events:auto}
+.mc-anvil-hit.is-active{pointer-events:auto}
+.mc-anvil-hit[hidden]{display:none!important}
 .mc-anvil-hit:focus-visible{outline:2px solid #fff;outline-offset:4px}
 body.mc-anvil-ready .mc-static-header-logo>img{opacity:0!important}
 @media (prefers-reduced-motion:reduce){.pk *,.site-footer.mc-thud,.mc-anvil-canvas{animation:none!important;transition:none!important}}`;
@@ -115,229 +116,74 @@ if (line) {
   bgSync();
 }
 
-// ---------- the anvil ----------
-// Header emblem -> anvil -> lands on the guy. Everything follows a smoothed copy of the scroll position,
-// so wheel steps glide instead of jumping. From the top of the page the anvil very slowly grows (to 125%)
-// and drifts over to sit above the guy's head. Below "Let's clear the air" it drops straight onto him:
-// the moment its base touches his head he is shoved down, and it settles exactly on the footer line,
-// never below it, never bouncing. As it becomes the anvil it takes on a forged-iron finish.
-// the iron finish loads on its own: if it ever fails, the anvil still works in plain white
-const IRON = import('./assets/3d/mc-iron.js?v=2').catch((e) => { console.error('[MC anvil] iron finish did not load', e); return null; });
-const plain = {
-  ironify: (m) => m, setIron: () => {}, studioEnvironment: () => null,
-  setReveal: (m, t) => { if (m.userData.uReveal) m.userData.uReveal.value = t; },
-};
-const plainReveal = (m) => {
-  m.userData.uReveal = { value: 0 };
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.uReveal = m.userData.uReveal;
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRevealLocal;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRevealLocal=position;');
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRevealLocal;\nuniform float uReveal;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat diagonal=vRevealLocal.x-vRevealLocal.y;\nfloat inward=140.0*uReveal;\nif(!(diagonal<=(-140.0+inward)||diagonal>=(140.0-inward))) discard;');
-  };
-  m.customProgramCacheKey = () => 'mc-anvil-connector-plain';
-  return m;
-};
-const startAnvil = async () => {
-const { ironify, setIron, setReveal, studioEnvironment } = (await IRON) || plain;
-if (link && img && !reduce) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'mc-anvil-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.append(canvas);
-
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
-
-  const scene = new THREE.Scene();
-  try { scene.environment = studioEnvironment(renderer); } catch (e) { console.error('[MC anvil] no reflections', e); }
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 2000);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-150, 190, 250); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, .9); rim.position.set(190, -40, -100); scene.add(rim);
-
-  const qIdentity = new THREE.Quaternion();
-  const qRoll = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad(-90));
-  const qTilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(-68));
-  const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(7));
-  const qFinal = qYaw.clone().multiply(qTilt).multiply(qRoll);
-
-  let root, connectorFill, base, sH, eW, eH, c0, c1;
-  const meshes = [];
-  // layout numbers (viewport px)
-  let x0 = 0, y0 = 0, markH = 54, S = 300, T = 1e9, TURN = 300;
-  const DROP = 64, GROW = 1.25;
-  let raf = 0, ys = scrollY, lastT = 0, fallY = 0, fallV = 0, settling = false;
-
-  const smallW = () => Math.max(40, markH * 1.05);
-  const headX = () => { if (!peeker) return x0; const pr = peeker.getBoundingClientRect(); return pr.left + pr.width * HEAD_FRAC; };
-  const headTop = () => { const pr = peeker.getBoundingClientRect(); return pr.top + pr.height * (24 / VB_H); };
-  const lineY = () => { const pr = peeker.getBoundingClientRect(); return pr.top + pr.height * LINE_FRAC; };
-
-  const layout = () => {
-    const r = img.getBoundingClientRect();
-    if (!r.height) return;
-    markH = r.height;
-    x0 = r.left + r.width / 2;
-    y0 = r.top + r.height / 2;
-    S = Math.ceil(Math.max(markH * 3, smallW() * GROW * 1.6));
-    if (peeker && line) {
-      const lr = line.getBoundingClientRect(), pw = peeker.getBoundingClientRect().width;
-      const cx = Math.max(x0, 14 + pw * HEAD_FRAC) - lr.left;   // under the emblem, but never with a hand off the page
-      line.style.setProperty('--mc-peeker-x', cx.toFixed(1) + 'px');
-    }
-    canvas.style.width = canvas.style.height = S + 'px';
-    renderer.setSize(S, S, false);
-    // the drop starts when the wordmark reaches the top of "Let's clear the air" (or the footer line comes into view)
-    const top = (el) => el.getBoundingClientRect().top + scrollY;
-    const maxScroll = document.documentElement.scrollHeight - innerHeight;
-    const wordTop = (word || link).getBoundingClientRect().top;
-    let trig = clearAir ? top(clearAir) - wordTop : maxScroll;
-    if (line) trig = Math.max(trig, top(line) - innerHeight * .88);
-    T = Math.min(trig, maxScroll - 4);
-    TURN = Math.min(320, innerHeight * .4);
-  };
-
-  // on the way down: turns into the anvil over the first scrolls, then sinks down the side of the screen,
-  // growing and drifting over to the guy so slowly it is not noticed
-  const pathAt = (sy) => {
-    const a = smooth(sy / TURN);
-    const all = smooth(clamp(sy / Math.max(1, T)));
-    const b = clamp((sy - TURN) / Math.max(1, T - TURN));
-    const sink = 1 - Math.pow(1 - b, 1.6);
-    return { turn: a, x: lerp(x0, headX(), all), y: lerp(y0 + DROP * a, innerHeight * .64, sink), w: smallW() * lerp(1, GROW, all),
-      // white emblem at the top; from about a third of the way down the page it forges into iron, fully by three quarters
-      iron: smooth((clamp(sy / Math.max(1, T)) - .33) / .42) };
-  };
-
-  const render = (s) => {
-    const turn = s.turn;
-    // size: px per model unit, from the flat mark's height to the anvil's width
-    const k = lerp(markH / sH, s.w / eW, turn) * (1 - .08 * Math.sin(turn * Math.PI));
-    root.quaternion.slerpQuaternions(qIdentity, qFinal, turn);
-    const rv = smooth((turn - .3) / .3), grow = smooth((turn - .62) / .3);
-    connectorFill.visible = rv > .001;
-    setReveal(connectorFill.material, rv);
-    base.visible = rv >= .999 && grow > .001;
-    base.scale.z = Math.max(.001, grow);
-    const iron = s.iron ?? 1;
-    for (const m of meshes) {
-      setIron(m, iron);
-      m.emissive.setRGB(1, 1, 1);
-      m.emissiveIntensity = (1 - iron) * (.18 + .82 * (1 - smooth(turn / .6)));
-    }
-    const half = (S / 2) / k;
-    camera.left = -half; camera.right = half; camera.top = half; camera.bottom = -half;
-    const c = c0.clone().lerp(c1, turn);
-    camera.position.set(c.x, c.y, 600); camera.lookAt(c.x, c.y, 0);
-    camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
-    canvas.style.transform = `translate3d(${(s.x - S / 2).toFixed(2)}px,${(s.y - S / 2).toFixed(2)}px,0)`;
-  };
-
-  // landed: click it to open MC Supply / Merch Drop 001 (mc-supply/)
-  let crushed = false;
-  const hit = peeker ? Object.assign(document.createElement('button'), { type: 'button', className: 'mc-anvil-hit' }) : null;
-  if (hit) {
-    hit.setAttribute('aria-label', 'Open MC Supply, merch drop 001');
-    hit.tabIndex = -1;
-    peeker.append(hit);
-    hit.addEventListener('click', () => {
-      const d = document.getElementById('supply-overlay');
-      if (!d) return;
-      if (!d.open) d.showModal();
-      document.body.classList.add('supply-overlay-open');
-    });
-  }
-  const setCrushed = (on) => {
-    if (on === crushed || !peeker) return;
-    crushed = on;
-    peeker.classList.toggle('is-crushed', on);
-    canvas.classList.toggle('is-landed', on);
-    if (hit) hit.tabIndex = on ? 0 : -1;
-  };
-  const endScroll = () => Math.max(T + 1, document.documentElement.scrollHeight - innerHeight - 2);
-
-  const frame = (now) => {
-    raf = 0;
-    if (!root) return;
-    // glide toward the real scroll position (about a 90ms lag) instead of jumping with each wheel step
-    const dt = lastT ? Math.min(64, now - lastT) : 16;
-    lastT = now;
-    const target = scrollY;
-    ys += (target - ys) * (1 - Math.exp(-dt / 90));
-    if (Math.abs(target - ys) < .3) ys = target;
-    settling = false;
-    const s = pathAt(Math.min(ys, T));
-    const k = s.w / eW, halfH = (eH / 2) * k;
-    if (peeker) {
-      // the drop: from the trigger to the bottom of the page, eased in like something heavy
-      const p = clamp((ys - T) / Math.max(1, endScroll() - T));
-      const land = lineY() - halfH; // base exactly on the line
-      s.x = lerp(s.x, headX(), smooth(p));
-      s.y = Math.min(land, lerp(s.y, land, p * p));
-      // any contact with his head (a generous target) and he is shoved down at once; the anvil then
-      // finishes its fall onto the line under gravity (no bounce), even if the scrolling stops there
-      const bottom = s.y + halfH;
-      const top = headTop();
-      if (!crushed && p > 0 && bottom >= top - 4) { setCrushed(true); fallY = s.y; fallV = 0; }
-      else if (crushed && (p <= 0 || bottom < top - 18)) setCrushed(false);
-      if (crushed) {
-        fallV += .0045 * dt;
-        fallY = Math.max(s.y, Math.min(land, fallY + fallV * dt));
-        s.y = fallY;
-        if (fallY < land) settling = true;
-      }
-      if (hit && crushed) {
-        hit.style.setProperty('--anvil-w', (eW * k).toFixed(1) + 'px');
-        hit.style.setProperty('--anvil-h', (eH * k).toFixed(1) + 'px');
-        hit.style.setProperty('--anvil-dy', (lineY() - (s.y + halfH)).toFixed(1) + 'px');
-      }
-    }
-    render(s);
-    if (ys !== target || settling) raf = requestAnimationFrame(frame);
-  };
-  const kick = () => { if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } };
-
-  new GLTFLoader().load('./assets/3d/modern-climate-logo-base-transition.glb', (gltf) => {
-    scene.add(gltf.scene);
-    root = gltf.scene.getObjectByName('ROTATION_ROOT');
-    const normalLogo = gltf.scene.getObjectByName('NORMAL_LOGO_EXACT');
-    connectorFill = gltf.scene.getObjectByName('CONNECTOR_FILL_EXACT');
-    base = gltf.scene.getObjectByName('HIDDEN_BASE_ONLY');
-    if (!root || !normalLogo || !connectorFill || !base) return;
-    for (const tgt of [normalLogo, connectorFill, base]) {
-      tgt.traverse((o) => {
-        if (!o.isMesh) return;
-        const m = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .05, roughness: .7, emissive: 0xffffff, emissiveIntensity: 1, envMapIntensity: 0 });
-        o.material = (tgt === connectorFill && ironify === plain.ironify) ? plainReveal(m) : ironify(m, { reveal: tgt === connectorFill });
-        meshes.push(o.material);
-      });
-    }
-    root.quaternion.identity(); gltf.scene.updateMatrixWorld(true);
-    // precise boxes (vertex by vertex), so the anvil's base lands exactly on the line
-    const startBox = new THREE.Box3().setFromObject(normalLogo, true);
-    root.quaternion.copy(qFinal); base.scale.z = 1; base.visible = true; connectorFill.visible = true;
-    gltf.scene.updateMatrixWorld(true);
-    const endBox = new THREE.Box3().setFromObject(root, true);
-    root.quaternion.identity(); connectorFill.visible = false; base.visible = false;
-    sH = startBox.max.y - startBox.min.y;
-    eW = endBox.max.x - endBox.min.x; eH = endBox.max.y - endBox.min.y;
-    c0 = startBox.getCenter(new THREE.Vector3()); c1 = endBox.getCenter(new THREE.Vector3());
-    layout();
-    ys = scrollY;
-    frame(performance.now());
-    document.body.classList.add('mc-anvil-ready');
+// ---------- approved render sequence, on the original flight/landing path ----------
+if (link && img) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas'); canvas.className = 'mc-anvil-canvas'; canvas.setAttribute('aria-hidden','true'); document.body.append(canvas);
+  let x0=0,y0=0,markH=54,S=180,T=1e9,TURN=500,raf=0,ys=scrollY,lastT=0,ready=false,meta=null,drawState=null,crushed=false;
+  const DROP=64,GROW=1.25;
+  const smallW=()=>Math.max(40,markH*1.05);
+  const headX=()=>{if(!peeker)return x0;const r=peeker.getBoundingClientRect();return r.left+r.width*HEAD_FRAC;};
+  const headTop=()=>{const r=peeker.getBoundingClientRect();return r.top+r.height*(24/VB_H);};
+  const lineY=()=>line?.getBoundingClientRect().top ?? innerHeight*.9;
+  const hit = line ? document.createElement('button') : null;
+  if(hit){hit.type='button';hit.className='mc-anvil-hit';hit.hidden=true;hit.tabIndex=-1;hit.setAttribute('aria-label','Open MC Supply, merch drop 001');hit.addEventListener('click',openMCSupply);line.append(hit);}
+  const player=new MCSequencePlayer(canvas,{
+    layout:({frame,bounds,width,height})=>{
+      const p=frame/(meta.count-1),s=drawState||{w:smallW()};
+      const side=lerp(markH/meta.bounds[0].height,s.w/meta.bounds.at(-1).width,p);
+      return {side,cx:width/2,cy:height/2,imageCX:bounds.cx,imageCY:bounds.cy};
+    },
+    onFrame:()=>{if(!motion.matches)document.body.classList.add('mc-anvil-ready');}
   });
-
-  addEventListener('scroll', kick, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); kick(); }, 120); }, { passive: true });
-  addEventListener('load', () => { layout(); kick(); });
-  (document.fonts?.ready || Promise.resolve()).then(() => { layout(); kick(); });
-  new ResizeObserver(() => { layout(); kick(); }).observe(document.body);
+  const layout=()=>{
+    const r=img.getBoundingClientRect();if(!r.height)return;
+    markH=r.height;x0=r.left+r.width/2;y0=r.top+r.height/2;
+    S=Math.ceil(Math.max(markH*3,smallW()*GROW*2));canvas.style.width=canvas.style.height=S+'px';
+    if(peeker&&line){const lr=line.getBoundingClientRect(),pw=peeker.getBoundingClientRect().width;line.style.setProperty('--mc-peeker-x',(Math.max(x0,14+pw*HEAD_FRAC)-lr.left).toFixed(1)+'px');}
+    const maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight),wordTop=(word||link).getBoundingClientRect().top;
+    let trigger=clearAir?clearAir.getBoundingClientRect().top+scrollY-wordTop:maxScroll;
+    if(line)trigger=Math.max(trigger,line.getBoundingClientRect().top+scrollY-innerHeight*.88);
+    T=Math.max(1,Math.min(trigger,maxScroll-4));TURN=Math.min(640,innerHeight*.8,T*.4);
+  };
+  const pathAt=sy=>{
+    const a=smooth(sy/Math.max(1,TURN)),all=smooth(clamp(sy/Math.max(1,T))),b=clamp((sy-TURN)/Math.max(1,T-TURN)),sink=1-Math.pow(1-b,1.6);
+    return {turn:a,x:lerp(x0,headX(),all),y:lerp(y0+DROP*a,innerHeight*.64,sink),w:smallW()*lerp(1,GROW,all)};
+  };
+  const setCrushed=on=>{
+    crushed=on;peeker?.classList.toggle('is-crushed',on);canvas.classList.toggle('is-landed',on);
+    if(hit){hit.hidden=!on;hit.tabIndex=on?0:-1;hit.classList.toggle('is-active',on);}
+  };
+  const render=s=>{
+    drawState=s;canvas.style.transform=`translate3d(${(s.x-S/2).toFixed(2)}px,${(s.y-S/2).toFixed(2)}px,0)`;
+    player.setProgress(s.turn).catch(()=>{});
+  };
+  const frame=now=>{
+    raf=0;if(!ready)return;
+    const dt=lastT?Math.min(64,now-lastT):16;lastT=now;const target=scrollY;
+    ys=motion.matches?target:ys+(target-ys)*(1-Math.exp(-dt/90));if(Math.abs(target-ys)<.3)ys=target;
+    const s=pathAt(Math.min(ys,T));const end=meta.bounds.at(-1),halfH=s.w*(end.height/end.width)/2;
+    if(motion.matches){
+      document.body.classList.remove('mc-anvil-ready');canvas.style.opacity='1';
+      const visible=line&&lineY()>0&&lineY()<innerHeight;
+      canvas.style.visibility=visible?'visible':'hidden';s.turn=1;s.x=headX();s.w=smallW()*GROW;s.y=lineY()-s.w*(end.height/end.width)/2;setCrushed(Boolean(visible));
+    }else{
+      canvas.style.opacity='';canvas.style.visibility='';
+      if(peeker){
+        const endScroll=Math.max(T+1,document.documentElement.scrollHeight-innerHeight-2),p=clamp((ys-T)/Math.max(1,endScroll-T));
+        const land=lineY()-halfH;s.x=lerp(s.x,headX(),smooth(p));s.y=Math.min(land,lerp(s.y,land,p*p));
+        const bottom=s.y+halfH;
+        if(!crushed&&p>0&&bottom>=headTop()-4)setCrushed(true);
+        else if(crushed&&(p<=0||bottom<headTop()-18))setCrushed(false);
+      }
+    }
+    if(hit&&crushed){const h=s.w*(end.height/end.width);hit.style.setProperty('--anvil-w',s.w.toFixed(1)+'px');hit.style.setProperty('--anvil-h',h.toFixed(1)+'px');hit.style.setProperty('--anvil-dy',(lineY()-(s.y+h/2)).toFixed(1)+'px');}
+    render(s);if(ys!==target)raf=requestAnimationFrame(frame);
+  };
+  const kick=()=>{if(!raf){lastT=0;raf=requestAnimationFrame(frame);}};
+  player.ready.then(data=>{meta=data;ready=true;layout();ys=scrollY;kick();}).catch(()=>{canvas.remove();if(hit){hit.hidden=false;hit.tabIndex=0;hit.textContent='The Drop';hit.classList.add('is-active');}});
+  addEventListener('scroll',()=>{kick();if(scrollY>20)warmAnvilFrames();},{passive:true});
+  let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{layout();kick();},120);},{passive:true});
+  addEventListener('load',()=>{layout();kick();});(document.fonts?.ready||Promise.resolve()).then(()=>{layout();kick();});new ResizeObserver(()=>{layout();kick();}).observe(document.body);
+  motion.addEventListener('change',()=>{layout();kick();});
 }
-};
-startAnvil().catch((e) => console.error('[MC anvil] the anvil could not start', e));
