@@ -90,7 +90,7 @@ body.is-overlay .supply-nav button{visibility:hidden}
   .supply-nav{grid-template-columns:1fr auto}.supply-nav>span{display:none}
   .supply-brand{--logo:18px}
   .supply-hero{height:calc(180svh - var(--nav-h))}
-  .object-note{display:none}
+  .object-note{display:block;left:var(--pad);right:var(--pad);font-size:10px;text-align:center}
   .supply-grid{grid-template-columns:1fr}
 }
 
@@ -105,3 +105,10 @@ body.is-overlay .supply-nav button{visibility:hidden}
 .supply-story h2 {font-size:clamp(32px,3.15vw,52px); line-height:.94; letter-spacing:-.01em;}
 .hero-anvil{z-index:1}
 @media(max-width:640px){.supply-story h2{font-size:clamp(34px,9vw,56px)}}
+/* Approved neutral sequence: open on the completed anvil, scroll upward to reverse. */
+html{scroll-behavior:auto;overscroll-behavior-y:contain}
+.hero-anvil{opacity:0;transition:none}
+.supply-hero.is-morph-ready .hero-anvil{opacity:1}
+.hero-anvil-poster{position:absolute;left:50%;top:54%;width:67%;height:auto;max-height:60%;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none}
+.supply-hero.is-morph-ready .hero-anvil-poster{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.supply-hero{height:calc(100svh - var(--nav-h))}}
