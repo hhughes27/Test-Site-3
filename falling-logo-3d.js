@@ -1,4 +1,4 @@
-import { MCSequencePlayer } from './mc-anvil-sequence-v42.js?v=mc-v42-geometry-sequence';
+import { MCSequencePlayer } from './mc-anvil-player-v43.js?v=mc-v43-interactive-3d';
 const canvas=document.querySelector('[data-falling-logo-canvas]');
 if(canvas){
  const player=new MCSequencePlayer(canvas,{

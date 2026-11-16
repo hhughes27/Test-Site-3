@@ -5,8 +5,8 @@
 // - When the "Modern Climate" wordmark reaches the top of "Let's clear the air", the anvil falls
 //   onto the little guy peeking over the footer line and flattens him. Scroll back up and it lifts off.
 // Approved neutral Blender sequence: assets/3d/mc-morph/frames/.
-import { MCSequencePlayer, warmAnvilFrames } from './mc-anvil-sequence-v42.js?v=mc-v42-geometry-sequence';
-import { openMCSupply } from './mc-anvil-handoff-v42.js?v=mc-v42-geometry-sequence';
+import { MCSequencePlayer, warmAnvilFrames } from './mc-anvil-player-v43.js?v=mc-v43-interactive-3d';
+import { openMCSupply } from './mc-anvil-handoff-v42.js?v=mc-v43-interactive-3d';
 
 const link = document.querySelector('.mc-static-header-logo');
 const img = link?.querySelector(':scope > img');
@@ -86,9 +86,10 @@ html body .site-footer .footer-utility{position:relative!important;overflow:visi
 .mc-anvil-canvas{position:fixed;left:0;top:0;z-index:129;pointer-events:none;display:block;opacity:0;transition:none;will-change:transform;transform-origin:50% var(--anvil-foot,50%)}
 @keyframes anvil-squash{0%{scale:1 1}22%{scale:1.1 .82}55%{scale:.97 1.05}100%{scale:1 1}}
 body.mc-anvil-ready .mc-anvil-canvas{opacity:1}
-.mc-anvil-hit{position:absolute;left:var(--mc-peeker-x,64px);top:0;width:var(--anvil-w,60px);height:var(--anvil-h,50px);min-width:44px;min-height:44px;
-  transform:translate(-50%,calc(-100% - var(--anvil-dy,0px)));border:0;padding:0;margin:0;background:transparent;cursor:pointer;pointer-events:none;border-radius:6px}
+.mc-anvil-hit{position:fixed;z-index:130;left:0;top:0;width:44px;height:44px;min-width:44px;min-height:44px;
+  transform:none;border:0;padding:0;margin:0;background:transparent;cursor:pointer;pointer-events:none;border-radius:6px}
 .mc-anvil-hit.is-active{pointer-events:auto}
+body.menu-open .mc-anvil-hit,body.work-browser-open .mc-anvil-hit{display:none!important}
 .mc-anvil-hit[hidden]{display:none!important}
 .mc-anvil-hit:focus-visible{outline:2px solid #fff;outline-offset:4px}
 body.mc-anvil-ready .mc-static-header-logo>img{opacity:0!important}
@@ -127,7 +128,7 @@ if (link && img) {
   const headTop=()=>{const r=peeker.getBoundingClientRect();return r.top+r.height*(24/VB_H);};
   const lineY=()=>line?.getBoundingClientRect().top ?? innerHeight*.9;
   const hit = line ? document.createElement('button') : null;
-  if(hit){hit.type='button';hit.className='mc-anvil-hit';hit.hidden=true;hit.tabIndex=-1;hit.setAttribute('aria-label','Open MC Supply, merch drop 001');hit.addEventListener('click',openMCSupply);line.append(hit);}
+  if(hit){hit.type='button';hit.className='mc-anvil-hit';hit.hidden=true;hit.tabIndex=-1;hit.setAttribute('aria-label','Open MC Supply, merch drop 001');hit.addEventListener('click',openMCSupply);document.body.append(hit);}
   const player=new MCSequencePlayer(canvas,{
     layout:({frame,bounds,width,height})=>{
       const p=frame/(meta.count-1),s=drawState||{w:smallW()};
@@ -152,11 +153,12 @@ if (link && img) {
   };
   const setCrushed=on=>{
     crushed=on;peeker?.classList.toggle('is-crushed',on);canvas.classList.toggle('is-landed',on);
-    if(hit){hit.hidden=!on;hit.tabIndex=on?0:-1;hit.classList.toggle('is-active',on);}
+    
   };
   const render=s=>{
     drawState=s;canvas.style.transform=`translate3d(${(s.x-S/2).toFixed(2)}px,${(s.y-S/2).toFixed(2)}px,0)`;
     player.setProgress(s.turn).catch(()=>{});
+    if(hit&&meta){const bounds=meta.bounds[Math.round(s.turn*(meta.count-1))],side=lerp(markH/meta.bounds[0].height,s.w/meta.bounds.at(-1).width,s.turn),w=Math.max(44,side*bounds.width+12),h=Math.max(44,side*bounds.height+12);hit.style.width=w+'px';hit.style.height=h+'px';hit.style.transform=`translate3d(${s.x-w/2}px,${s.y-h/2}px,0)`;hit.hidden=motion.matches?canvas.style.visibility==='hidden':false;hit.tabIndex=hit.hidden?-1:0;hit.classList.toggle('is-active',!hit.hidden);}
   };
   const frame=now=>{
     raf=0;if(!ready)return;

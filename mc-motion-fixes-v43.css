@@ -1,0 +1,11 @@
+/* Keep the Clarity CTA readable when its white hover fill appears. */
+html body #clarity .clarity-fluid-result .clarity-cta:is(:hover,:focus-visible){background:#fff!important;border-color:#fff!important;color:#080808!important;-webkit-text-fill-color:#080808!important}
+html body #clarity .clarity-fluid-result .clarity-cta:is(:hover,:focus-visible) *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+/* Only the black backing opens to the sky. Its words stay above the reveal. */
+html body #momentum .momentum-sticky.momentum-sticky{background:transparent!important;background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important;isolation:isolate}
+.mc-momentum-sky-backing{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#080808;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+html.mc-sky-mode .mc-momentum-sky-backing{display:none}
+/* One continuous, equal-width sky border, including sticky sections. */
+.mc-sky-side-frame{position:fixed;inset:0;z-index:2147481999;pointer-events:none;overflow:hidden;background:#7da8c8;clip-path:polygon(0 0,var(--mc-frame) 0,var(--mc-frame) 100%,calc(100% - var(--mc-frame)) 100%,calc(100% - var(--mc-frame)) 0,100% 0,100% 100%,0 100%)}
+.mc-sky-side-frame video{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+@media print{.mc-sky-side-frame{display:none}}
