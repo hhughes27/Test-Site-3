@@ -77,6 +77,12 @@ html body .site-footer .footer-utility{position:relative!important;overflow:visi
 .is-crushed .pk-arm-r{animation:pk-flail-r .4s ease-in-out .64s infinite alternate}
 @keyframes pk-flail-l{from{rotate:-24deg}to{rotate:-2deg}}
 @keyframes pk-flail-r{from{rotate:22deg}to{rotate:0deg}}
+/* Near impact, center the gaze, then lift only the pupils under the raised brow. */
+.mc-peeker.is-aware .pk-eyes{animation:none!important;translate:0 0;transition:translate .14s ease}
+.mc-peeker .pk-eyes circle{transition:translate .24s ease .10s}
+.mc-peeker.is-aware .pk-eyes circle:nth-child(1){translate:0 calc(-5px * var(--pk-alert,0))}
+.mc-peeker.is-aware .pk-eyes circle:nth-child(2){translate:0 calc(-9.5px * var(--pk-alert,0))}
+.mc-peeker.is-aware .pk-brow{animation:none!important;translate:0 calc(-4px * var(--pk-alert,0));transition:translate .24s ease .10s}
 .mc-peeker-hit{position:absolute;left:${(HEAD_FRAC * 100).toFixed(2)}%;top:${(LINE_FRAC * 100).toFixed(2)}%;width:120%;height:50%;transform:translate(-50%,-92%);overflow:visible;opacity:0}
 .mc-peeker-hit path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
 .mc-peeker.is-crushed .mc-peeker-hit{animation:mc-peeker-hit .45s ease-out .02s both}
@@ -153,7 +159,7 @@ if (link && img) {
   };
   const setCrushed=on=>{
     crushed=on;peeker?.classList.toggle('is-crushed',on);canvas.classList.toggle('is-landed',on);
-    
+
   };
   const render=s=>{
     drawState=s;canvas.style.transform=`translate3d(${(s.x-S/2).toFixed(2)}px,${(s.y-S/2).toFixed(2)}px,0)`;
@@ -180,6 +186,7 @@ if (link && img) {
       }
     }
     if(hit&&crushed){const h=s.w*(end.height/end.width);hit.style.setProperty('--anvil-w',s.w.toFixed(1)+'px');hit.style.setProperty('--anvil-h',h.toFixed(1)+'px');hit.style.setProperty('--anvil-dy',(lineY()-(s.y+h/2)).toFixed(1)+'px');}
+    if(peeker){const gap=headTop()-(s.y+halfH),near=!crushed&&lineY()>0&&lineY()<innerHeight+120?clamp((160-gap)/150):0;peeker.style.setProperty('--pk-alert',smooth(near).toFixed(4));peeker.classList.toggle('is-aware',near>0);}
     render(s);if(ys!==target)raf=requestAnimationFrame(frame);
   };
   const kick=()=>{if(!raf){lastT=0;raf=requestAnimationFrame(frame);}};
