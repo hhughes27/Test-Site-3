@@ -458,7 +458,7 @@
 <script defer src="mc-deck.js?v=38"></script>
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
-<link rel="stylesheet" href="mc-hero-layout.css?v=17">
+<link rel="stylesheet" href="mc-hero-layout.css?v=18">
 <script>
 (()=>{const sky=document.getElementById('clear-air');if(!sky)return;
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=o?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};
@@ -485,6 +485,12 @@ const fit=()=>{const r=ref();if(!r)return;const sr=sec.getBoundingClientRect();c
 if(innerWidth<801||L<=0){copy.style.removeProperty('width');return}
 const W=Math.max(320,sr.width-2*L);copy.style.setProperty('width',W+'px','important');copy.style.setProperty('max-width','none','important');copy.style.setProperty('justify-self','center','important');copy.style.setProperty('margin-left','auto','important');copy.style.setProperty('margin-right','auto','important')};
 addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();[300,1000,2500].forEach(t=>setTimeout(fit,t));if(window.ResizeObserver){const ro=new ResizeObserver(()=>fit());const h=document.querySelector('#work .work-head');h&&ro.observe(h);ro.observe(sec)}})();
+</script>
+<script>
+/* Nav pill: measure its natural width so it can grow out of the globe to exactly that size. */
+(()=>{const m=document.getElementById('global-menu');if(!m)return;const inner=m.querySelector('.global-menu-inner')||m.querySelector('nav');
+const fit=()=>{const w=Math.ceil(inner.scrollWidth+2);if(w>60)m.style.setProperty('--mc-menu-w',w+'px')};
+addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();setTimeout(fit,800);})();
 </script>
 </body>
 </html>
