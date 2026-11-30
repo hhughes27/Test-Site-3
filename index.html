@@ -458,19 +458,27 @@
 <script defer src="mc-deck.js?v=38"></script>
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
-<link rel="stylesheet" href="mc-hero-layout.css?v=12">
+<link rel="stylesheet" href="mc-hero-layout.css?v=15">
 <script>
 (()=>{const sky=document.getElementById('clear-air');if(!sky)return;
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=o?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();})();
 </script>
 <script>
-/* Hero (headline, wordmark, background video): click anywhere opens the work browser in List view. */
-(()=>{const hero=document.getElementById('top');if(!hero)return;
-hero.style.cursor='pointer';
-hero.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,label'))return;
-const opener=document.querySelector('[data-work-browser-open]');if(!opener)return;opener.click();
-requestAnimationFrame(()=>{const t=document.querySelector('[data-work-view-tab="list"]');if(t&&t.getAttribute('aria-selected')!=='true')t.click();});});})();
+/* Hero pin: track how far the page has risen over the hero (0..1) and retire the hero once covered. */
+(()=>{const hero=document.getElementById('top'),root=document.documentElement;if(!hero)return;const vid=hero.querySelector('video.hero-video');let gone=false;
+const tick=()=>{const vh=innerHeight,y=scrollY;const rise=Math.min(1,Math.max(0,y/(vh*.85)));root.style.setProperty('--rise',rise.toFixed(3));hero.style.setProperty('--rise',rise.toFixed(3));
+const g=y>vh*1.6;if(g!==gone){gone=g;hero.classList.toggle('mc-hero-gone',g);if(vid){g?vid.pause():vid.play().catch(()=>{})}}};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();})();
+</script>
+<script>
+/* "We're Modern Climate" copy: centered, with its left edge lined up with "Work that shifts". */
+(()=>{const sec=document.getElementById('belief'),copy=sec&&sec.querySelector('.belief-copy');if(!copy)return;
+const ref=()=>document.querySelector('#work .work-head-side p')||document.querySelector('#work .work-head h2');
+const fit=()=>{const r=ref();if(!r)return;const sr=sec.getBoundingClientRect();const L=r.getBoundingClientRect().left-sr.left;
+if(innerWidth<801||L<=0){copy.style.removeProperty('width');return}
+const W=Math.max(320,sr.width-2*L);copy.style.setProperty('width',W+'px','important');copy.style.setProperty('max-width','none','important');copy.style.setProperty('justify-self','center','important');copy.style.setProperty('margin-left','auto','important');copy.style.setProperty('margin-right','auto','important')};
+addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
 </html>
