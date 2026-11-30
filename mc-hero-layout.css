@@ -202,3 +202,11 @@ html.mc-sky-mode body main > section#belief > *{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){
   html body main > section#top .mc-hero-lockup{transform:none!important}
 }
+
+/* Dark / black modes: no scroll-driven word dimming in the intro — all words solid. */
+html:not(.mc-sky-mode) body #belief .belief-reveal-word,
+html:not(.mc-sky-mode) body #belief .belief-copy .word,
+html:not(.mc-sky-mode) body #belief .belief-copy p{color:#f4f3ef!important;transform:none!important;opacity:1!important}
+/* Black ("holes") mode: holes must show the sky, so the hero does not pin behind the page. */
+html.mc-holes-mode body main > section.hero#top{position:relative!important}
+html.mc-holes-mode body main > section#belief{box-shadow:none}

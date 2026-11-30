@@ -458,18 +458,24 @@
 <script defer src="mc-deck.js?v=38"></script>
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
-<link rel="stylesheet" href="mc-hero-layout.css?v=15">
+<link rel="stylesheet" href="mc-hero-layout.css?v=17">
 <script>
 (()=>{const sky=document.getElementById('clear-air');if(!sky)return;
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=o?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();})();
 </script>
 <script>
-/* Hero pin: track how far the page has risen over the hero (0..1) and retire the hero once covered. */
-(()=>{const hero=document.getElementById('top'),root=document.documentElement;if(!hero)return;const vid=hero.querySelector('video.hero-video');let gone=false;
-const tick=()=>{const vh=innerHeight,y=scrollY;const rise=Math.min(1,Math.max(0,y/(vh*.85)));root.style.setProperty('--rise',rise.toFixed(3));hero.style.setProperty('--rise',rise.toFixed(3));
-const g=y>vh*1.6;if(g!==gone){gone=g;hero.classList.toggle('mc-hero-gone',g);if(vid){g?vid.pause():vid.play().catch(()=>{})}}};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();})();
+/* Hero pin: measure how far the next section has risen over the hero (0..1) from element
+   positions (works whatever is scrolling), and hide the hero completely once it's covered. */
+(()=>{const hero=document.getElementById('top'),bel=document.getElementById('belief'),root=document.documentElement;if(!hero||!bel)return;
+const vid=hero.querySelector('video.hero-video');let gone=null,raf=0;
+const tick=()=>{raf=0;const vh=innerHeight;const br=bel.getBoundingClientRect();
+const rise=Math.min(1,Math.max(0,(vh-br.top)/(vh*.85)));root.style.setProperty('--rise',rise.toFixed(3));hero.style.setProperty('--rise',rise.toFixed(3));
+const g=br.top<0;if(g!==gone){gone=g;hero.classList.toggle('mc-hero-gone',g);hero.style.visibility=g?'hidden':'';if(vid){g?vid.pause():vid.play().catch(()=>{})}}};
+const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+document.addEventListener('scroll',req,{capture:true,passive:true});addEventListener('resize',req);
+if(window.IntersectionObserver){new IntersectionObserver(req,{threshold:[0,.25,.5,.75,1]}).observe(bel)}
+tick();setInterval(req,500);})();
 </script>
 <script>
 /* "We're Modern Climate" copy: centered, with its left edge lined up with "Work that shifts". */
@@ -478,7 +484,7 @@ const ref=()=>document.querySelector('#work .work-head-side p')||document.queryS
 const fit=()=>{const r=ref();if(!r)return;const sr=sec.getBoundingClientRect();const L=r.getBoundingClientRect().left-sr.left;
 if(innerWidth<801||L<=0){copy.style.removeProperty('width');return}
 const W=Math.max(320,sr.width-2*L);copy.style.setProperty('width',W+'px','important');copy.style.setProperty('max-width','none','important');copy.style.setProperty('justify-self','center','important');copy.style.setProperty('margin-left','auto','important');copy.style.setProperty('margin-right','auto','important')};
-addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();})();
+addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();[300,1000,2500].forEach(t=>setTimeout(fit,t));if(window.ResizeObserver){const ro=new ResizeObserver(()=>fit());const h=document.querySelector('#work .work-head');h&&ro.observe(h);ro.observe(sec)}})();
 </script>
 </body>
 </html>
