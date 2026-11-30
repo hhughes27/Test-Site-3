@@ -129,12 +129,16 @@
   .cx-results li strong { font-size: clamp(2.25rem, 10vw, 3.5rem); }
 }
 
-/* Stat tiles in the work browser previews: big % in the headline face, small Helvetica label.
-   Each tile is its own size container, so the number scales to that box. */
+/* Stat tiles in the work browser previews: big Helvetica Bold %, small label.
+   Each tile is a size container: tall/square boxes stack number over label,
+   wide boxes put the label to the right of the number. */
 #work-browser .mc-bento-preview .mc-stat-tile{
-  display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;
-  gap:.35em;padding:clamp(10px,1.4vw,22px)!important;overflow:hidden;
+  display:block!important;position:relative!important;padding:0!important;overflow:hidden;
   container-type:size;background:#e9e8e0!important;color:#0b0b0a!important;
+}
+#work-browser .mc-stat-in{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  gap:.6rem;padding:clamp(12px,1.6vw,24px);
 }
 #work-browser .mc-bento-preview .mc-stat-tile.is-blue{background:#2c56e0!important;color:#fff!important}
 #work-browser .mc-bento-preview .mc-stat-tile::before,
@@ -142,18 +146,28 @@
 #work-browser .mc-stat-tile strong,
 #work-browser .mc-result-tile strong,
 #work-browser .mc-typo-stat b{
-  display:block;margin:0;font-family:"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif!important;
-  font-weight:400!important;letter-spacing:0!important;line-height:.8!important;
+  display:block;margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  font-weight:700!important;letter-spacing:-.06em!important;line-height:.85!important;white-space:nowrap;
 }
-#work-browser .mc-stat-tile strong{font-size:min(86cqw,80cqh)!important}
+#work-browser .mc-stat-tile strong{font-size:min(44cqw,58cqh)!important}
 #work-browser .mc-stat-tile span,
 #work-browser .mc-result-tile span,
 #work-browser .mc-typo-stat em{
-  display:block;max-width:22ch;font:400 clamp(10px,min(7cqw,9cqh),15px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  display:block;max-width:20ch;font:400 clamp(11px,min(6.5cqw,8cqh),17px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;
   letter-spacing:0!important;text-transform:none!important;font-style:normal;
+}
+@container (min-aspect-ratio: 7/5){
+  #work-browser .mc-stat-in{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:clamp(12px,3cqw,32px)}
+  #work-browser .mc-stat-tile strong{font-size:min(25cqw,78cqh)!important}
+  #work-browser .mc-stat-tile span{max-width:14ch;padding-bottom:.35em;font-size:clamp(12px,min(3.2cqw,11cqh),20px)!important}
 }
 #work-browser .mc-result-tile strong{font-size:min(30cqi,5.5rem)!important}
 #work-browser .mc-typographic-preview{position:relative}
-#work-browser .mc-typo-stat{position:absolute;left:clamp(16px,2.4vw,36px);bottom:clamp(16px,2.4vw,36px);display:block;margin:0}
-#work-browser .mc-typo-stat b{font-size:clamp(4rem,9vw,9rem)}
-#work-browser .mc-typo-stat em{font-size:15px;margin-top:.5rem}
+#work-browser .mc-typo-stat{position:absolute;left:clamp(16px,2.4vw,36px);bottom:clamp(16px,2.4vw,36px);display:flex;align-items:flex-end;gap:1.5rem;margin:0}
+#work-browser .mc-typo-stat b{font-size:clamp(4rem,10vw,10rem)}
+#work-browser .mc-typo-stat em{font-size:17px;max-width:14ch;padding-bottom:.4em}
+/* Tall boxes: label pinned to the top, number at the bottom, so no dead space. */
+@container (max-aspect-ratio: 4/5){
+  #work-browser .mc-stat-in{flex-direction:column-reverse;justify-content:space-between}
+  #work-browser .mc-stat-tile span{font-size:clamp(12px,9cqw,18px)!important}
+}
