@@ -144,7 +144,17 @@
 </div>
 </div>
 <div class="momentum-graph" data-momentum-graph="">
-<svg aria-hidden="true" class="momentum-curve" preserveaspectratio="xMidYMid meet" viewbox="0 0 1200 650">
+<svg aria-hidden="true" class="momentum-curve" preserveaspectratio="xMidYMid meet" viewbox="0 0 1200 650"><defs>
+<linearGradient id="mc-mom-grad" x1="45" x2="1155" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e7f000"></stop><stop offset=".5" stop-color="#98e8b2"></stop><stop offset="1" stop-color="#6f8cff"></stop></linearGradient>
+<linearGradient id="mc-mom-area" x1="0" x2="0" y1="96" y2="650" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#98e8b2" stop-opacity=".32"></stop><stop offset=".6" stop-color="#6f8cff" stop-opacity=".08"></stop><stop offset="1" stop-color="#6f8cff" stop-opacity="0"></stop></linearGradient>
+<clipPath id="mc-mom-clip"><rect data-mc-mom-clip="" height="650" width="0" x="0" y="0"></rect></clipPath>
+<filter id="mc-mom-glow" height="200%" width="140%" x="-20%" y="-50%"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+</defs>
+<g class="mc-mom-grid"><line x1="45" x2="1155" y1="96" y2="96"></line><line x1="45" x2="1155" y1="266" y2="266"></line><line x1="45" x2="1155" y1="436" y2="436"></line><line class="mc-mom-axis" x1="45" x2="1155" y1="606" y2="606"></line><line class="mc-mom-div" x1="649" x2="649" y1="70" y2="616"></line><line class="mc-mom-div" x1="916" x2="916" y1="70" y2="616"></line></g>
+<g class="mc-mom-labels"><text x="45" y="640">01 · ACCELERATE</text><text x="649" y="640">02 · SUSTAIN</text><text x="916" y="640">03 · IGNITE</text><text class="mc-mom-y" x="1155" y="86" text-anchor="end">MOMENTUM</text></g>
+<path class="mc-mom-area" clip-path="url(#mc-mom-clip)" d="M 45 606 C 185 590 238 488 327 385 C 435 260 478 126 649 96 C 802 69 863 184 916 308 C 988 474 1052 565 1155 586 L 1155 606 L 45 606 Z"></path>
+<path class="mc-mom-glowline" clip-path="url(#mc-mom-clip)" d="M 45 606 C 185 590 238 488 327 385 C 435 260 478 126 649 96 C 802 69 863 184 916 308 C 988 474 1052 565 1155 586" filter="url(#mc-mom-glow)"></path>
+
 <path class="momentum-curve-base" d="M 45 606 C 185 590 238 488 327 385 C 435 260 478 126 649 96 C 802 69 863 184 916 308 C 988 474 1052 565 1155 586"></path>
 <path class="momentum-curve-progress" d="M 45 606 C 185 590 238 488 327 385 C 435 260 478 126 649 96 C 802 69 863 184 916 308 C 988 474 1052 565 1155 586" data-momentum-progress=""></path>
 <circle class="momentum-traveler-halo" cx="45" cy="606" data-momentum-halo="" r="34"></circle>
@@ -189,17 +199,17 @@
 </section>
 <section aria-labelledby="clarity-title" class="clarity-section dark-section site-module" id="clarity">
 <div class="clarity-sticky">
-<div class="clarity-kicker">HOW WE WORK</div>
+<div class="mc-clarity-open" aria-hidden="true"><video autoplay loop muted playsinline preload="none" data-src="assets/video/clarity-loop.mp4"></video><div class="mc-clarity-open-copy"><span class="mc-clarity-open-kicker">HOW WE WORK</span><h3>All clarity.</h3><p>Cutting through the clutter isn’t about doing everything. It’s about doing the right things.</p><button class="mc-btn" data-work-browser-open="" type="button">See the work. <span aria-hidden="true">↗</span></button><button class="mc-clarity-close" type="button" aria-label="Close">×</button></div></div><div class="clarity-kicker">HOW WE WORK</div>
 <div class="clarity-copy">
 <h2 id="clarity-title">All clarity. No bull.</h2>
 <p>Cutting through the clutter isn’t about doing <em>everything</em>. It’s about doing the right things. That’s why we focus on finding what matters and doing what matters to drive results.</p>
 </div>
 <div aria-label="Find what matters and do what matters merge to reveal clarity" class="clarity-fluid-stage" data-clarity-stage="">
 <div class="clarity-orbit clarity-orbit-find">
-<div class="clarity-orbit-copy"><strong>FINDING WHAT MATTERS</strong></div>
+<div class="clarity-orbit-copy"><span>01</span><strong>Finding<br/>what matters</strong></div>
 </div>
 <div class="clarity-orbit clarity-orbit-do">
-<div class="clarity-orbit-copy"><strong>DOING WHAT MATTERS</strong></div>
+<div class="clarity-orbit-copy"><span>02</span><strong>Doing<br/>what matters</strong></div>
 </div>
 <svg aria-hidden="true" class="clarity-metaballs" preserveaspectratio="xMidYMid meet" viewbox="0 0 1000 620">
 <defs>
@@ -219,7 +229,7 @@
 </g>
 </svg>
 <video aria-hidden="true" autoplay class="clarity-sky" loop muted playsinline preload="auto" src="assets/video/clarity-loop.mp4"></video>
-<div class="clarity-fluid-result"><strong>ALL CLARITY</strong><button class="mc-btn clarity-cta" data-work-browser-open="" type="button">See the work. ↗</button></div>
+<div class="clarity-fluid-result"><button class="mc-btn clarity-reveal" type="button" data-clarity-reveal="">Reveal clarity <span aria-hidden="true">↗</span></button></div>
 </div>
 </div>
 </section>
@@ -427,6 +437,7 @@
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
 <link rel="stylesheet" href="mc-panels.css?v=1">
+<link rel="stylesheet" href="mc-graphics.css?v=3">
 <link rel="stylesheet" href="mc-hero-layout.css?v=22">
 <script>
 (()=>{const sky=document.getElementById('clear-air');const root=document.documentElement;if(!sky)return;
@@ -471,6 +482,17 @@ addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&docu
 d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(!inside)d.close();});
 d.addEventListener('click',e=>{const a=e.target.closest('[data-work-browser-open],[data-mc-contact-open],a[href]');if(a&&d.contains(a)&&d.open){d.close();}},true);
 });})();
+</script>
+<script>
+/* Momentum: area + glow follow the traveller. Clarity: button opens the sky across the section. */
+(()=>{const clip=document.querySelector('[data-mc-mom-clip]'),ball=document.querySelector('[data-momentum-ball]');
+if(clip&&ball){const f=()=>{clip.setAttribute('width',String(Math.max(0,+ball.getAttribute('cx')||0)));requestAnimationFrame(f)};requestAnimationFrame(f)}
+const sec=document.getElementById('clarity');if(!sec)return;const ov=sec.querySelector('.mc-clarity-open'),v=ov&&ov.querySelector('video');
+const open=()=>{if(v&&!v.src){v.src=v.dataset.src}v&&v.play().catch(()=>{});const h=sec.querySelector('.clarity-copy h2')||sec.querySelector('h2');const cp=ov.querySelector('.mc-clarity-open-copy');if(h&&cp){const L=h.getBoundingClientRect().left-ov.getBoundingClientRect().left;cp.style.left=Math.max(20,L)+'px';cp.style.right=Math.max(20,L)+'px'}sec.classList.add('is-clarity-open');ov.setAttribute('aria-hidden','false')};
+const close=()=>{sec.classList.remove('is-clarity-open');ov&&ov.setAttribute('aria-hidden','true')};
+sec.addEventListener('click',e=>{if(e.target.closest('[data-clarity-reveal]'))open();else if(e.target.closest('.mc-clarity-close'))close();});
+if(window.IntersectionObserver)new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)close()}),{threshold:0}).observe(sec);
+})();
 </script>
 </body>
 </html>

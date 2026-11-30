@@ -1,0 +1,76 @@
+/* ---------- Momentum curve: contemporary chart treatment ---------- */
+html body #momentum .momentum-curve{overflow:visible}
+html body #momentum .mc-mom-grid line{stroke:rgba(244,243,239,.09);stroke-width:1;stroke-dasharray:2 8}
+html body #momentum .mc-mom-grid .mc-mom-axis{stroke:rgba(244,243,239,.32);stroke-dasharray:none}
+html body #momentum .mc-mom-grid .mc-mom-div{stroke:rgba(244,243,239,.16);stroke-dasharray:4 6}
+html body #momentum .mc-mom-labels text{fill:rgba(244,243,239,.55);font:500 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em}
+html body #momentum .mc-mom-labels .mc-mom-y{fill:rgba(244,243,239,.35);font-size:11px}
+html body #momentum .mc-mom-area{fill:url(#mc-mom-area)}
+html body #momentum .mc-mom-glowline{fill:none;stroke:url(#mc-mom-grad);stroke-width:14;opacity:.35;stroke-linecap:round}
+html body #momentum .momentum-curve-base{stroke:rgba(244,243,239,.22)!important;stroke-width:2!important;stroke-dasharray:3 9!important;fill:none}
+html body #momentum .momentum-curve-progress{stroke:url(#mc-mom-grad)!important;stroke-width:5!important;stroke-linecap:round;fill:none}
+html.mc-sky-mode body #momentum .mc-mom-grid line{stroke:rgba(255,255,255,.28)}
+html.mc-sky-mode body #momentum .mc-mom-labels text{fill:rgba(255,255,255,.85)}
+
+/* ---------- Clarity Venn: two living rings that merge ---------- */
+html body #clarity .clarity-orbit{
+  border:0!important;border-radius:50%!important;
+  background:radial-gradient(circle at 50% 50%,rgba(var(--rgb),.20),rgba(var(--rgb),.06) 52%,rgba(var(--rgb),0) 71%)!important;
+  mix-blend-mode:screen;overflow:visible!important;
+}
+html body #clarity .clarity-orbit-find{--rgb:231,240,0;--c1:#e7f000;--c2:#98e8b2}
+html body #clarity .clarity-orbit-do{--rgb:111,140,255;--c1:#6f8cff;--c2:#c2b0ff}
+/* gradient ring with a bright travelling head */
+html body #clarity .clarity-orbit::before{
+  content:""!important;position:absolute!important;inset:0!important;border:0!important;border-radius:50%!important;
+  background:conic-gradient(from 0deg,var(--c1),var(--c2) 35%,rgba(var(--rgb),.15) 60%,rgba(var(--rgb),.05) 80%,var(--c1))!important;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+  animation:mc-ring 9s linear infinite;opacity:1!important;transform:none;
+}
+html body #clarity .clarity-orbit-do::before{animation-direction:reverse;animation-duration:11s}
+/* fine inner orbit */
+html body #clarity .clarity-orbit::after{
+  content:""!important;position:absolute!important;inset:11%!important;border-radius:50%!important;
+  border:1px dashed rgba(244,243,239,.2)!important;background:none!important;
+  animation:mc-ring 48s linear infinite reverse;opacity:1!important;
+}
+@keyframes mc-ring{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){html body #clarity .clarity-orbit::before,html body #clarity .clarity-orbit::after{animation:none}}
+html body #clarity .clarity-orbit-copy{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+html body #clarity .clarity-orbit-copy span{font:500 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.18em;color:var(--c1)}
+html body #clarity .clarity-orbit-copy strong{
+  font-family:"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:400!important;
+  text-transform:uppercase;letter-spacing:0!important;font-size:clamp(1.7rem,2.7vw,3rem)!important;line-height:.9!important;color:#f4f3ef!important;
+}
+/* reveal button sits in the merged lens */
+html body #clarity .clarity-fluid-result{pointer-events:auto}
+html body #clarity .clarity-reveal{
+  display:inline-flex;align-items:center;gap:.55em;padding:18px 30px!important;border-radius:999px!important;border:0!important;
+  background:#f4f3ef!important;color:#0b0b0a!important;font:500 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;
+  box-shadow:0 0 0 0 rgba(244,243,239,.45);animation:mc-pulse 2.4s ease-out infinite;cursor:pointer;
+}
+@keyframes mc-pulse{0%{box-shadow:0 0 0 0 rgba(244,243,239,.45)}100%{box-shadow:0 0 0 22px rgba(244,243,239,0)}}
+
+/* full-section sky that opens from the lens */
+html body #clarity .clarity-sticky{position:sticky}
+html body #clarity .mc-clarity-open{
+  position:absolute;inset:0;z-index:80;pointer-events:none;
+  clip-path:circle(0% at 50% 58%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1);
+  background:#5b8fd8;
+}
+html body #clarity.is-clarity-open .mc-clarity-open{clip-path:circle(150% at 50% 58%);pointer-events:auto}
+html body #clarity .mc-clarity-open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.5) brightness(1.04)}
+html body #clarity .mc-clarity-open-copy{
+  position:absolute;left:var(--pad,6vw);right:var(--pad,6vw);bottom:clamp(40px,9vh,110px);color:#fff;
+  opacity:0;transform:translateY(24px);transition:opacity .5s ease .45s,transform .7s cubic-bezier(.2,.8,.2,1) .45s;
+  text-shadow:0 2px 30px rgba(10,40,110,.35);
+}
+html body #clarity.is-clarity-open .mc-clarity-open-copy{opacity:1;transform:none}
+html body #clarity .mc-clarity-open-kicker{display:block;margin-bottom:18px;font:500 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.18em}
+html body #clarity .mc-clarity-open-copy h3{margin:0;font-family:"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(4rem,13vw,13rem);line-height:.84}
+html body #clarity .mc-clarity-open-copy p{max-width:34rem;margin:18px 0 26px;font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.35}
+html body #clarity .mc-clarity-open-copy .mc-btn{background:#fff!important;color:#0b0b0a!important;border:0!important}
+html body #clarity .mc-clarity-close{position:absolute;right:0;bottom:6px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+html body #clarity :is(.clarity-copy,.clarity-kicker,.clarity-fluid-result){transition:opacity .4s ease}
+html body #clarity.is-clarity-open :is(.clarity-copy,.clarity-kicker,.clarity-fluid-result){opacity:0!important}
