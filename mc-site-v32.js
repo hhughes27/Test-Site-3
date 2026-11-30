@@ -40,9 +40,9 @@ form?.addEventListener('submit',async(e)=>{
   const data=new URLSearchParams(new FormData(form));data.set('form-name','mc-contact');
   const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});
   if(!response.ok)throw new Error('Form submission was not accepted (HTTP '+response.status+').');
-  feedback.dataset.state='sent';feedback.textContent='Your message was submitted. Thank you — we’ll be in touch.';
+  feedback.dataset.state='sent';feedback.textContent='Message received. A real person will be in touch soon.';
   form.reset();
- }catch(error){feedback.dataset.state='error';feedback.textContent='The message could not be submitted. Please try again, or email info@modernclimate.com.';console.error('Modern Climate inquiry:',error)}finally{submit.disabled=false;}
+ }catch(error){feedback.dataset.state='error';feedback.textContent='The message could not be submitted. Please try again, or email hello@modernclimate.com.';console.error('Modern Climate inquiry:',error)}finally{submit.disabled=false;}
 });
 window.addEventListener('load',()=>{
  const param=new URLSearchParams(location.search).get('panel');
