@@ -236,3 +236,28 @@ html body main > section:not(#top){position:relative;z-index:1}
 html body main > section#top.mc-hero-gone,
 html body main > section#top.mc-hero-gone *{visibility:hidden!important;opacity:0!important}
 html body main > section:not(#top):not(#work){position:relative!important;z-index:1!important}
+
+/* Sky modes (day/night): the whole page is sky, so no separate side frame. */
+html.mc-sky-mode .mc-sky-side-frame,
+html.mc-sky-mode .mc-sky-top{display:none!important}
+/* Day sky: vivid blue and white rather than muted lavender. */
+html.mc-sky-mode:not(.mc-night-mode) .mc-sky-frame video{filter:blur(24px) saturate(1.7) brightness(1.06) contrast(1.06)!important}
+html.mc-sky-mode:not(.mc-night-mode) body main > section#belief::before{
+  background:
+    radial-gradient(34% 44% at 10% 58%,#fff,rgba(255,255,255,0) 70%),
+    radial-gradient(28% 40% at 30% 44%,#fff,rgba(255,255,255,0) 70%),
+    radial-gradient(34% 48% at 52% 56%,#fff,rgba(255,255,255,0) 70%),
+    radial-gradient(26% 36% at 72% 42%,#fff,rgba(255,255,255,0) 70%),
+    radial-gradient(36% 46% at 92% 60%,#fff,rgba(255,255,255,0) 70%),
+    linear-gradient(to bottom,rgba(64,140,255,0) 0%,rgba(64,140,255,.55) 34%,rgba(255,255,255,.9) 62%,rgba(120,180,255,.5) 84%,rgba(64,140,255,0) 100%)!important;
+  filter:blur(16px) saturate(1.3)!important;
+}
+/* Night sky: deep navy haze with a cool glow, not grey. */
+html.mc-night-mode body main > section#belief::before{
+  background:
+    radial-gradient(40% 50% at 20% 60%,rgba(70,110,220,.55),rgba(70,110,220,0) 70%),
+    radial-gradient(40% 50% at 70% 50%,rgba(40,70,170,.6),rgba(40,70,170,0) 70%),
+    linear-gradient(to bottom,rgba(5,10,30,0),rgba(10,20,60,.85) 55%,rgba(5,10,30,0))!important;
+  filter:blur(18px)!important;
+}
+html.mc-sky-mode:not(.mc-night-mode) body #belief .belief-copy{text-shadow:0 1px 22px rgba(20,70,170,.45),0 0 2px rgba(20,70,170,.25)}
