@@ -229,7 +229,7 @@
 </g>
 </svg>
 <video aria-hidden="true" autoplay class="clarity-sky" loop muted playsinline preload="auto" src="assets/video/clarity-loop.mp4"></video>
-<div class="clarity-fluid-result"><button class="mc-btn clarity-reveal" type="button" data-clarity-reveal="">Reveal clarity <span aria-hidden="true">↗</span></button></div>
+<div class="mc-clarity-lens" aria-hidden="true"><video autoplay loop muted playsinline preload="none" data-src="assets/video/clarity-loop.mp4"></video></div><div class="clarity-fluid-result"><button class="mc-btn clarity-reveal" type="button" data-clarity-reveal="">Reveal clarity <span aria-hidden="true">↗</span></button></div>
 </div>
 </div>
 </section>
@@ -419,7 +419,7 @@
 </div>
 </div>
 </dialog>
-<script defer="" src="mc-enhancements.js?v=mc-v38-supply-open"></script>
+<script defer="" src="mc-enhancements.js?v=9mc-v38-supply-open"></script>
 <script defer="" src="mc-shifts-direct.js?v=mc-v18-baseline"></script>
 <script defer="" src="mc-work-filter-fix.js?v=archive-v8"></script>
 <script src="falling-logo-3d.js?v=mc-v43-interactive-3d" type="module"></script>
@@ -437,8 +437,8 @@
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
 <link rel="stylesheet" href="mc-panels.css?v=1">
-<link rel="stylesheet" href="mc-graphics.css?v=3">
-<link rel="stylesheet" href="mc-hero-layout.css?v=22">
+<link rel="stylesheet" href="mc-graphics.css?v=5">
+<link rel="stylesheet" href="mc-hero-layout.css?v=23">
 <script>
 (()=>{const sky=document.getElementById('clear-air');const root=document.documentElement;if(!sky)return;
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=(o||root.classList.contains('mc-sky-mode'))?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};
@@ -493,6 +493,19 @@ const close=()=>{sec.classList.remove('is-clarity-open');ov&&ov.setAttribute('ar
 sec.addEventListener('click',e=>{if(e.target.closest('[data-clarity-reveal]'))open();else if(e.target.closest('.mc-clarity-close'))close();});
 if(window.IntersectionObserver)new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)close()}),{threshold:0}).observe(sec);
 })();
+</script>
+<script>
+/* Venn lens: sky shown exactly in the intersection of the two rings; reveal button sits at its centre. */
+(()=>{const st=document.querySelector('#clarity .clarity-fluid-stage');if(!st)return;
+const F=st.querySelector('.clarity-orbit-find'),D=st.querySelector('.clarity-orbit-do'),L=st.querySelector('.mc-clarity-lens'),R=st.querySelector('.clarity-fluid-result'),v=L&&L.querySelector('video');
+let on=false,raf=0;const loop=()=>{raf=0;if(!on)return;const s=st.getBoundingClientRect(),a=F.getBoundingClientRect(),b=D.getBoundingClientRect();
+const r=a.width/2,fx=a.left+r-s.left,fy=a.top+r-s.top,dx=b.left+b.width/2-s.left,dy=b.top+b.height/2-s.top;const d=Math.hypot(dx-fx,dy-fy);
+const o=Math.max(0,Math.min(1,(2*r-d)/(r*.9)));
+L.style.setProperty('--r',r+'px');L.style.setProperty('--fx',fx+'px');L.style.setProperty('--fy',fy+'px');L.style.setProperty('--dx',dx+'px');L.style.setProperty('--dy',dy+'px');L.style.opacity=o.toFixed(3);
+if(o>0&&v&&!v.src){v.src=v.dataset.src;v.play().catch(()=>{})}
+if(R){R.style.setProperty('--lx',((fx+dx)/2)+'px');R.style.setProperty('--ly',((fy+dy)/2)+'px')}
+raf=requestAnimationFrame(loop)};
+new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(st);})();
 </script>
 </body>
 </html>

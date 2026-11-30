@@ -520,9 +520,9 @@ function draw() {
     const revealEase = reveal * reveal * (3 - 2 * reveal);
     const mobileClarity = innerWidth <= 800;
     const findStart = mobileClarity ? 27 : 29;
-    const findEnd = mobileClarity ? 40 : 41;
+    const findEnd = mobileClarity ? 44 : 45.5;
     const doStart = mobileClarity ? 73 : 71;
-    const doEnd = mobileClarity ? 60 : 59;
+    const doEnd = mobileClarity ? 56 : 54.5;
     const setClarityBlob = (name, cx, cy, radius) => {
       const blob = clarityBlobs[name];
       if (!blob) return;

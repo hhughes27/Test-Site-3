@@ -261,3 +261,10 @@ html.mc-night-mode body main > section#belief::before{
   filter:blur(18px)!important;
 }
 html.mc-sky-mode:not(.mc-night-mode) body #belief .belief-copy{text-shadow:0 1px 22px rgba(20,70,170,.45),0 0 2px rgba(20,70,170,.25)}
+
+/* Drop the cloud band between hero and intro (all sky modes). */
+html.mc-sky-mode body main > section#belief::before{content:none!important;display:none!important}
+/* Day sky: keep it vivid but deep enough that white type reads. */
+html.mc-sky-mode:not(.mc-night-mode) .mc-sky-frame video{filter:blur(24px) saturate(1.6) brightness(.78) contrast(1.1)!important}
+html.mc-sky-mode:not(.mc-night-mode) body :is(#belief .belief-copy p,#belief .belief-reveal-word,.momentum-heading p,.discipline-deck,.work-head-side p,.growth-deck,.clarity-copy p,.clear-air-section p,.mc-section-heading,.momentum-heading h2,#discipline-title,#growth-title,#clarity-title){
+  color:#fff!important;opacity:1!important;text-shadow:0 1px 16px rgba(6,28,90,.45),0 0 1px rgba(6,28,90,.3)!important}
