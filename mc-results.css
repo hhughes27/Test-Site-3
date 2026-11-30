@@ -129,36 +129,67 @@
   .cx-results li strong { font-size: clamp(2.25rem, 10vw, 3.5rem); }
 }
 
-/* Stat tiles in the work browser previews: big Helvetica Bold %, small label.
-   Each tile is a size container: tall/square boxes stack number over label,
-   wide boxes put the label to the right of the number. */
+/* Stat tiles in the work browser previews — dashboard-widget style.
+   Brand-colour box, cream type. A pill label, a dominant Helvetica Bold number, supporting
+   copy and a subtle growth bar chart. Layout adapts to each box's shape (size container). */
 #work-browser .mc-bento-preview .mc-stat-tile{
   display:block!important;position:relative!important;padding:0!important;overflow:hidden;
   container-type:size;background:var(--stat-bg,#e9e8e0)!important;color:#f4efe3!important;
 }
-#work-browser .mc-stat-in{
-  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
-  gap:.6rem;padding:clamp(12px,1.6vw,24px);
-}
 #work-browser .mc-bento-preview .mc-stat-tile::before,
 #work-browser .mc-bento-preview .mc-stat-tile::after{content:none!important;display:none!important}
+#work-browser .mc-stat-in{
+  position:absolute;inset:0;display:grid;text-transform:none!important;letter-spacing:0;padding:clamp(12px,5cqmin,30px);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* default = square / small box: pill, number, copy, bars fill the rest */
+  grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr;
+  grid-template-areas:"pill" "num" "copy" "bars";row-gap:clamp(6px,2.4cqh,14px);
+}
+#work-browser .mc-stat-pill,#work-browser .mc-stat-copy{text-transform:none!important}
+#work-browser .mc-stat-pill{
+  grid-area:pill;justify-self:start;padding:.38em .95em;border:1.5px solid currentColor;border-radius:999px;
+  font:500 clamp(10px,min(4.2cqw,6cqh),17px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;white-space:nowrap;
+}
 #work-browser .mc-stat-tile strong,
 #work-browser .mc-result-tile strong,
 #work-browser .mc-typo-stat b{
   display:block;margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;
-  font-weight:700!important;letter-spacing:-.015em!important;line-height:.85!important;white-space:nowrap;
+  font-weight:700!important;letter-spacing:-.015em!important;line-height:.82!important;white-space:nowrap;
 }
-#work-browser .mc-stat-tile strong{font-size:min(40cqw,56cqh)!important}
-#work-browser .mc-stat-tile span,
-#work-browser .mc-result-tile span,
-#work-browser .mc-typo-stat em{
-  display:block;max-width:20ch;font:400 clamp(11px,min(6.5cqw,8cqh),17px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;
-  letter-spacing:0!important;text-transform:none!important;font-style:normal;
+#work-browser .mc-stat-tile strong{grid-area:num;font-size:min(36cqw,34cqh)!important;margin-left:-.04em}
+#work-browser .mc-stat-copy{
+  grid-area:copy;max-width:26ch;font:400 clamp(11px,min(5cqw,7cqh),19px)/1.22 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;
 }
+#work-browser .mc-stat-bars{
+  grid-area:bars;align-self:end;display:flex;align-items:flex-end;justify-content:space-between;
+  height:100%;min-height:0;max-height:46cqh;border-bottom:1.5px solid currentColor;
+}
+#work-browser .mc-stat-bars i{display:block;width:clamp(2px,.9cqw,5px);height:calc(var(--h) * 100%);background:currentColor;opacity:.42;border-radius:2px 2px 0 0}
+#work-browser .mc-stat-bars i:last-child{opacity:1}
+/* Small boxes: no room for the chart */
+@container (max-height: 300px) and (max-aspect-ratio: 7/5){
+  #work-browser .mc-stat-bars{display:none}
+  #work-browser .mc-stat-in{grid-template-rows:auto 1fr auto;grid-template-areas:"pill" "num" "copy"}
+  #work-browser .mc-stat-tile strong{align-self:center;font-size:min(40cqw,40cqh)!important}
+}
+/* Wide boxes: huge number top-left, copy under it, growth chart fills the right */
 @container (min-aspect-ratio: 7/5){
-  #work-browser .mc-stat-in{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:clamp(12px,3cqw,32px)}
-  #work-browser .mc-stat-tile strong{font-size:min(22cqw,74cqh)!important}
-  #work-browser .mc-stat-tile span{max-width:14ch;padding-bottom:.35em;font-size:clamp(12px,min(3.2cqw,11cqh),20px)!important}
+  #work-browser .mc-stat-in{
+    grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:auto auto 1fr;
+    grid-template-areas:"pill pill" "num num" "copy bars";column-gap:clamp(16px,5cqw,48px);
+  }
+  #work-browser .mc-stat-tile strong{font-size:min(30cqw,52cqh)!important}
+  #work-browser .mc-stat-copy{align-self:end;font-size:clamp(12px,min(2.6cqw,6.5cqh),22px)}
+  #work-browser .mc-stat-bars{max-height:none}
+  #work-browser .mc-stat-pill{font-size:clamp(11px,min(2.2cqw,5cqh),18px)}
+}
+/* Tall boxes: label and copy at the top, chart in the middle, number anchored at the bottom */
+@container (max-aspect-ratio: 4/5){
+  #work-browser .mc-stat-in{grid-template-rows:auto auto 1fr auto;grid-template-areas:"pill" "copy" "bars" "num"}
+  #work-browser .mc-stat-copy{font-size:clamp(13px,9cqw,24px);line-height:1.18}
+  #work-browser .mc-stat-tile strong{font-size:min(44cqw,26cqh)!important;margin-top:.1em}
+  #work-browser .mc-stat-bars{max-height:28cqh;align-self:end}
+  #work-browser .mc-stat-pill{font-size:clamp(11px,7cqw,17px)}
 }
 #work-browser .mc-result-tile strong{font-size:min(30cqi,5.5rem)!important}
 #work-browser .mc-typographic-preview{position:relative}
