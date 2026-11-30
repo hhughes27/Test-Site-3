@@ -147,9 +147,9 @@
 #work-browser .mc-result-tile strong,
 #work-browser .mc-typo-stat b{
   display:block;margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;
-  font-weight:700!important;letter-spacing:-.06em!important;line-height:.85!important;white-space:nowrap;
+  font-weight:700!important;letter-spacing:-.015em!important;line-height:.85!important;white-space:nowrap;
 }
-#work-browser .mc-stat-tile strong{font-size:min(44cqw,58cqh)!important}
+#work-browser .mc-stat-tile strong{font-size:min(40cqw,56cqh)!important}
 #work-browser .mc-stat-tile span,
 #work-browser .mc-result-tile span,
 #work-browser .mc-typo-stat em{
@@ -158,7 +158,7 @@
 }
 @container (min-aspect-ratio: 7/5){
   #work-browser .mc-stat-in{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:clamp(12px,3cqw,32px)}
-  #work-browser .mc-stat-tile strong{font-size:min(25cqw,78cqh)!important}
+  #work-browser .mc-stat-tile strong{font-size:min(22cqw,74cqh)!important}
   #work-browser .mc-stat-tile span{max-width:14ch;padding-bottom:.35em;font-size:clamp(12px,min(3.2cqw,11cqh),20px)!important}
 }
 #work-browser .mc-result-tile strong{font-size:min(30cqi,5.5rem)!important}
@@ -169,5 +169,5 @@
 /* Tall boxes: label pinned to the top, number at the bottom, so no dead space. */
 @container (max-aspect-ratio: 4/5){
   #work-browser .mc-stat-in{flex-direction:column-reverse;justify-content:space-between}
-  #work-browser .mc-stat-tile span{font-size:clamp(12px,9cqw,18px)!important}
+  #work-browser .mc-stat-tile span{max-width:none;font-size:clamp(13px,10cqw,24px)!important;line-height:1.18!important;letter-spacing:-.01em!important}
 }
