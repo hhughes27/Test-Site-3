@@ -93,3 +93,30 @@ html body #clarity .clarity-reveal{background:#0b0b0a!important;color:#fff!impor
 /* Day sky: the ignite explosion becomes a vivid white-to-blue burst (no black to cut through). */
 html.mc-sky-mode:not(.mc-night-mode) body #momentum .momentum-ignite-burst{display:block!important;mix-blend-mode:normal;
   background:radial-gradient(circle,#fff 0 10%,#d8ecff 24%,#3d8bff 48%,#1f5bff 60%,rgba(31,91,255,0) 72%)!important;box-shadow:none!important}
+
+/* ---------- Venn v3: one geometry for rings, lens fill and lens outline ---------- */
+html body #clarity .clarity-orbit{background:none!important;mix-blend-mode:normal}
+html body #clarity .clarity-orbit::before,html body #clarity .clarity-orbit::after{content:none!important;display:none!important}
+html body #clarity .mc-venn{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+html body #clarity .mc-venn-top{z-index:4}
+html body #clarity .mc-venn-fill-a{fill:rgba(231,240,0,.07)}
+html body #clarity .mc-venn-fill-b{fill:rgba(111,140,255,.09)}
+html body #clarity .mc-venn-ring-a{fill:none;stroke:url(#mc-venn-a);stroke-width:2;opacity:var(--clarity-outline-opacity,1)}
+html body #clarity .mc-venn-ring-b{fill:none;stroke:url(#mc-venn-b);stroke-width:2;opacity:var(--clarity-outline-opacity,1)}
+html body #clarity .mc-venn-lens-edge{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.5}
+html body #clarity .mc-clarity-lens{-webkit-mask-image:none!important;mask-image:none!important;z-index:3}
+html body #clarity .mc-lens-sky{position:absolute;
+  background:
+    radial-gradient(42% 26% at 34% 24%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),
+    radial-gradient(48% 22% at 66% 46%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%),
+    radial-gradient(40% 24% at 38% 72%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%),
+    linear-gradient(180deg,#1e5bff 0%,#3f8cff 40%,#8fc4ff 78%,#e4f1ff 100%);
+  background-size:140% 140%,150% 150%,140% 140%,100% 100%;
+  animation:mc-drift 14s ease-in-out infinite alternate}
+@keyframes mc-drift{to{background-position:30% 10%,70% 40%,20% 80%,0 0}}
+html body #clarity .clarity-reveal{
+  padding:13px 22px!important;background:rgba(255,255,255,.94)!important;color:#0b1d4a!important;
+  font:600 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.16em!important;
+  box-shadow:0 10px 28px rgba(10,40,120,.28)!important;animation:none!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+html body #clarity .clarity-reveal:hover{transform:translateY(-2px);background:#fff!important}
+html body #clarity .mc-clarity-open video{filter:saturate(1.5) brightness(1.04) blur(5px)!important;transform:scale(1.08)}

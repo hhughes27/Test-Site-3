@@ -210,3 +210,43 @@ a.mcp-btn{text-decoration:none}
   .mcp-tabs{top:64px}
 }
 @media (max-width:600px){.mcp-list{columns:1}}
+
+/* ---------- v3: a real window, and compact layouts for every popup ---------- */
+html body dialog.mc-content-panel[data-mcp]{
+  inset:clamp(18px,5vh,64px) max(clamp(14px,4vw,60px),calc((100vw - 1280px) / 2))!important;
+  --pad:clamp(20px,3.4vw,52px);
+}
+/* hero: title left, copy right — everything above the fold */
+.mcp-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(24px,4.5vw,72px);align-items:end;padding:clamp(34px,4.6vw,64px) 0 clamp(26px,3.4vw,44px)}
+.mcp-hero .mcp-eyebrow{grid-column:1/2;margin-bottom:16px}
+.mcp-title{grid-column:1/2;grid-row:2;font-size:clamp(3.2rem,6.8vw,7.4rem)!important;max-width:11ch}
+.mcp-hero-copy{grid-column:2/3;grid-row:2;margin-top:0;align-self:end}
+.mcp-hero-copy p{font-size:clamp(.98rem,1.1vw,1.08rem)}
+.mcp-hero-copy .mcp-lead{font-size:clamp(1.1rem,1.5vw,1.45rem)}
+/* blocks: tighter, side-by-side */
+.mcp-block{padding:clamp(28px,3.4vw,44px) 0;row-gap:clamp(16px,2vw,24px)}
+.mcp-block-head{grid-column:1/6}
+.mcp-block-body{grid-column:6/13;align-self:start}
+.mcp-h3{font-size:clamp(1.9rem,3.2vw,3.3rem)!important}
+.mcp-block-body > p{font-size:clamp(.98rem,1.1vw,1.08rem)}
+.mcp-block.is-light{padding:clamp(28px,3.4vw,44px) clamp(20px,3vw,40px);margin:8px 0}
+.mcp-block-body:has(.mcp-values,.mcp-stats,.mcp-modes) > p{margin-left:0;max-width:40rem}
+.mcp-value{min-height:0;gap:8px}
+.mcp-value h4{margin-top:8px;font-size:clamp(1.6rem,2.1vw,2.3rem)!important}
+.mcp-mode .mcp-dot{margin-bottom:14px}
+.mcp-stat strong{font-size:clamp(2.6rem,4.4vw,4.4rem)}
+.mcp-phases-wrap{padding-top:clamp(28px,3.4vw,44px)!important}
+.mcp-phase{padding:clamp(18px,2vw,26px)}
+.mcp-phase h4{font-size:clamp(1.5rem,1.9vw,2rem)!important}
+/* closing: a sky bar instead of a giant headline */
+.mcp-cta{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-top:clamp(18px,2.4vw,32px);
+  padding:clamp(26px,3.2vw,44px);border:0;border-radius:22px;background:linear-gradient(120deg,#1d4fd6,#5b8fd8 55%,#9cc3f0);color:#fff}
+.mcp-cta-title{font-size:clamp(2.2rem,4vw,4.2rem)!important;max-width:16ch;flex:1 1 320px}
+.mcp-cta p{flex:1 1 280px;color:rgba(255,255,255,.88);font-size:1.02rem;margin:0}
+html body dialog.mc-content-panel[data-mcp] .mcp-cta .mcp-btn{margin:0;background:#fff;color:#0b0b0a}
+@media (max-width:900px){
+  .mcp-hero{grid-template-columns:1fr}
+  .mcp-hero .mcp-eyebrow,.mcp-title,.mcp-hero-copy{grid-column:1/-1;grid-row:auto}
+  .mcp-hero-copy{margin-top:20px}
+  .mcp-block-head,.mcp-block-body{grid-column:1/-1}
+}
