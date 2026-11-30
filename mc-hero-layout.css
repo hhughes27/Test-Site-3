@@ -1,11 +1,13 @@
+/* Headline sits at the exact vertical centre of the hero; the living wordmark hangs below it. */
 #top .mc-hero-lockup {
   position: absolute;
   z-index: 2;
-  inset: 50% 0 auto;
-  transform: translateY(-50%);
+  top: 50%;
+  left: 0;
+  right: 0;
   display: grid;
   justify-items: center;
-  gap: clamp(12px, 2.1vw, 32px);
+  gap: clamp(10px, 1.6vw, 28px);
   padding-inline: 1rem;
   text-align: center;
   color: #fff;
@@ -13,17 +15,20 @@
 
 #top .mc-hero-lockup h1 {
   margin: 0;
-  font: 400 clamp(16px, 4.75vw, 84px)/1.04 var(--mc-hero-font);
+  font: 400 clamp(2.4rem, 9vw, 11rem)/1 var(--mc-hero-font);
+  transform: translateY(-50%);
   letter-spacing: 0;
   white-space: nowrap;
   text-transform: uppercase;
 }
 
 #top .mc-hero-wordmark {
-  width: min(77vw, 610px);
-  margin: 0;
+  width: min(86vw, 56vw + 120px);
+  margin: -0.5em 0 0; /* pull up by the half-line the headline was shifted */
+  font-size: clamp(2.4rem, 9vw, 11rem);
 }
 
+/* Same crisp rendering the footer uses (screen blend), instead of the jagged SVG luma filter. */
 #top .mc-hero-wordmark video.footer-morph-gif {
   width: 100%;
   height: auto;
@@ -31,8 +36,8 @@
   position: static;
   margin: 0;
   object-fit: contain;
-  mix-blend-mode: normal !important;
-  filter: url(#mc-luma-alpha) !important;
+  filter: none !important;
+  mix-blend-mode: screen !important;
 }
 
 html body #belief.mc-compact-belief {
