@@ -128,3 +128,32 @@
   .mc-bethel-result { grid-template-columns: 1fr; }
   .cx-results li strong { font-size: clamp(2.25rem, 10vw, 3.5rem); }
 }
+
+/* Stat tiles in the work browser previews: big % in the headline face, small Helvetica label.
+   Each tile is its own size container, so the number scales to that box. */
+#work-browser .mc-bento-preview .mc-stat-tile{
+  display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  gap:.35em;padding:clamp(10px,1.4vw,22px)!important;overflow:hidden;
+  container-type:size;background:#e9e8e0!important;color:#0b0b0a!important;
+}
+#work-browser .mc-bento-preview .mc-stat-tile.is-blue{background:#2c56e0!important;color:#fff!important}
+#work-browser .mc-bento-preview .mc-stat-tile::before,
+#work-browser .mc-bento-preview .mc-stat-tile::after{content:none!important;display:none!important}
+#work-browser .mc-stat-tile strong,
+#work-browser .mc-result-tile strong,
+#work-browser .mc-typo-stat b{
+  display:block;margin:0;font-family:"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  font-weight:400!important;letter-spacing:0!important;line-height:.8!important;
+}
+#work-browser .mc-stat-tile strong{font-size:min(86cqw,80cqh)!important}
+#work-browser .mc-stat-tile span,
+#work-browser .mc-result-tile span,
+#work-browser .mc-typo-stat em{
+  display:block;max-width:22ch;font:400 clamp(10px,min(7cqw,9cqh),15px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  letter-spacing:0!important;text-transform:none!important;font-style:normal;
+}
+#work-browser .mc-result-tile strong{font-size:min(30cqi,5.5rem)!important}
+#work-browser .mc-typographic-preview{position:relative}
+#work-browser .mc-typo-stat{position:absolute;left:clamp(16px,2.4vw,36px);bottom:clamp(16px,2.4vw,36px);display:block;margin:0}
+#work-browser .mc-typo-stat b{font-size:clamp(4rem,9vw,9rem)}
+#work-browser .mc-typo-stat em{font-size:15px;margin-top:.5rem}
