@@ -133,3 +133,80 @@ html body dialog.mc-content-panel[data-mcp] .mcp-btn:hover{transform:translateY(
   .mcp-values,.mcp-phases,.mcp-modes,.mcp-stats{grid-template-columns:1fr}
   html body dialog.mc-content-panel[data-mcp]{border-radius:18px!important}
 }
+
+/* ---------- Compact popup layouts (Capabilities, Careers) ---------- */
+.mcp-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;
+  padding:clamp(36px,5vw,72px) 0 clamp(28px,3.5vw,48px)}
+.mcp-top .mcp-eyebrow{margin-bottom:18px}
+.mcp-title.is-compact{font-size:clamp(3.6rem,7.6vw,8.4rem)!important;line-height:.86!important;max-width:11ch}
+.mcp-top-copy p{margin:0 0 1em;font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.5;color:rgba(244,243,239,.78)}
+.mcp-top-copy .mcp-lead{font-size:clamp(1.15rem,1.6vw,1.6rem);line-height:1.3;color:var(--paper)}
+.mcp-btn.is-ghost{background:transparent!important;color:var(--paper)!important;box-shadow:inset 0 0 0 1px rgba(244,243,239,.55)}
+.mcp-btn.is-ghost:hover{background:var(--paper)!important;color:var(--ink)!important}
+a.mcp-btn{text-decoration:none}
+.mcp-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* tabs */
+.mcp-tabwrap{border-top:1px solid var(--line);padding-top:18px}
+.mcp-tabs{position:sticky;top:70px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;padding:6px;margin-bottom:clamp(18px,2.4vw,30px);
+  border:1px solid var(--line);border-radius:999px;background:rgba(11,11,10,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);width:max-content;max-width:100%}
+.mcp-tabs button{padding:12px 20px;border:0;border-radius:999px;background:transparent;color:rgba(244,243,239,.7);
+  font:500 11px/1 var(--text);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.mcp-tabs button:hover{color:var(--paper)}
+.mcp-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink)}
+.mcp-tabpanel{display:none}
+.mcp-tabpanel.is-active{display:grid;animation:mcp-fade .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mcp-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mcp-tabpanel[data-tab="brand"],.mcp-tabpanel[data-tab="media"],.mcp-tabpanel[data-tab="tech"]{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.mcp-tab-title{font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:0!important;margin:14px 0 18px;font-size:clamp(2.6rem,5vw,5.4rem)!important;line-height:.88!important}
+.mcp-tab-main > p{margin:0 0 1em;line-height:1.5;color:rgba(244,243,239,.8);font-size:clamp(1rem,1.1vw,1.08rem)}
+.mcp-tab-main .mcp-lead{font-size:clamp(1.12rem,1.45vw,1.4rem);line-height:1.32;color:var(--paper)}
+.mcp-sub{margin:26px 0 10px;font:700 13px/1.25 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+.mcp-tab-side{display:grid;gap:12px}
+.mcp-card{padding:clamp(20px,2.2vw,30px);border-radius:20px;background:var(--cream);color:var(--ink)}
+.mcp-card.is-ink{background:#161615;color:var(--paper);border:1px solid var(--line)}
+.mcp-card h4{margin:0 0 8px;font:700 13px/1.25 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.mcp-card p{margin:0 0 12px;line-height:1.45;opacity:.85}
+.mcp-eyebrow.is-dark{color:rgba(11,11,10,.55)}
+.mcp-list{list-style:none;margin:14px 0 0;padding:0;columns:2;column-gap:22px}
+.mcp-list li{break-inside:avoid;padding:9px 0;border-top:1px solid rgba(11,11,10,.14);font-size:.92rem;line-height:1.3}
+.mcp-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.mcp-chips div{padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+.mcp-chips b{display:block;margin-bottom:6px;font:700 12px/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.mcp-chips span{font-size:.88rem;line-height:1.4;color:rgba(244,243,239,.75)}
+.mcp-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mcp-card.is-tall{display:flex;flex-direction:column;gap:12px;min-height:clamp(320px,34vh,460px)}
+.mcp-card-title{font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:0!important;font-size:clamp(2rem,3vw,3.2rem)!important;line-height:.9!important;margin:6px 0 6px!important}
+.mcp-card.is-tall p{margin:0}
+.mcp-card.is-tall .mcp-btn{margin-top:auto;align-self:flex-start}
+.mcp-outcomes{list-style:none;margin:auto 0 0;padding:0}
+.mcp-outcomes li{padding:10px 0;border-top:1px solid rgba(11,11,10,.14);font-size:.9rem;line-height:1.35}
+.mcp-outcomes b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+/* FAQ */
+.mcp-tabpanel[data-tab="faq"]{grid-template-columns:1fr}
+.mcp-faq-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px);margin-top:10px}
+.mcp-faq details{border-top:1px solid var(--line)}
+.mcp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.3}
+.mcp-faq summary::-webkit-details-marker{display:none}
+.mcp-faq summary::after{content:"+";flex:none;font-size:1.4em;line-height:.8;transition:transform .25s}
+.mcp-faq details[open] summary::after{transform:rotate(45deg)}
+.mcp-faq details p{margin:0 0 18px;line-height:1.5;color:rgba(244,243,239,.78)}
+/* end bar */
+.mcp-endbar{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,56px);padding:clamp(28px,3.5vw,48px);
+  border-radius:22px;background:linear-gradient(120deg,#1d4fd6,#5b8fd8 55%,#9cc3f0);color:#fff}
+.mcp-endbar .mcp-eyebrow{color:rgba(255,255,255,.8);margin-bottom:12px}
+.mcp-end-title{margin:0 0 8px;font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;font-size:clamp(2.4rem,4.6vw,4.8rem)!important;line-height:.88!important}
+.mcp-endbar p{margin:0;max-width:34rem;line-height:1.4}
+/* careers */
+.mcp-block.mcp-tight{padding:clamp(30px,4vw,56px) clamp(20px,3vw,44px)}
+.mcp-value.is-compact{min-height:0;gap:8px}
+.mcp-value.is-compact h4{margin-top:10px;font-size:clamp(1.6rem,2.1vw,2.3rem)!important}
+.mcp-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;scroll-margin-top:90px}
+.mcp-duo .mcp-card.is-tall{min-height:clamp(260px,28vh,360px)}
+
+@media (max-width:900px){
+  .mcp-top,.mcp-tabpanel[data-tab="brand"],.mcp-tabpanel[data-tab="media"],.mcp-tabpanel[data-tab="tech"],.mcp-faq-cols,.mcp-duo,.mcp-grid3{grid-template-columns:1fr}
+  .mcp-chips{grid-template-columns:1fr}
+  .mcp-tabs{top:64px}
+}
+@media (max-width:600px){.mcp-list{columns:1}}

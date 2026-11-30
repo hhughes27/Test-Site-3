@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const sectionIDs=['about','how-we-work','cap-brand','cap-demand','cap-tech'];
+const sectionIDs=['about','how-we-work','cap-brand','cap-demand','cap-tech','capabilities','careers'];
 const panels=Object.fromEntries(sectionIDs.map(n=>[n,document.getElementById('mc-panel-'+n)]));
 const contact=document.getElementById('mc-contact-dialog');
 const form=document.getElementById('mc-contact-form');
