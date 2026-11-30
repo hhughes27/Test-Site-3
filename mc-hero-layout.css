@@ -168,3 +168,8 @@ html body.menu-open:not(.work-browser-open) .mc-anvil-canvas{opacity:1!important
 @media (max-width:700px){
   html body.mc-static-header .global-menu{top:calc(var(--mc-frame) + 11px)!important;right:calc(var(--mc-frame) + 12px + 44px + 6px)!important}
 }
+html.mc-frame-open .mc-sky-side-frame,
+html.mc-frame-open .mc-sky-top,
+html body.mc-frame-open .mc-sky-side-frame,
+html body.mc-frame-open .mc-sky-top{opacity:0!important;transition:opacity .35s ease!important}
+html .mc-sky-side-frame{transition:opacity .35s ease}
