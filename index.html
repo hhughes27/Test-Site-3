@@ -464,5 +464,13 @@
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=o?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();})();
 </script>
+<script>
+/* Hero (headline, wordmark, background video): click anywhere opens the work browser in List view. */
+(()=>{const hero=document.getElementById('top');if(!hero)return;
+hero.style.cursor='pointer';
+hero.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,label'))return;
+const opener=document.querySelector('[data-work-browser-open]');if(!opener)return;opener.click();
+requestAnimationFrame(()=>{const t=document.querySelector('[data-work-view-tab="list"]');if(t&&t.getAttribute('aria-selected')!=='true')t.click();});});})();
+</script>
 </body>
 </html>
