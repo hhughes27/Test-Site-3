@@ -95,8 +95,8 @@ html body #belief.mc-compact-belief .belief-cta-row {
   justify-content: flex-start !important;
 }
 
-/* "What changed for our clients, and the work that moved it." stays on one line. */
-@media (min-width: 801px) {
+/* Work section intro line stays on one line on desktop. */
+@media (min-width: 1100px) {
   html body #work .work-head-side p {
     max-width: none !important;
     white-space: nowrap !important;
