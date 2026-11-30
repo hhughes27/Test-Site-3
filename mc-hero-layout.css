@@ -230,3 +230,9 @@ html body.mc-static-header .global-menu .global-menu-inner{flex:0 0 auto!importa
 html body.mc-static-header .global-menu nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:max-content!important;flex-wrap:nowrap!important}
 html body.mc-static-header .global-menu nav a{opacity:0;transform:none!important;transition:opacity .16s ease,background .2s!important;transition-delay:0s!important}
 html body.mc-static-header.menu-open .global-menu nav a{opacity:1;transition-delay:.06s!important}
+/* Every section after the hero stacks ABOVE the pinned hero, and once covered the
+   hero (and everything inside it, incl. the living wordmark) is fully hidden. */
+html body main > section:not(#top){position:relative;z-index:1}
+html body main > section#top.mc-hero-gone,
+html body main > section#top.mc-hero-gone *{visibility:hidden!important;opacity:0!important}
+html body main > section:not(#top):not(#work){position:relative!important;z-index:1!important}

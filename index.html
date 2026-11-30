@@ -458,7 +458,7 @@
 <script defer src="mc-deck.js?v=38"></script>
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
-<link rel="stylesheet" href="mc-hero-layout.css?v=18">
+<link rel="stylesheet" href="mc-hero-layout.css?v=20">
 <script>
 (()=>{const sky=document.getElementById('clear-air');if(!sky)return;
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=o?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};
