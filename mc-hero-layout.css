@@ -129,3 +129,8 @@ html body #work.work > .work-head > .work-head-side p {
     width: auto !important;
   }
 }
+
+/* The sky section and footer run edge to edge: the side frame opens as you reach them. */
+html body > main{transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
+html body.mc-frame-open > main{clip-path:inset(0 0 0 0)!important}
+html body.mc-frame-open .mc-sky-top{opacity:0;transition:opacity .4s}
