@@ -95,13 +95,27 @@ html body #belief.mc-compact-belief .belief-cta-row {
   justify-content: flex-start !important;
 }
 
-/* Work section intro line stays on one line on desktop. */
-@media (min-width: 1100px) {
-  html body #work .work-head-side p {
-    max-width: none !important;
-    white-space: nowrap !important;
-  }
+/* Work section head: one layout at every width — headline, then intro, then button.
+   (Beats the older 12-column grid rules so the intro can never sit in a narrow side column
+   or run off the page.) */
+html body #work.work > .work-head {
+  display: block !important;
 }
+html body #work.work > .work-head > .work-head-side {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1.4rem !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: clamp(18px, 2.2vw, 32px) !important;
+}
+html body #work.work > .work-head > .work-head-side p {
+  max-width: 62rem !important;
+  white-space: normal !important;
+  margin: 0 !important;
+}
+
 
 /* "Enduring by design." body wraps exactly at the headline's length, not earlier. */
 @media (min-width: 801px) {
