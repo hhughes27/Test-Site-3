@@ -78,3 +78,40 @@ html body #belief.mc-compact-belief .belief-copy .manifesto-line {
 html body #belief.mc-compact-belief .belief-cta-row {
   margin: clamp(1rem, 2.8vw, 2.25rem) 0 0 !important;
 }
+
+/* --- Round 3 tweaks --- */
+/* Smaller living wordmark, centred under the headline (headline stays the page centre). */
+#top .mc-hero-wordmark {
+  width: clamp(220px, 32vw, 520px);
+}
+
+/* "We're Modern Climate…" runs wider so it takes fewer lines; button sits left under it. */
+html body #belief.mc-compact-belief .belief-copy {
+  width: min(100%, 74rem) !important;
+  text-align: left !important;
+}
+html body #belief.mc-compact-belief .belief-cta-row {
+  display: flex !important;
+  justify-content: flex-start !important;
+}
+
+/* "What changed for our clients, and the work that moved it." stays on one line. */
+@media (min-width: 801px) {
+  html body #work .work-head-side p {
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* "Enduring by design." body wraps exactly at the headline's length, not earlier. */
+@media (min-width: 801px) {
+  html body #capabilities .discipline-intro .discipline-intro-copy {
+    width: min-content !important;
+    max-width: 100% !important;
+  }
+  html body #capabilities .discipline-intro h2 { white-space: nowrap !important; }
+  html body #capabilities .discipline-intro .discipline-deck {
+    max-width: none !important;
+    width: auto !important;
+  }
+}
