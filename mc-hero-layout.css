@@ -1,0 +1,75 @@
+#top .mc-hero-lockup {
+  position: absolute;
+  z-index: 2;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2.1vw, 32px);
+  padding-inline: 1rem;
+  text-align: center;
+  color: #fff;
+}
+
+#top .mc-hero-lockup h1 {
+  margin: 0;
+  font: 400 clamp(16px, 4.75vw, 84px)/1.04 var(--mc-hero-font);
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+#top .mc-hero-wordmark {
+  width: min(77vw, 610px);
+  margin: 0;
+}
+
+#top .mc-hero-wordmark video.footer-morph-gif {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: static;
+  margin: 0;
+  object-fit: contain;
+  mix-blend-mode: normal !important;
+  filter: url(#mc-luma-alpha) !important;
+}
+
+html body #belief.mc-compact-belief {
+  min-height: 0 !important;
+  padding-block: clamp(3rem, 6.5vw, 6rem) !important;
+}
+
+html body #belief.mc-compact-belief .belief-copy {
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  align-self: start !important;
+  width: min(100%, 49rem) !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+html body #belief.mc-compact-belief .belief-copy > p {
+  margin: 0 0 .85em !important;
+  max-width: 100% !important;
+  line-height: 1.27 !important;
+}
+
+html body #belief.mc-compact-belief .belief-lead .belief-reveal-word,
+html body #belief.mc-compact-belief .belief-lead {
+  font-size: clamp(1.3rem, 2.35vw, 2.25rem) !important;
+}
+
+html body #belief.mc-compact-belief .belief-body .belief-reveal-word,
+html body #belief.mc-compact-belief .belief-body {
+  font-size: clamp(1rem, 1.58vw, 1.42rem) !important;
+}
+
+html body #belief.mc-compact-belief .belief-copy .manifesto-line {
+  display: inline !important;
+  white-space: normal !important;
+}
+
+html body #belief.mc-compact-belief .belief-cta-row {
+  margin: clamp(1rem, 2.8vw, 2.25rem) 0 0 !important;
+}
