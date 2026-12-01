@@ -541,3 +541,18 @@ html.mc-night-mode body #belief .belief-copy :is(.word,p,.belief-reveal-word,.ma
 html.mc-night-mode body :is(#belief .belief-copy p,#belief .belief-reveal-word,#belief .word,.momentum-heading p,.discipline-deck,.work-head-side p,.mc-side-copy p,.growth-deck,.clarity-copy p,.mc-section-heading,.momentum-heading h2,#discipline-title,#growth-title,#clarity-title,#work-title,.project-copy p,.project-copy h3){color:#f4f3ef!important;opacity:1!important;filter:none!important}
 /* breathing room between the intro (with its buttons) and Work that shifts */
 html body main > section#belief.mc-compact-belief{padding-bottom:clamp(120px,14vw,240px)!important}
+/* work archive glass: less see-through, whiter */
+html body #work-browser.work-browser .work-browser-shell{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.18))!important;border-color:rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(44px) saturate(1.2) brightness(1.08)!important;backdrop-filter:blur(44px) saturate(1.2) brightness(1.08)!important}
+html.mc-dark-mode body #work-browser.work-browser .work-browser-shell,html.mc-holes-mode body #work-browser.work-browser .work-browser-shell{background:rgba(255,255,255,.12)!important}
+/* work card stats: crisp white chip, full-strength type (all modes) */
+html body #work .project .project-stat{background:rgba(255,255,255,.94)!important;border:1px solid rgba(255,255,255,1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 30px -14px rgba(4,20,70,.35)!important;opacity:1!important}
+html body #work .project .project-stat strong,html body #work .project .project-stat strong *{color:#0a1a3f!important;opacity:1!important;-webkit-text-fill-color:#0a1a3f!important;text-shadow:none!important}
+html body #work .project .project-stat p{color:#0a1a3f!important;opacity:.72!important;text-shadow:none!important}
+html:is(.mc-dark-mode,.mc-night-mode,.mc-holes-mode) body #work .project .project-stat strong,html:is(.mc-dark-mode,.mc-night-mode,.mc-holes-mode) body #work .project .project-stat strong *{color:#000!important;-webkit-text-fill-color:#000!important}
+html:is(.mc-dark-mode,.mc-night-mode,.mc-holes-mode) body #work .project .project-stat p{color:#000!important;opacity:.65!important}
+/* tabs centred under the line, above the panel; capabilities link sits under the intro line */
+html body #capabilities > .discipline-tabs{display:flex!important;width:max-content!important;margin:clamp(24px,3vw,40px) auto clamp(20px,2.4vw,32px)!important;position:relative;left:auto!important;transform:none!important}
+html body #capabilities .mc-method-link:empty,html body #capabilities .mc-method-link:not(:has(a)){display:none!important}
+html body #capabilities .mc-side-stack .discipline-explore{margin:0!important;align-self:flex-start}
+/* location line tucked right under the logo */
+html body #top .hero-identity .hero-kicker{margin-top:-22px!important}

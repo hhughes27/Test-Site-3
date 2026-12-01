@@ -119,10 +119,13 @@
 (() => {
   const root = document.documentElement;
   const KEY = 'mc-mode-v44';
-  const MODES = ['day', 'dark', 'night']; // the 'black with sky openings' option is retired
+  // The switch offers two choices: the sky (day or night sky by the visitor's local time) and black (safe mode).
+  const MODES = ['sky', 'dark'];
+  const isNight = () => { const h = new Date().getHours(); return h < 6 || h >= 19; };
+  const resolve = (choice) => (choice === 'dark' ? 'dark' : (isNight() ? 'night' : 'day'));
   // v44: the sky is the default; solid black is the 'safe mode' option. Older saved choices are
   // re-read under a new key so everyone lands on the sky once.
-  const read = () => { try { const m = localStorage.getItem(KEY); return m === 'black' ? 'dark' : (MODES.includes(m) ? m : 'day'); } catch (_) { return 'day'; } };
+  const read = () => { try { const m = localStorage.getItem(KEY); return (m === 'dark' || m === 'black') ? 'dark' : 'sky'; } catch (_) { return 'sky'; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
   const SRC = { day: 'assets/video/clarity-loop.mp4', night: 'assets/video/night-loop.mp4' };
   let sw = null, mode = 'day';
@@ -139,7 +142,10 @@
     root.classList.toggle('mc-holes-mode', m === 'black');
     root.classList.toggle('mc-dark-mode', m === 'dark');
     setVideos(m === 'night' ? SRC.night : SRC.day);
-    if (sw) sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    if (sw) sw.querySelectorAll('button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === (m === 'dark' ? 'dark' : 'sky')));
+      if (b.dataset.mode === 'sky') { b.innerHTML = m === 'night' ? ICON.night : ICON.day; b.title = b.ariaLabel = m === 'night' ? 'Night sky (it\u2019s night where you are)' : 'Sky'; }
+    });
     holes.set(m);
   };
 
@@ -309,7 +315,8 @@
     day: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
     night: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>',
   };
-  const LABEL = { day: 'Sky (default)', dark: 'Safe mode: solid black', black: 'Black with sky openings', night: 'Night sky' };
+  ICON.sky = ICON.day;
+  const LABEL = { sky: 'Sky', day: 'Sky (default)', dark: 'Safe mode: solid black', black: 'Black with sky openings', night: 'Night sky' };
   const start = () => {
     const globe = document.querySelector('.globe-menu-toggle');
     if (!globe) return;
@@ -317,10 +324,12 @@
     sw.className = 'mc-mode-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Colour mode');
     sw.innerHTML = MODES.map((m) => `<button type="button" data-mode="${m}" aria-label="${LABEL[m]}" title="${LABEL[m]}">${ICON[m]}</button>`).join('');
     document.body.append(sw);
-    sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; save(b.dataset.mode); apply(b.dataset.mode); });
+    sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; save(b.dataset.mode); apply(resolve(b.dataset.mode)); });
     const place = () => { const r = globe.getBoundingClientRect(); if (!r.width) return; sw.style.top = (r.bottom + 10) + 'px'; sw.style.right = (innerWidth - r.right) + 'px'; };
     place(); addEventListener('resize', place, { passive: true }); addEventListener('load', place);
-    apply(read());
+    apply(resolve(read()));
+    // switch between day and night sky when the hour changes
+    setInterval(() => { const m = resolve(read()); if (m !== mode) apply(m); }, 5 * 60 * 1000);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
