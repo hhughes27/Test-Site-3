@@ -1,0 +1,569 @@
+/* Modern Climate V44
+   1. Work archive: the hovered client row turns white with black type and stays lit while its bento shows.
+   2. Bento results: every client's stat gets its own chart (bars, dot matrix, ring, bubbles, waffle,
+      line, arc, petals, comparison, capsules, steps, lollipops, ranked bars) drawn from the tile's data.
+   3. Black-with-sky mode: soft inner shading on every circle cut into the page.
+   5. Nav popups: blurred page behind, a light grid, and graphics that break up the copy
+      (service/value scroll wheels with a proof stat, a growth curve and a petal chart). */
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
+
+  /* ------------------------------------------------------------------ 0. growth rows rise in */
+  ready(() => {
+    const rows = [...document.querySelectorAll('#growth .mc-big-stat')];
+    if (!rows.length) return;
+    if (!('IntersectionObserver' in window)) { rows.forEach((r) => r.classList.add('is-seen')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    rows.forEach((r) => io.observe(r));
+  });
+
+  /* ------------------------------------------------------------------ 1. list hover */
+  ready(() => {
+    const rows = [...document.querySelectorAll('#work-browser .work-list-row')];
+    if (!rows.length) return;
+    const light = (row) => rows.forEach((r) => r.classList.toggle('is-current', r === row));
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => light(row));
+      row.addEventListener('focus', () => light(row));
+    });
+    // Start lit on whichever client's bento is showing.
+    const sync = () => {
+      const active = document.querySelector('#work-browser [data-work-preview-image].is-active');
+      const key = active && active.dataset.workPreviewImage;
+      const row = rows.find((r) => r.dataset.workPreview === key && !r.hidden) || rows.find((r) => !r.hidden);
+      if (row) light(row);
+    };
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-work-browser-open]')) setTimeout(sync, 60); });
+    document.getElementById('mc-work-category')?.addEventListener('change', () => setTimeout(sync, 60));
+    sync();
+  });
+
+  /* ------------------------------------------------------------------ 2. bento charts */
+  // One chart type per client, in archive order.
+  const CHART = {
+    first: 'columns', micro: 'dots', golding: 'ring', client4: 'bubbles', client5: 'waffle',
+    client6: 'line', client7: 'arc', client8: 'petals', client9: 'compare', client10: 'capsules',
+    client11: 'steps', client12: 'lollipop', client13: 'hbars',
+  };
+  const smoothPath = (pts) => {
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2;
+      d += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
+    }
+    return d;
+  };
+  const arcPath = (cx, cy, r, a0, a1) => {
+    const p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `M${x0},${y0} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1},${y1}`;
+  };
+  const DRAW = {
+    columns(svg, W, H, v) { // thick filled bars, the latest one solid
+      const n = 9, data = v.slice(-n), gap = W * 0.025, bw = (W - gap * (n - 1)) / n;
+      data.forEach((h, i) => el('rect', { x: i * (bw + gap), y: H - h * H, width: bw, height: h * H, rx: Math.min(4, bw / 4), class: 'mk grow' + (i === n - 1 ? ' hot' : ''), style: `--i:${i}` }, svg));
+    },
+    dots(svg, W, H, v) { // dot-matrix histogram
+      const cols = Math.min(v.length, Math.max(10, Math.floor(W / 14))), rows = Math.max(5, Math.floor(H / (W / cols)));
+      const cw = W / cols, ch = H / rows, r = Math.min(cw, ch) * 0.38;
+      for (let c = 0; c < cols; c++) {
+        const h = v[Math.floor(c / cols * v.length)], lit = Math.max(1, Math.round(h * rows));
+        for (let k = 0; k < rows; k++) el('circle', { cx: c * cw + cw / 2, cy: H - k * ch - ch / 2, r, class: 'mk pop' + (k < lit ? (c === cols - 1 ? ' hot' : ' on') : ' off'), style: `--i:${c + k}` }, svg);
+      }
+    },
+    ring(svg, W, H, v, pct) { // gauge ring with tick marks
+      const r = Math.min(W, H) / 2 - 4, cx = W / 2, cy = H / 2, f = Math.min(1, pct / 100);
+      for (let i = 0; i < 60; i++) {
+        const a = -Math.PI / 2 + i / 60 * Math.PI * 2, r0 = r * 0.82, r1 = r * (i % 5 ? 0.88 : 0.92);
+        el('line', { x1: cx + r0 * Math.cos(a), y1: cy + r0 * Math.sin(a), x2: cx + r1 * Math.cos(a), y2: cy + r1 * Math.sin(a), class: 'mk tick' + (i / 60 < f ? ' on' : '') }, svg);
+      }
+      el('circle', { cx, cy, r: r * 0.98, class: 'track' }, svg);
+      el('path', { d: arcPath(cx, cy, r * 0.98, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2 - 0.001), class: 'mk stroke draw hot', pathLength: 1 }, svg);
+      el('circle', { cx, cy, r: r * 0.56, class: 'mk fillsoft' }, svg);
+    },
+    bubbles(svg, W, H, v) { // growing bubbles on hairlines
+      const n = 5, data = [0.32, 0.46, 0.62, 0.8, 1].map((k, i) => k * (0.6 + v[Math.floor(i / n * v.length)] * 0.4));
+      const col = W / n, maxR = Math.min(W * 0.3, H * 0.5);
+      data.forEach((k, i) => {
+        const x = col * i, r = Math.max(3, maxR * k);
+        el('line', { x1: x, y1: 0, x2: x, y2: H, class: 'hair' }, svg);
+        el('circle', { cx: Math.min(W - r, x + r + 4), cy: H - r, r, class: 'mk pop' + (i === n - 1 ? ' hot' : ' on'), style: `--i:${i * 3}` }, svg);
+      });
+    },
+    waffle(svg, W, H, v, pct) { // 10 x 10, one dot per percent
+      const n = 10, s = Math.min(W, H) / n, ox = W - s * n, r = s * 0.4, lit = Math.round(Math.min(100, pct));
+      for (let i = 0; i < 100; i++) {
+        const c = i % n, rr = Math.floor(i / n);
+        el('circle', { cx: ox + c * s + s / 2, cy: H - rr * s - s / 2, r, class: 'mk pop' + (i < lit ? ' hot' : ' off'), style: `--i:${rr + c}` }, svg);
+      }
+    },
+    line(svg, W, H, v) { // smooth line with soft area and end point
+      const pts = v.map((h, i) => [i / (v.length - 1) * (W - 8) + 4, H - 4 - h * (H - 12)]);
+      const d = smoothPath(pts);
+      for (let g = 1; g < 4; g++) el('line', { x1: 0, x2: W, y1: H * g / 4, y2: H * g / 4, class: 'hair' }, svg);
+      el('path', { d: `${d} L${pts.at(-1)[0]},${H} L${pts[0][0]},${H} Z`, class: 'mk area' }, svg);
+      el('path', { d, class: 'mk stroke draw hot', pathLength: 1 }, svg);
+      const [x, y] = pts.at(-1);
+      el('circle', { cx: x, cy: y, r: 9, class: 'mk halo' }, svg);
+      el('circle', { cx: x, cy: y, r: 4, class: 'mk hot fill' }, svg);
+    },
+    arc(svg, W, H, v, pct) { // segmented half gauge
+      const r = Math.min(W / 2, H) - 4, cx = W / 2, cy = H - 2, f = Math.min(1, pct / 100), n = 24;
+      for (let i = 0; i < n; i++) {
+        const a0 = Math.PI + i / n * Math.PI + 0.03, a1 = Math.PI + (i + 1) / n * Math.PI - 0.03;
+        el('path', { d: arcPath(cx, cy, r * 0.86, a0, a1), class: 'mk seg' + (i / n < f ? ' hot' : ' off'), style: `--i:${i};stroke-width:${r * 0.22}` }, svg);
+      }
+    },
+    petals(svg, W, H, v) { // radial wedges with rounded tips, length from the data
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 2, n = 8, r0 = R * 0.16;
+      const data = Array.from({ length: n }, (_, i) => v[Math.floor(i / n * v.length)]);
+      const mx = Math.max(...data);
+      data.forEach((h, i) => {
+        const a0 = -Math.PI / 2 + i / n * Math.PI * 2 + 0.05, a1 = a0 + Math.PI * 2 / n - 0.1, r = r0 + (R - r0) * (h / mx);
+        el('path', { d: `M${cx + r0 * Math.cos(a0)},${cy + r0 * Math.sin(a0)} L${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} A${R},${R} 0 0 1 ${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)} L${cx + r0 * Math.cos(a1)},${cy + r0 * Math.sin(a1)} Z`, class: 'petal-bg' }, svg);
+        el('path', { d: `M${cx + r0 * Math.cos(a0)},${cy + r0 * Math.sin(a0)} L${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)} A${r},${r} 0 0 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)} L${cx + r0 * Math.cos(a1)},${cy + r0 * Math.sin(a1)} Z`, class: 'mk petal' + (h === mx ? ' hot' : ' on'), style: `--i:${i}` }, svg);
+      });
+    },
+    compare(svg, W, H, v, pct) { // before vs after, solid and hatched
+      const after = 1, before = 1 / (1 + pct / 100), bw = W * 0.44;
+      const pat = el('pattern', { id: 'mc-hatch-' + Math.random().toString(36).slice(2), width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, el('defs', {}, svg));
+      el('rect', { width: 2, height: 6, class: 'hatch' }, pat);
+      el('rect', { x: 0, y: H - before * H, width: bw, height: before * H, class: 'mk grow on solid', style: '--i:0' }, svg);
+      el('rect', { x: W - bw, y: H - after * H, width: bw, height: after * H, fill: `url(#${pat.id})`, class: 'mk grow hatchbox', style: '--i:3' }, svg);
+      el('line', { x1: 0, x2: W, y1: H - before * H, y2: H - before * H, class: 'hair dash' }, svg);
+    },
+    capsules(svg, W, H, v) { // rounded pill columns, tallest one lit
+      const n = 8, data = v.filter((_, i) => i % 2).slice(-n), gap = W * 0.03, bw = (W - gap * (n - 1)) / n, mx = Math.max(...data);
+      data.forEach((h, i) => {
+        const ht = Math.max(bw, h / mx * H);
+        el('rect', { x: i * (bw + gap), y: 0, width: bw, height: H, rx: bw / 2, class: 'pill-bg' }, svg);
+        el('rect', { x: i * (bw + gap), y: H - ht, width: bw, height: ht, rx: bw / 2, class: 'mk grow' + (h === mx ? ' hot' : ' on'), style: `--i:${i}` }, svg);
+      });
+    },
+    steps(svg, W, H, v) { // stepped area
+      const n = 9, data = v.filter((_, i) => i % 2 === 0).slice(0, n), sw = W / data.length;
+      let d = `M0,${H}`;
+      data.forEach((h, i) => { const y = H - h * H; d += ` L${i * sw},${y} L${(i + 1) * sw},${y}`; });
+      d += ` L${W},${H} Z`;
+      el('path', { d, class: 'mk area strong' }, svg);
+      data.forEach((h, i) => el('line', { x1: i * sw, x2: (i + 1) * sw, y1: H - h * H, y2: H - h * H, class: 'mk stroke-thin' + (i === data.length - 1 ? ' hot' : '') }, svg));
+    },
+    lollipop(svg, W, H, v) { // stems with heads
+      const n = 12, data = v.slice(-n), step = W / n;
+      data.forEach((h, i) => {
+        const x = step * i + step / 2, y = H - h * (H - 8);
+        el('line', { x1: x, x2: x, y1: H, y2: y, class: 'mk stem grow', style: `--i:${i}` }, svg);
+        el('circle', { cx: x, cy: y, r: Math.min(5, step * 0.3), class: 'mk pop' + (i === n - 1 ? ' hot' : ' on'), style: `--i:${i + 4}` }, svg);
+      });
+    },
+    hbars(svg, W, H, v) { // ranked horizontal bars
+      const n = 6, data = Array.from({ length: n }, (_, i) => v[v.length - 1 - i * 3]), gap = H * 0.06, bh = (H - gap * (n - 1)) / n;
+      data.forEach((h, i) => {
+        el('rect', { x: 0, y: i * (bh + gap), width: W, height: bh, rx: bh / 2, class: 'pill-bg' }, svg);
+        el('rect', { x: 0, y: i * (bh + gap), width: Math.max(bh, h * W), height: bh, rx: bh / 2, class: 'mk growx' + (i === 0 ? ' hot' : ' on'), style: `--i:${i}` }, svg);
+      });
+    },
+  };
+  // Charts where the drawing has to stay round instead of stretching to the box.
+  ready(() => {
+    document.querySelectorAll('#work-browser .mc-stat-tile').forEach((tile) => {
+      const holder = tile.querySelector('.mc-stat-bars');
+      const preview = tile.closest('[data-work-preview-image]');
+      if (!holder || !preview) return;
+      const type = CHART[preview.dataset.workPreviewImage] || 'columns';
+      const values = [...holder.querySelectorAll('i')].map((i) => parseFloat(i.style.getPropertyValue('--h')) || 0);
+      const pct = parseFloat((tile.querySelector('strong')?.textContent || '').replace(/[^\d.]/g, '')) || 0;
+      holder.textContent = '';
+      holder.classList.add('mc-chart', 'mc-chart--' + type);
+      const svg = el('svg', { 'aria-hidden': 'true' }, holder);
+      let lastKey = '';
+      const draw = () => {
+        const r = holder.getBoundingClientRect();
+        const W = Math.round(r.width), H = Math.round(r.height);
+        if (W < 20 || H < 20) return;
+        const key = W + 'x' + H;
+        if (key === lastKey) return;
+        lastKey = key;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.textContent = '';
+        DRAW[type](svg, W, H, values, pct);
+      };
+      new ResizeObserver(draw).observe(holder);
+      new MutationObserver(() => {
+        if (!preview.classList.contains('is-active')) return;
+        draw();
+        // replay the build-in each time the client is shown
+        holder.classList.remove('is-playing'); void holder.offsetWidth; holder.classList.add('is-playing');
+      }).observe(preview, { attributes: true, attributeFilter: ['class'] });
+      if (preview.classList.contains('is-active')) holder.classList.add('is-playing');
+    });
+  });
+
+  /* ------------------------------------------------------------------ 3. hole shading (black + sky mode) */
+  ready(() => {
+    const svg = el('svg', { class: 'mc-hole-shade', 'aria-hidden': 'true' });
+    const defs = el('defs', {}, svg);
+    const g = el('radialGradient', { id: 'mc-hole-in', cx: '.5', cy: '.5', r: '.5' }, defs);
+    el('stop', { offset: '.62', 'stop-color': '#000', 'stop-opacity': '0' }, g);
+    el('stop', { offset: '.9', 'stop-color': '#000', 'stop-opacity': '.22' }, g);
+    el('stop', { offset: '1', 'stop-color': '#000', 'stop-opacity': '.55' }, g);
+    // Horizontal motion blur for the sky seen through the holes (painterly, like a long exposure).
+    const f = el('filter', { id: 'mc-motion-sky', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
+    el('feGaussianBlur', { stdDeviation: '34 5' }, f);
+    const layer = el('g', {}, svg);
+    document.body.appendChild(svg);
+    const pool = [];
+    window.MCHoleShade = (groups) => {
+      let n = 0;
+      const vh = innerHeight;
+      for (const grp of groups) {
+        const r = grp.el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        for (const s of grp.spots) {
+          if (s.cur < 6) continue;
+          const x = r.left + s.x, y = r.top + s.y;
+          if (y + s.cur < 0 || y - s.cur > vh) continue;
+          let c = pool[n];
+          if (!c) { c = el('circle', { fill: 'url(#mc-hole-in)' }, layer); pool.push(c); }
+          c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', s.cur.toFixed(1));
+          c.style.display = '';
+          n++;
+        }
+      }
+      for (let i = n; i < pool.length; i++) pool[i].style.display = 'none';
+    };
+  });
+
+  /* ------------------------------------------------------------------ 4. Venn labels stay on their own sides */
+  ready(() => {
+    const st = document.querySelector('#clarity .clarity-fluid-stage');
+    const F = st && st.querySelector('.clarity-orbit-find'), D = st && st.querySelector('.clarity-orbit-do');
+    if (!F || !D) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'mc-venn-labels'; wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = `<div class="mc-venn-label is-find">${F.querySelector('.clarity-orbit-copy').innerHTML}</div><div class="mc-venn-label is-do">${D.querySelector('.clarity-orbit-copy').innerHTML}</div>`;
+    st.appendChild(wrap);
+    // Each label rides with its circle: centred a little outward from the circle's centre so the
+    // two words stay on their own sides even when the circles overlap.
+    const ca = st.querySelector('.mc-venn-fill-a'), cb = st.querySelector('.mc-venn-fill-b');
+    const [lf, ld] = wrap.children;
+    // keep the original three-line stack: FINDING / WHAT / MATTERS
+    wrap.querySelectorAll('strong').forEach((t) => {
+      const w = t.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim().toLowerCase();
+      t.textContent = w.charAt(0).toUpperCase() + w.slice(1);
+    });
+    // two glass discs built from the site's own material (frosted glass over the sky)
+    const discA = document.createElement('div'), discB = document.createElement('div');
+    discA.className = 'mc-glass-disc is-a'; discB.className = 'mc-glass-disc is-b';
+    discA.setAttribute('aria-hidden', 'true'); discB.setAttribute('aria-hidden', 'true');
+    st.insertBefore(discB, st.firstChild); st.insertBefore(discA, st.firstChild);
+    // the overlap is its own shape: brighter glass with both edges lit, so a third form appears in the middle
+    const lensG = document.createElement('div');
+    lensG.className = 'mc-glass-lens'; lensG.setAttribute('aria-hidden', 'true');
+    const lensSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    lensSvg.setAttribute('class', 'mc-glass-lens-edge'); lensSvg.setAttribute('aria-hidden', 'true');
+    const lensPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    lensSvg.appendChild(lensPath);
+    discB.after(lensG); lensG.after(lensSvg);
+    let raf = 0, live = false;
+    const tick = () => {
+      raf = 0;
+      const ax = +ca.getAttribute('cx'), ay = +ca.getAttribute('cy'), ar = +ca.getAttribute('r');
+      const bx = +cb.getAttribute('cx'), by = +cb.getAttribute('cy'), br = +cb.getAttribute('r');
+      if (ar > 0) {
+        const place = (el, x, y, r) => { el.style.width = el.style.height = (2 * r).toFixed(1) + 'px'; el.style.transform = `translate(${(x - r).toFixed(1)}px, ${(y - r).toFixed(1)}px)`; };
+        place(discA, ax, ay, ar); place(discB, bx, by, br);
+        const dd = Math.hypot(bx - ax, by - ay);
+        if (dd < ar + br && dd > 0) {
+          const mx = (ax + bx) / 2, my = (ay + by) / 2, h = Math.sqrt(Math.max(0, ar * ar - (dd / 2) * (dd / 2)));
+          const ux = (bx - ax) / dd, uy = (by - ay) / dd;
+          const tx = mx - uy * h, ty = my + ux * h, qx = mx + uy * h, qy = my - ux * h;
+          const d = `M${tx.toFixed(1)} ${ty.toFixed(1)} A${ar.toFixed(1)} ${ar.toFixed(1)} 0 0 1 ${qx.toFixed(1)} ${qy.toFixed(1)} A${br.toFixed(1)} ${br.toFixed(1)} 0 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)}Z`;
+          lensG.style.clipPath = lensG.style.webkitClipPath = `path("${d}")`;
+          lensPath.setAttribute('d', d);
+          const k = Math.min(1, Math.max(0, (ar + br - dd) / (ar * 0.6)));
+          lensG.style.opacity = lensSvg.style.opacity = k.toFixed(3);
+        } else { lensG.style.opacity = lensSvg.style.opacity = '0'; }
+        const W = st.clientWidth, m = Math.max(24, W * 0.1), wf = lf.offsetWidth / 2, wd = ld.offsetWidth / 2;
+        const xf = Math.min(Math.max(ax - ar * 0.36, m + wf), W / 2 - wf - 110);
+        const xd = Math.max(Math.min(bx + br * 0.36, W - m - wd), W / 2 + wd + 110);
+        lf.style.transform = `translate(${xf.toFixed(1)}px, ${ay.toFixed(1)}px) translate(-50%, -50%)`;
+        ld.style.transform = `translate(${xd.toFixed(1)}px, ${by.toFixed(1)}px) translate(-50%, -50%)`;
+        // fade the words out as the circles close in: full at 1.4 radii apart, gone by 0.7
+        const dist = Math.hypot(bx - ax, by - ay), k = Math.min(1, Math.max(0, (dist / ar - 0.7) / 0.7));
+        wrap.style.opacity = (k * k * (3 - 2 * k)).toFixed(3);
+        wrap.classList.add('is-ready');
+      }
+      if (live) raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver((es) => {
+      live = es[0].isIntersecting;
+      if (live && !raf) raf = requestAnimationFrame(tick);
+    }).observe(st);
+  });
+
+  /* ------------------------------------------------------------------ 5. popups */
+  // Proof points are real results from the case studies on this site. Each service is paired with a
+  // result from the work so the wheel always has a number beside it; swap pairings here as needed.
+  const PROOF = {
+    brand: [
+      ['164%', 'Increase in grower inquiries', 'Mosaic Biosciences'],
+      ['40%', 'Sales growth over two years', 'First Editions®'],
+      ['45%', 'Growth in cross-brand sales under one master brand', 'Motivity'],
+      ['72%', 'More innovation briefs from food brands in year one', 'Golding'],
+      ['238%', 'Lift in brand consideration', 'Family Dollar'],
+      ['52%', 'Increase in social engagement', 'Endless Summer'],
+      ['61%', 'More admissions inquiries in six months', 'Rosecrance'],
+      ['27%', 'Increase in first-year applications', 'Saint Mary’s University'],
+      ['56%', 'More taproom visits in one season', 'Utepils'],
+    ],
+    media: [
+      ['164%', 'Increase in grower inquiries', 'Mosaic Biosciences'],
+      ['79%', 'Drop in cost per lead', 'Confidential healthcare client'],
+      ['198%', 'Increase in clicks on social and digital', 'Zebco'],
+      ['133%', 'Increase in qualified leads', 'Zinpro'],
+      ['480%', 'Lift in conversion rate', 'Mosaic MicroEssentials®'],
+      ['41%', 'Increase in requests for quote', 'PAR Systems'],
+      ['61%', 'More admissions inquiries in six months', 'Rosecrance'],
+      ['300%', 'Increase in website conversions YoY', 'Bethel University'],
+      ['133%', 'Increase in qualified leads', 'Zinpro'],
+      ['198%', 'Increase in clicks on social and digital', 'Zebco'],
+    ],
+    tech: [
+      ['300%', 'Increase in website conversions YoY', 'Bethel University'],
+      ['480%', 'Lift in conversion rate', 'Mosaic MicroEssentials®'],
+      ['79%', 'Drop in cost per lead', 'Confidential healthcare client'],
+      ['184%', 'Lift in online sales', 'BOKSER Home'],
+      ['300%', 'Increase in website conversions YoY', 'Bethel University'],
+      ['184%', 'Lift in online sales', 'BOKSER Home'],
+      ['133%', 'Increase in qualified leads', 'Zinpro'],
+      ['41%', 'Increase in requests for quote', 'PAR Systems'],
+      ['27%', 'Increase in first-year applications', 'Saint Mary’s University'],
+      ['300%', 'Increase in website conversions YoY', 'Bethel University'],
+    ],
+  };
+  const ALL_PROOF = [...PROOF.brand, ...PROOF.media, ...PROOF.tech];
+
+  // A cylinder of words: the centred item is lit, the rest tilt away and blur.
+  // items: [{label, big, title, body, foot}]
+  const wheel = (items, opts = {}) => {
+    const box = document.createElement('div');
+    box.className = 'mc-wheel' + (opts.className ? ' ' + opts.className : '');
+    box.innerHTML = `<div class="mc-wheel-drum" tabindex="0" role="listbox" aria-label="${opts.label || 'List'}"><div class="mc-wheel-track"></div><span class="mc-wheel-pointer" aria-hidden="true">→</span></div>
+      <div class="mc-wheel-detail" aria-live="polite"><span class="mc-wheel-count"></span><strong class="mc-wheel-big"></strong><span class="mc-wheel-title"></span><p class="mc-wheel-body"></p><span class="mc-wheel-foot"></span><div class="mc-wheel-meter" aria-hidden="true"><i></i></div></div>`;
+    const drum = box.querySelector('.mc-wheel-drum'), track = box.querySelector('.mc-wheel-track');
+    const rows = items.map((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'mc-wheel-item'; b.setAttribute('role', 'option'); b.textContent = it.label;
+      b.addEventListener('click', () => { stop(); go(i); });
+      track.appendChild(b);
+      return b;
+    });
+    const d = (s) => box.querySelector(s);
+    let pos = 0, target = 0, raf = 0, timer = 0, acc = 0;
+    const render = () => {
+      const step = 360 / Math.max(14, items.length * 1.6), R = drum.clientHeight * 0.42;
+      rows.forEach((b, i) => {
+        const delta = i - pos, ang = delta * step, abs = Math.abs(ang);
+        const vis = abs < 88;
+        b.style.transform = `translateY(-50%) translateZ(${-R}px) rotateX(${-ang}deg) translateZ(${R}px)`;
+        b.style.opacity = vis ? String(Math.max(0, 1 - abs / 80) ** 1.2) : '0';
+        b.style.filter = `blur(${Math.min(6, abs / 12).toFixed(2)}px)`;
+        b.style.visibility = vis ? 'visible' : 'hidden';
+        b.classList.toggle('is-on', Math.round(pos) === i);
+        b.setAttribute('aria-selected', String(Math.round(pos) === i));
+      });
+      drum.style.setProperty('--r', R + 'px');
+    };
+    const show = (i) => {
+      const it = items[i];
+      d('.mc-wheel-count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      d('.mc-wheel-big').textContent = it.big || '';
+      d('.mc-wheel-title').textContent = it.title || '';
+      d('.mc-wheel-body').textContent = it.body || '';
+      d('.mc-wheel-foot').textContent = it.foot || '';
+      const detail = d('.mc-wheel-detail');
+      detail.classList.remove('is-in'); void detail.offsetWidth; detail.classList.add('is-in');
+      const n = parseFloat(it.big) || 0;
+      detail.style.setProperty('--m', String(Math.min(1, n / 500 + 0.08)));
+      box.classList.toggle('has-big', !!it.big);
+    };
+    let shown = -1;
+    const anim = () => {
+      raf = 0;
+      pos += (target - pos) * (reduce ? 1 : 0.16);
+      if (Math.abs(target - pos) < 0.002) pos = target;
+      render();
+      const r = Math.round(pos);
+      if (r !== shown) { shown = r; show(r); }
+      if (pos !== target) raf = requestAnimationFrame(anim);
+    };
+    const go = (i) => { target = (i + items.length) % items.length; if (!raf) raf = requestAnimationFrame(anim); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const play = () => { stop(); if (!reduce) timer = setInterval(() => go(Math.round(target) + 1), opts.interval || 2600); };
+    // Scroll on the drum turns it; at either end the page scrolls on as normal.
+    drum.addEventListener('wheel', (e) => {
+      const dir = Math.sign(e.deltaY);
+      const t = Math.round(target);
+      if ((dir > 0 && t >= items.length - 1) || (dir < 0 && t <= 0)) return;
+      e.preventDefault(); stop();
+      acc += e.deltaY;
+      if (Math.abs(acc) > 40) { go(t + Math.sign(acc)); acc = 0; }
+    }, { passive: false });
+    drum.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); stop(); go(Math.round(target) + 1); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(Math.round(target) - 1); }
+    });
+    let touchY = null;
+    drum.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; stop(); }, { passive: true });
+    drum.addEventListener('touchmove', (e) => {
+      if (touchY == null) return;
+      const dy = touchY - e.touches[0].clientY;
+      if (Math.abs(dy) > 34) { go(Math.round(target) + Math.sign(dy)); touchY = e.touches[0].clientY; }
+    }, { passive: true });
+    box.addEventListener('pointerenter', stop);
+    box.addEventListener('pointerleave', () => { if (box.closest('dialog[open]')) play(); });
+    new ResizeObserver(render).observe(drum);
+    box._start = () => { render(); if (shown < 0) { shown = 0; show(0); } play(); };
+    box._stop = stop;
+    return box;
+  };
+
+  // Rising curve with the three modes on it (How we work).
+  const curve = (modes) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'mc-curve';
+    const W = 900, H = 300;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, wrap);
+    for (let i = 1; i < 6; i++) el('line', { x1: (W / 6) * i, x2: (W / 6) * i, y1: 0, y2: H, class: 'hair' }, svg);
+    const d = 'M0,262 C160,258 240,236 330,180 C420,124 470,70 600,62 C700,56 760,96 900,170';
+    el('path', { d: d + ' L900,300 L0,300 Z', class: 'area' }, svg);
+    el('path', { d, class: 'line', pathLength: 1 }, svg);
+    const at = [[300, 198], [600, 62], [860, 150]];
+    const labels = document.createElement('div');
+    labels.className = 'mc-curve-labels';
+    modes.forEach((m, i) => {
+      const [x, y] = at[i];
+      el('circle', { cx: x, cy: y, r: 9, fill: m.c, class: 'pt' }, svg);
+      const lab = document.createElement('div');
+      lab.className = 'mc-curve-label';
+      lab.style.left = (x / W * 100) + '%'; lab.style.top = (y / H * 100) + '%';
+      lab.style.setProperty('--c', m.c);
+      lab.innerHTML = `<b>${m.t}</b><span>${m.p}</span>`;
+      labels.appendChild(lab);
+    });
+    wrap.appendChild(labels);
+    return wrap;
+  };
+
+  // Petal chart: one wedge per result, sized by its number.
+  const petalChart = (stats) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'mc-petal-chart';
+    const S = 420, c = S / 2, R = 196, r0 = 52, n = stats.length;
+    const svg = el('svg', { viewBox: `0 0 ${S} ${S}`, 'aria-hidden': 'true' }, wrap);
+    const mx = Math.max(...stats.map((s) => s.n));
+    stats.forEach((s, i) => {
+      const a0 = -Math.PI / 2 + (i / n) * Math.PI * 2 + 0.035, a1 = a0 + (Math.PI * 2) / n - 0.07;
+      const r = r0 + (R - r0) * Math.sqrt(s.n / mx);
+      const wedge = (rr) => `M${c + r0 * Math.cos(a0)},${c + r0 * Math.sin(a0)} L${c + rr * Math.cos(a0)},${c + rr * Math.sin(a0)} A${rr},${rr} 0 0 1 ${c + rr * Math.cos(a1)},${c + rr * Math.sin(a1)} L${c + r0 * Math.cos(a1)},${c + r0 * Math.sin(a1)} Z`;
+      el('path', { d: wedge(R), class: 'bg' }, svg);
+      el('path', { d: wedge(r), class: 'fg', style: `--i:${i}` }, svg);
+      const am = (a0 + a1) / 2, lr = Math.max(r0 + 48, r - 44);
+      const t = el('text', { x: c + lr * Math.cos(am), y: c + lr * Math.sin(am), class: 'num' }, svg);
+      t.textContent = s.big;
+      const t2 = el('text', { x: c + lr * Math.cos(am), y: c + lr * Math.sin(am) + 17, class: 'lab' }, svg);
+      t2.textContent = s.short;
+    });
+    return wrap;
+  };
+
+  ready(() => {
+    const panels = [...document.querySelectorAll('dialog.mc-content-panel[data-mcp]')];
+    if (!panels.length) return;
+    const text = (n, s) => (n.querySelector(s)?.textContent || '').trim();
+
+    panels.forEach((p) => {
+      const body = p.querySelector('.mcp-body');
+      if (body && !body.querySelector('.mc-pop-grid')) {
+        const grid = document.createElement('div');
+        grid.className = 'mc-pop-grid'; grid.setAttribute('aria-hidden', 'true');
+        grid.innerHTML = '<i></i>'.repeat(12);
+        body.prepend(grid);
+      }
+    });
+
+    // Capabilities: each tab's service list becomes a wheel with a proof stat.
+    const caps = document.getElementById('mc-panel-capabilities');
+    caps?.querySelectorAll('.mcp-tabpanel').forEach((tp) => {
+      const key = tp.dataset.tab;
+      const list = tp.querySelector('.mcp-list');
+      if (!list || !PROOF[key]) return;
+      const items = [...list.querySelectorAll('li')].map((li, i) => {
+        const pr = PROOF[key][i % PROOF[key].length];
+        return { label: li.textContent.trim(), big: pr[0], title: pr[1], foot: 'From the work: ' + pr[2] };
+      });
+      const card = list.closest('.mcp-card');
+      const w = wheel(items, { label: text(card, '.mcp-eyebrow') || 'Services', className: 'is-services' });
+      const head = document.createElement('span');
+      head.className = 'mcp-eyebrow mc-wheel-eyebrow';
+      head.textContent = `${text(card, '.mcp-eyebrow')} · ${items.length}`;
+      card.replaceWith(w);
+      w.prepend(head);
+    });
+
+    // Capability deep dives: every service across the three phases in one wheel.
+    const DEEP = { 'mc-panel-cap-brand': PROOF.brand, 'mc-panel-cap-demand': PROOF.media, 'mc-panel-cap-tech': PROOF.tech };
+    document.querySelectorAll('dialog.mc-capability-deep-dive').forEach((p) => {
+      const proof = DEEP[p.id] || ALL_PROOF;
+      const phases = [...p.querySelectorAll('.mcp-phase')];
+      const items = [];
+      phases.forEach((ph, pi) => {
+        const t = text(ph, 'h4');
+        ph.querySelectorAll('li').forEach((li) => {
+          const pr = proof[items.length % proof.length];
+          items.push({ label: li.textContent.trim(), big: pr[0], title: pr[1], body: `Phase ${String(pi + 1).padStart(2, '0')}: ${t}`, foot: 'From the work: ' + pr[2] });
+        });
+      });
+      if (!items.length) return;
+      const sec = document.createElement('section');
+      sec.className = 'mcp-block mc-wheel-block';
+      sec.innerHTML = `<div class="mcp-block-head"><span class="mcp-eyebrow">${items.length} services · scroll to explore</span><h3 class="mcp-h3">Everything we do.</h3></div>`;
+      sec.appendChild(wheel(items, { label: 'Services', className: 'is-services' }));
+      const phaseBlock = p.querySelector('.mcp-phases')?.closest('.mcp-block');
+      (phaseBlock || p.querySelector('.mcp-cta'))?.before(sec);
+    });
+
+    // About + Careers: values as a wheel.
+    ['mc-panel-about', 'mc-panel-careers'].forEach((id) => {
+      const p = document.getElementById(id);
+      const vals = p?.querySelector('.mcp-values');
+      if (!vals) return;
+      const items = [...vals.querySelectorAll('.mcp-value')].map((v) => ({ label: text(v, 'h4'), big: text(v, '.mcp-num'), title: text(v, 'h4'), body: text(v, 'p') }));
+      const w = wheel(items, { label: 'Our values', className: 'is-values', interval: 3200 });
+      vals.replaceWith(w);
+    });
+
+    // Start and stop wheels with their popup.
+    panels.forEach((p) => {
+      const ws = () => [...p.querySelectorAll('.mc-wheel')];
+      const on = () => requestAnimationFrame(() => ws().forEach((w) => w._start && w._start()));
+      new MutationObserver(() => (p.open ? on() : ws().forEach((w) => w._stop && w._stop()))).observe(p, { attributes: true, attributeFilter: ['open'] });
+      if (p.open) on();
+    });
+    // Tab changes inside Capabilities: start the newly shown wheel.
+    caps?.addEventListener('click', (e) => { if (e.target.closest('[data-tab-btn]')) requestAnimationFrame(() => caps.querySelectorAll('.mcp-tabpanel.is-active .mc-wheel').forEach((w) => w._start())); });
+  });
+})();

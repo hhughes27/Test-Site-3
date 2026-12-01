@@ -110,12 +110,14 @@
 //   night - the same, on the blurred night sky
 (() => {
   const root = document.documentElement;
-  const KEY = 'mc-mode';
-  const MODES = ['dark', 'black', 'day', 'night'];
-  const read = () => { try { const m = localStorage.getItem(KEY); return MODES.includes(m) ? m : (m === 'sky' ? 'day' : 'dark'); } catch (_) { return 'dark'; } };
+  const KEY = 'mc-mode-v44';
+  const MODES = ['day', 'dark', 'black', 'night'];
+  // v44: the sky is the default; solid black is the 'safe mode' option. Older saved choices are
+  // re-read under a new key so everyone lands on the sky once.
+  const read = () => { try { const m = localStorage.getItem(KEY); return MODES.includes(m) ? m : 'day'; } catch (_) { return 'day'; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
   const SRC = { day: 'assets/video/clarity-loop.mp4', night: 'assets/video/night-loop.mp4' };
-  let sw = null, mode = 'dark';
+  let sw = null, mode = 'day';
   const setVideos = (src) => {
     document.querySelectorAll('.mc-sky-frame video, .mc-sky-top video').forEach((v) => {
       if (v.getAttribute('src') === src) return;
@@ -243,6 +245,7 @@
           setClip(g,g.spots);
         }
       }
+      if(window.MCHoleShade) window.MCHoleShade(mode==='black'?groups:[]);
       if(sticky && mom){
         const r=mom.getBoundingClientRect();
         if(r.bottom > 0 && r.top < vh){
@@ -298,7 +301,7 @@
     day: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
     night: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>',
   };
-  const LABEL = { dark: 'Dark mode', black: 'Black mode with sky reveals', day: 'Day sky mode', night: 'Night sky mode' };
+  const LABEL = { day: 'Sky (default)', dark: 'Safe mode: solid black', black: 'Black with sky openings', night: 'Night sky' };
   const start = () => {
     const globe = document.querySelector('.globe-menu-toggle');
     if (!globe) return;

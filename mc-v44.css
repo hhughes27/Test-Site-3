@@ -1,0 +1,321 @@
+/* Modern Climate V44 — loaded last. */
+
+/* =========================================================== 1. Growth: blown-out stats */
+html body #growth .growth-inner{max-width:none!important}
+html body #growth ul.growth-stats.mc-big-stats{
+  display:block!important;grid-template-columns:none!important;margin:clamp(40px,5vw,80px) 0 clamp(48px,5vw,72px)!important;
+  border-top:1px solid rgba(244,243,239,.22)!important;
+  margin-right:calc(-1 * var(--mc-col,0px) + clamp(20px,4vw,64px))!important;
+}
+html body #growth .mc-big-stats li.mc-big-stat{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(14rem,22rem);column-gap:clamp(24px,4vw,72px);align-items:start;
+  margin:0!important;padding:clamp(20px,2.2vw,34px) 0 clamp(26px,3vw,46px)!important;border:0!important;
+  border-bottom:1px solid rgba(244,243,239,.22)!important;
+}
+html body #growth .mc-big-stat-figure{min-width:0}
+html body #growth .mc-big-stats .mc-big-stat strong{
+  display:block!important;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important;
+  font-size:clamp(56px,6.4vw,104px)!important;line-height:.9!important;letter-spacing:-.05em!important;
+  font-variant-numeric:tabular-nums;color:var(--mc-paper,#f4f3ef)!important;margin:0 0 .04em -.05em;white-space:nowrap;
+}
+html body #growth .mc-big-stat-figure em{
+  display:block;font:500 clamp(20px,1.9vw,30px)/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;
+  letter-spacing:-.02em;color:var(--mc-paper,#f4f3ef);margin-top:10px;white-space:nowrap;
+}
+html body #growth .mc-big-stat-note{padding-top:clamp(10px,1.4vw,22px)}
+html body #growth .mc-big-stat-note p{margin:0!important;font:400 clamp(17px,1.45vw,22px)/1.22 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.01em!important;color:var(--mc-paper,#f4f3ef)!important;max-width:20ch}
+html body #growth .mc-big-stat-note span{display:block;margin-top:14px;font:500 11px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,243,239,.6)}
+/* each row slides up as it enters */
+html body #growth .mc-big-stat{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+html body #growth .mc-big-stat.is-seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html body #growth .mc-big-stat{opacity:1;transform:none}}
+@media (max-width:760px){
+  html body #growth .mc-big-stats li.mc-big-stat{grid-template-columns:1fr}
+  html body #growth .mc-big-stats .mc-big-stat strong{font-size:clamp(52px,16vw,96px)!important}
+  html body #growth .mc-big-stat-figure em{font-size:20px;white-space:normal}
+}
+
+/* =========================================================== 2. Work list: the hovered client turns white */
+html body #work-browser.work-browser .work-list-rows .work-list-row{
+  position:relative;padding-left:.9rem!important;padding-right:.9rem!important;
+  transition:background-color .22s ease,color .22s ease,box-shadow .3s ease,border-color .22s ease!important;
+}
+html body #work-browser.work-browser .work-list-rows .work-list-row.is-current,
+html body #work-browser.work-browser .work-list-rows .work-list-row:focus-visible{
+  background:#f4f3ef!important;color:#080808!important;border-color:#f4f3ef!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:2;
+}
+html body #work-browser.work-browser .work-list-row.is-current :is(strong,strong *),
+html body #work-browser.work-browser .work-list-row:focus-visible :is(strong,strong *){color:#080808!important;-webkit-text-fill-color:#080808!important}
+html body #work-browser.work-browser .work-list-row.is-current :is(span,small),
+html body #work-browser.work-browser .work-list-row:focus-visible :is(span,small){color:rgba(8,8,8,.62)!important}
+html body #work-browser.work-browser .work-list-row:is(.is-current,:hover){padding-left:.9rem!important;padding-right:.9rem!important}
+
+/* =========================================================== 3. Bento charts */
+#work-browser .mc-stat-bars.mc-chart{display:block!important;position:relative;border:0!important;width:100%;min-height:60px;overflow:visible}
+#work-browser .mc-chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#work-browser .mc-chart .mk{fill:currentColor;stroke:none}
+#work-browser .mc-chart .on{opacity:.46}
+#work-browser .mc-chart .off{opacity:.14}
+#work-browser .mc-chart .hot{opacity:1}
+#work-browser .mc-chart .hair{stroke:currentColor;stroke-width:1;opacity:.18}
+#work-browser .mc-chart .hair.dash{stroke-dasharray:3 4;opacity:.5}
+#work-browser .mc-chart .track{fill:none;stroke:currentColor;stroke-width:2;opacity:.16}
+#work-browser .mc-chart .stroke{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#work-browser .mc-chart .stroke-thin{fill:none;stroke:currentColor;stroke-width:2.5;opacity:.9}
+#work-browser .mc-chart .area{opacity:.16}
+#work-browser .mc-chart .area.strong{opacity:.3}
+#work-browser .mc-chart .halo{opacity:.25}
+#work-browser .mc-chart .tick{stroke:currentColor;stroke-width:1.5;opacity:.2}
+#work-browser .mc-chart .tick.on{opacity:.9}
+#work-browser .mc-chart .fillsoft{opacity:.1}
+#work-browser .mc-chart .seg{fill:none;stroke:currentColor;stroke-linecap:butt}
+#work-browser .mc-chart .petal-bg,#work-browser .mc-chart .pill-bg{fill:currentColor;opacity:.1}
+#work-browser .mc-chart .petal.on{opacity:.55}
+#work-browser .mc-chart .stem{stroke:currentColor;stroke-width:1.5;opacity:.5}
+#work-browser .mc-chart .hatch{fill:currentColor}
+#work-browser .mc-chart .hatchbox{stroke:currentColor;stroke-width:1.5}
+/* round charts keep the centre of the box */
+#work-browser .mc-chart--ring,#work-browser .mc-chart--petals{align-self:stretch!important}
+/* build-in each time a client is shown */
+#work-browser .mc-chart.is-playing .grow{transform-box:fill-box;transform-origin:50% 100%;animation:mcGrow .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+#work-browser .mc-chart.is-playing .growx{transform-box:fill-box;transform-origin:0 50%;animation:mcGrowX .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+#work-browser .mc-chart.is-playing .pop,#work-browser .mc-chart.is-playing .petal,#work-browser .mc-chart.is-playing .seg{transform-box:fill-box;transform-origin:50% 50%;animation:mcPop .6s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--i,0) * 22ms)}
+#work-browser .mc-chart.is-playing .petal{transform-origin:50% 100%;animation-delay:calc(var(--i,0) * 60ms)}
+#work-browser .mc-chart.is-playing .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mcDraw 1.2s cubic-bezier(.4,0,.2,1) .1s forwards}
+#work-browser .mc-chart.is-playing .area{animation:mcFade .9s ease .35s both}
+@keyframes mcGrow{from{transform:scaleY(0)}}
+@keyframes mcGrowX{from{transform:scaleX(0)}}
+@keyframes mcPop{from{transform:scale(0);opacity:0}}
+@keyframes mcDraw{to{stroke-dashoffset:0}}
+@keyframes mcFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#work-browser .mc-chart *{animation:none!important;stroke-dashoffset:0!important}}
+/* tall boxes: give the chart more of the height */
+@container (max-aspect-ratio: 4/5){#work-browser .mc-stat-bars.mc-chart{max-height:34cqh!important;min-height:22cqh}}
+
+/* =========================================================== 5. Black + sky openings: painted sky, shaded cut-outs */
+.mc-hole-shade{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4;overflow:visible}
+.mc-hole-shade g{visibility:hidden}
+html.mc-holes-mode .mc-hole-shade g{visibility:visible}
+html.mc-holes-mode .mc-sky-frame video{filter:url(#mc-motion-sky) saturate(1.55) contrast(1.08) brightness(1.02)!important;transform:scale(1.18)!important}
+html.mc-holes-mode .mc-sky-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* =========================================================== 5. Black + sky openings: painted sky, shaded cut-outs */
+.mc-hole-shade{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4;overflow:visible}
+.mc-hole-shade g{visibility:hidden}
+html.mc-holes-mode .mc-hole-shade g{visibility:visible}
+html.mc-holes-mode .mc-sky-frame video{filter:url(#mc-motion-sky) saturate(1.55) contrast(1.08) brightness(1.02)!important;transform:scale(1.18)!important}
+html.mc-holes-mode .mc-sky-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* =========================================================== 7. Nav popups: blurred page behind, grid, glass */
+html body dialog.mc-content-panel[data-mcp][data-mcp]{
+  --glass:rgba(255,255,255,.09);--glass-line:rgba(255,255,255,.26);--gridline:rgba(255,255,255,.1);
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:hidden!important;
+}
+html body dialog.mc-content-panel[data-mcp][data-mcp]::backdrop{
+  background:rgba(14,52,150,.2)!important;
+  -webkit-backdrop-filter:blur(34px) saturate(1.35) brightness(.92)!important;backdrop-filter:blur(34px) saturate(1.35) brightness(.92)!important;
+}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp][data-mcp]::backdrop,
+html.mc-holes-mode body dialog.mc-content-panel[data-mcp][data-mcp]::backdrop{background:rgba(4,4,4,.62)!important;-webkit-backdrop-filter:blur(26px) saturate(.9)!important;backdrop-filter:blur(26px) saturate(.9)!important}
+html.mc-night-mode body dialog.mc-content-panel[data-mcp][data-mcp]::backdrop{background:rgba(4,10,30,.45)!important}
+html body dialog.mc-content-panel[data-mcp][data-mcp][open]{animation:mcPopIn .55s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes mcPopIn{from{opacity:0}to{opacity:1}}
+/* 12-column grid: lines are drawn on the content box, and every row below places its text on them. */
+html body dialog[data-mcp]{--in:clamp(12px,1.1vw,18px)}
+html body dialog[data-mcp] .mcp-body{position:relative}
+.mc-pop-grid{position:absolute;top:0;bottom:0;left:var(--pad);right:var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));pointer-events:none;z-index:0}
+.mc-pop-grid i{border-left:1px solid var(--gridline)}
+.mc-pop-grid i:last-child{border-right:1px solid var(--gridline)}
+html body dialog[data-mcp] .mcp-body>*:not(.mc-pop-grid){position:relative;z-index:1}
+html body dialog[data-mcp] :is(.mcp-hero,.mcp-top,.mcp-block,.mcp-tabpanel.is-active){
+  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:0!important;
+  margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:none!important}
+html body dialog[data-mcp] .mcp-block{border-top:1px solid var(--gridline)!important}
+html body dialog[data-mcp] :is(.mcp-hero,.mcp-top,.mcp-block)>*,
+html body dialog[data-mcp] .mcp-tabpanel.is-active>*{padding-left:var(--in)!important;padding-right:var(--in)!important;margin-left:0!important;margin-right:0!important;max-width:none!important;min-width:0}
+/* halves */
+html body dialog[data-mcp] .mcp-hero>.mcp-eyebrow{grid-column:1/-1!important;grid-row:auto!important}
+html body dialog[data-mcp] .mcp-hero>.mcp-title{grid-column:1/7!important;max-width:none!important}
+html body dialog[data-mcp] .mcp-hero>.mcp-hero-copy{grid-column:7/13!important;grid-row:auto!important}
+html body dialog[data-mcp] .mcp-top>:first-child{grid-column:1/7!important}
+html body dialog[data-mcp] .mcp-top>.mcp-top-copy{grid-column:7/13!important}
+html body dialog[data-mcp] .mcp-block>.mcp-block-head{grid-column:1/7!important}
+html body dialog[data-mcp] .mcp-block>.mcp-block-body{grid-column:7/13!important}
+html body dialog[data-mcp] .mcp-tabpanel.is-active>.mcp-tab-main{grid-column:1/7!important}
+html body dialog[data-mcp] .mcp-tabpanel.is-active>.mcp-tab-side{grid-column:7/13!important}
+html body dialog[data-mcp] .mcp-tabpanel.is-active>:only-child{grid-column:1/-1!important;padding:0!important}
+/* full-width rows: head on top, content across all 12 */
+html body dialog[data-mcp] .mcp-block:is(:has(.mcp-phases),:has(.mc-wheel),:has(.mcp-stats),:has(.mcp-modes))>:is(.mcp-block-head,.mcp-block-body){grid-column:1/-1!important}
+html body dialog[data-mcp] .mcp-block:is(:has(.mcp-phases),:has(.mc-wheel),:has(.mcp-stats),:has(.mcp-modes))>.mcp-block-body{padding:0!important}
+html body dialog[data-mcp] .mcp-block-body>:is(p,.mcp-link,a){margin-left:0}
+html body dialog[data-mcp] .mcp-block:has(.mcp-stats,.mcp-modes)>.mcp-block-body>p{padding:0 var(--in)!important;max-width:calc(50% - var(--in))!important}
+/* card rows sit cell-to-cell on the lines: thirds, quarters */
+html body dialog[data-mcp] :is(.mcp-phases,.mcp-grid3,.mcp-modes){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;grid-column:1/-1!important}
+html body dialog[data-mcp] .mcp-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+html body dialog[data-mcp] :is(.mcp-phase,.mcp-grid3>*,.mcp-mode,.mcp-stat){margin:0!important;border-radius:0!important;padding:var(--in)!important}
+html body dialog[data-mcp] .mcp-stat{border-top:1px solid var(--gridline)!important}
+/* glass bands span the grid edge to edge so their borders are grid lines */
+html body dialog[data-mcp] .mcp-block.is-light{padding-left:0!important;padding-right:0!important;border-radius:0!important;margin:0!important;border-left:0!important;border-right:0!important}
+html body dialog[data-mcp] .mc-wheel-block>.mc-wheel,html body dialog[data-mcp] .mcp-block-body>.mc-wheel{grid-column:1/-1;margin:0!important;padding:0!important;border-radius:0!important;border-left:0!important;border-right:0!important;column-gap:0!important}
+html body dialog[data-mcp] .mcp-block .mc-wheel{grid-template-columns:1fr 1fr!important}
+html body dialog[data-mcp] .mcp-block .mc-wheel-drum{margin-left:var(--in)}
+html body dialog[data-mcp] .mcp-block .mc-wheel-detail{border-radius:0;border-top:0;border-bottom:0;border-right:0}
+html body dialog[data-mcp] .mcp-tab-side .mc-wheel{padding:var(--in)!important}
+html body dialog[data-mcp] .mcp-tabwrap>.mcp-tabs{margin-left:var(--in)!important}
+html body dialog[data-mcp] .mcp-cta{margin-left:0!important;margin-right:0!important;border-radius:0!important;padding-left:var(--in)!important;padding-right:var(--in)!important}
+@media (max-width:900px){
+  html body dialog[data-mcp] :is(.mcp-hero,.mcp-top,.mcp-block,.mcp-tabpanel.is-active)>*{grid-column:1/-1!important}
+  html body dialog[data-mcp] :is(.mcp-phases,.mcp-grid3,.mcp-modes,.mcp-stats){grid-template-columns:1fr 1fr!important}
+  html body dialog[data-mcp] .mcp-block .mc-wheel{grid-template-columns:1fr!important}
+}
+html body dialog.mc-content-panel[data-mcp][data-mcp] .mc-content-shell{position:relative;z-index:1;background:transparent!important}
+html body dialog.mc-content-panel[data-mcp][data-mcp] .mc-content-panel-head{background:rgba(12,16,30,.5)!important;border-bottom:1px solid var(--gridline)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3)!important;backdrop-filter:blur(22px) saturate(1.3)!important}
+html body dialog[data-mcp] .mcp-tabs{top:calc(var(--mc-head-h,90px) + 10px)!important;background:rgba(10,12,20,.55)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html body dialog.mc-content-panel[data-mcp][data-mcp] .mcp-body{max-width:1500px;margin:0 auto}
+/* glass blocks */
+html body dialog[data-mcp] :is(.mcp-block.is-light,.mcp-card,.mcp-phase,.mcp-faq,.mcp-chips>div,.mcp-value){
+  background:var(--glass)!important;border:1px solid var(--glass-line)!important;border-radius:14px!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+html body dialog[data-mcp] :is(.mcp-card,.mcp-phase,.mcp-block.is-light) *{color:inherit}
+html body dialog[data-mcp] :is(.mcp-card,.mcp-phase) .mcp-eyebrow,html body dialog[data-mcp] .mcp-eyebrow.is-dark{color:rgba(255,255,255,.7)!important}
+html body dialog[data-mcp] .mcp-card.is-ink{background:rgba(5,10,30,.34)!important}
+html body dialog[data-mcp] .mcp-phase{position:relative;overflow:hidden}
+html body dialog[data-mcp] .mcp-phase::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 0 50%/100% 1px no-repeat}
+html body dialog[data-mcp] .mcp-phase>*{position:relative;z-index:1}
+html body dialog.mc-capability-deep-dive .mcp-phase :is(ul,ol){display:none!important}
+html body dialog[data-mcp] .mcp-lead,html body dialog[data-mcp] .mcp-block-body>p,html body dialog[data-mcp] .mcp-hero-copy p{color:rgba(255,255,255,.9)!important}
+html body dialog[data-mcp] .mcp-tabs{border-color:var(--glass-line)!important}
+
+/* ---------- scroll wheel ---------- */
+.mc-wheel{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center;
+  margin:clamp(20px,3vw,40px) 0;padding:clamp(18px,2.4vw,32px);border-radius:16px;color:#fff;
+  background:var(--glass,rgba(255,255,255,.09));border:1px solid var(--glass-line,rgba(255,255,255,.26));
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+.mc-wheel-eyebrow{grid-column:1/-1;margin-bottom:-6px}
+.mc-wheel-drum{position:relative;height:clamp(300px,42vh,440px);perspective:900px;outline:none;overflow:hidden;cursor:ns-resize;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.mc-wheel-drum:focus-visible{box-shadow:0 0 0 2px rgba(255,255,255,.5);border-radius:10px}
+.mc-wheel-track{position:absolute;inset:0;transform-style:preserve-3d}
+.mc-wheel-item{position:absolute;left:clamp(34px,3vw,46px);right:0;top:50%;padding:0;margin:0;border:0;background:none;text-align:left;cursor:pointer;
+  font:500 clamp(20px,2.2vw,34px)/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.035em;color:rgba(255,255,255,.55);
+  backface-visibility:hidden;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
+.mc-wheel-item.is-on{color:#fff}
+.mc-wheel-pointer{position:absolute;left:0;top:50%;transform:translateY(-50%);font:400 clamp(22px,2.2vw,32px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff}
+.mc-wheel-detail{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(18px,2vw,28px);border-radius:12px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);overflow:hidden}
+.mc-wheel-detail::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) 0 50%/100% 1px no-repeat}
+.mc-wheel-detail>*{position:relative}
+.mc-wheel-count{font:500 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.mc-wheel-big{font:500 clamp(40px,4.2vw,64px)/.9 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.065em;color:#fff;margin-left:-.04em}
+.mc-wheel-title{font:500 clamp(17px,1.5vw,22px)/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.015em;color:#fff;max-width:24ch}
+.mc-wheel-body{margin:0!important;font:400 clamp(14px,1.05vw,16px)/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:rgba(255,255,255,.82)!important;max-width:34ch}
+.mc-wheel-body:empty,.mc-wheel-title:empty,.mc-wheel-foot:empty{display:none}
+.mc-wheel-foot{margin-top:4px;font:500 10.5px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.mc-wheel-meter{height:6px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:6px}
+.mc-wheel-meter i{display:block;height:100%;width:calc(var(--m,.3) * 100%);background:#fff;border-radius:6px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.mc-wheel.is-values .mc-wheel-meter{display:none}
+.mc-wheel.is-values .mc-wheel-big{font-size:clamp(32px,3vw,48px)}
+.mc-wheel.is-values .mc-wheel-title{font-family:"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,46px);line-height:.92;letter-spacing:0}
+.mc-wheel-detail.is-in>*{animation:mcWheelIn .55s cubic-bezier(.16,1,.3,1) both}
+.mc-wheel-detail.is-in>*:nth-child(2){animation-delay:.04s}.mc-wheel-detail.is-in>*:nth-child(3){animation-delay:.08s}.mc-wheel-detail.is-in>*:nth-child(4){animation-delay:.12s}
+@keyframes mcWheelIn{from{opacity:0;transform:translateY(14px)}}
+/* capability tabs: the wheel replaces the side list, so give it room */
+html body dialog[data-mcp] .mcp-tab-side .mc-wheel{grid-template-columns:1fr;margin-top:0}
+html body dialog[data-mcp] .mcp-tab-side .mc-wheel-drum{height:clamp(240px,32vh,340px)}
+@media (max-width:900px){
+  .mc-wheel{grid-template-columns:1fr}
+}
+
+/* ---------- growth curve (How we work) ---------- */
+.mc-curve{position:relative;margin:clamp(22px,3vw,40px) 0 8px;height:clamp(220px,28vw,320px);border-radius:14px;overflow:visible;
+  background:var(--glass,rgba(255,255,255,.09));border:1px solid var(--glass-line,rgba(255,255,255,.26))}
+.mc-curve svg{position:absolute;inset:0;width:100%;height:100%}
+.mc-curve .hair{stroke:rgba(255,255,255,.14);stroke-width:1;vector-effect:non-scaling-stroke}
+.mc-curve .area{fill:rgba(255,255,255,.1)}
+.mc-curve .line{fill:none;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+dialog[open] .mc-curve .line{animation:mcDraw 1.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+.mc-curve .pt{stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke}
+.mc-curve-labels{position:absolute;inset:0;pointer-events:none}
+.mc-curve-label{position:absolute;transform:translate(-50%,calc(-100% - 22px));text-align:center;color:#fff;white-space:nowrap}
+.mc-curve-label b{display:block;font:400 clamp(22px,2.4vw,36px)/.9 "fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase}
+.mc-curve-label span{display:block;margin-top:6px;font:400 13px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;color:rgba(255,255,255,.8)}
+.mc-curve-label:last-child{transform:translate(-80%,calc(-100% - 22px))}
+
+/* ---------- petal chart beside the result list ---------- */
+.mc-stats-split{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(18px,2.4vw,32px)}
+.mc-petal-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.mc-petal-chart .bg{fill:rgba(255,255,255,.1)}
+.mc-petal-chart .fg{fill:rgba(255,255,255,.86);transform-box:fill-box;transform-origin:50% 50%}
+.mc-petal-chart .fg:nth-of-type(4n+1){fill:#fff}
+dialog[open] .mc-petal-chart .fg{animation:mcPop .7s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(.25s + var(--i,0) * 90ms)}
+.mc-petal-chart .num{font:600 24px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.04em;fill:#0b0b0a;text-anchor:middle}
+.mc-petal-chart .lab{font:500 9px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;fill:rgba(11,11,10,.7);text-anchor:middle}
+.mc-stats-split .mcp-stats{margin:0!important}
+@media (max-width:900px){.mc-stats-split{grid-template-columns:1fr}.mc-petal-chart{max-width:360px}}
+
+/* Bento charts, sizing: wide boxes give the right half to the chart; small boxes tuck it top-right. */
+@container (min-aspect-ratio: 7/5){
+  #work-browser .mc-stat-tile:has(.mc-chart) .mc-stat-in{
+    grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr auto!important;
+    grid-template-areas:"pill bars" "num bars" "copy bars"!important;
+  }
+  #work-browser .mc-stat-tile:has(.mc-chart) strong{font-size:min(19cqw,44cqh)!important;align-self:end}
+  #work-browser .mc-stat-bars.mc-chart{height:100%!important;max-height:none!important;align-self:stretch!important}
+}
+@container (max-height: 300px) and (max-aspect-ratio: 7/5){
+  #work-browser .mc-stat-tile .mc-stat-bars.mc-chart{display:block!important;min-height:0;max-height:none!important;height:100%}
+  #work-browser .mc-stat-tile:has(.mc-chart) .mc-stat-in{grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"pill" "bars" "num" "copy"!important;row-gap:8px}
+  #work-browser .mc-stat-tile:has(.mc-chart) strong{font-size:min(30cqw,26cqh)!important;align-self:end}
+}
+html body dialog[data-mcp] .mcp-tab-side .mc-wheel-item{font-size:clamp(17px,1.5vw,24px)}
+html body dialog[data-mcp] .mcp-block.mc-wheel-block{display:block!important}
+html body dialog[data-mcp] .mcp-block.mc-wheel-block .mcp-block-head{margin-bottom:8px}
+html body dialog[data-mcp] .mcp-block-body .mc-wheel{grid-column:1/-1}
+/* side cards sit on the grid lines; their text keeps the same inset */
+html body dialog[data-mcp] .mcp-tabpanel.is-active>.mcp-tab-side{padding-left:0!important;padding-right:0!important}
+html body dialog[data-mcp] .mcp-tab-side>*{border-radius:0!important;margin-left:0!important;margin-right:0!important}
+html body dialog[data-mcp] .mcp-tab-side .mcp-card{padding-left:var(--in)!important;padding-right:var(--in)!important}
+
+/* =========================================================== Venn: glass
+   The two circles are made of the site's own material: frosted glass over the sky, with a lit rim and a
+   soft highlight. Where they overlap the glass doubles up and brightens; Reveal clarity sits there.
+   No outlines, no colour, nothing darkens. */
+html body #clarity .clarity-fluid-stage{--venn-scale:1.85;--venn-spread:1.45;--venn-shift-y:70px;z-index:1!important}
+@media (max-width:760px){html body #clarity .clarity-fluid-stage{--venn-scale:1.5;--venn-spread:1.2;--venn-shift-y:40px}}
+html body #clarity .clarity-sticky{overflow:hidden}
+html body #clarity :is(.clarity-copy,.clarity-kicker){position:relative;z-index:8!important}
+html body #clarity :is(.mc-venn,.mc-venn-top,.mc-clarity-lens){opacity:0!important;visibility:hidden!important}
+html body #clarity .mc-glass-disc{position:absolute;left:0;top:0;width:0;height:0;border-radius:50%;pointer-events:none;z-index:1;will-change:transform;
+  -webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(1.1);backdrop-filter:blur(26px) saturate(1.5) brightness(1.1);
+  background:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 42%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.16) 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 30px 80px -40px rgba(255,255,255,.35),0 40px 90px -30px rgba(8,34,110,.28)}
+/* specular highlight, upper left, like light catching curved glass */
+html body #clarity .mc-glass-disc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 46% 30% at 30% 18%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%)}
+/* lit rim: bright at top-left and bottom-right, fading at the sides */
+html body #clarity .mc-glass-disc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+  background:conic-gradient(from 200deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 25%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.7) 55%,rgba(255,255,255,.12) 75%,rgba(255,255,255,.95));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html.mc-dark-mode body #clarity .mc-glass-disc,html.mc-holes-mode body #clarity .mc-glass-disc{
+  background:linear-gradient(150deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 45%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.08) 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 30px 80px -40px rgba(255,255,255,.18)}
+/* labels ride with their disc and fade as the two join */
+html body #clarity .clarity-orbit-copy{visibility:hidden!important}
+html body #clarity .mc-venn-labels{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0}
+html body #clarity .mc-venn-label{position:absolute;left:0;top:0;color:#fff;text-align:center;white-space:nowrap;will-change:transform;text-shadow:0 1px 18px rgba(8,34,110,.25)}
+html body #clarity .mc-venn-label span{display:none}
+html body #clarity .mc-venn-label strong{display:block;font:500 clamp(19px,1.75vw,27px)/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-transform:none}
+html body #clarity.is-clarity-open :is(.mc-venn-labels,.mc-glass-disc,.mc-glass-lens,.mc-glass-lens-edge){opacity:0!important;transition:opacity .4s ease}
+/* the third form: where the discs meet, the glass is brighter and outlined on both sides */
+html body #clarity .mc-glass-lens{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;clip-path:path("M0 0");
+  -webkit-backdrop-filter:brightness(1.12) saturate(1.15);backdrop-filter:brightness(1.12) saturate(1.15);
+  background:radial-gradient(ellipse 60% 55% at 50% 38%,rgba(255,255,255,.34),rgba(255,255,255,.14) 60%,rgba(255,255,255,.1))}
+html body #clarity .mc-glass-lens-edge{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;opacity:0}
+html body #clarity .mc-glass-lens-edge path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
