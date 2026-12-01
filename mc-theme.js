@@ -19,6 +19,10 @@
   };
 
   root.classList.add('mc-dark');
+  // Back + globe sit in the top-right corner (same spot as the homepage globe), clear of the content
+  const corner = document.createElement('style');
+  corner.textContent = 'body.cx .cx-bar{padding-right:clamp(16px,2.5vw,36px)!important}body.cx .cx-back,body.cx .cx-globe{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html.mc-light body.cx .cx-back,html.mc-light body.cx .cx-globe{background:rgba(255,255,255,.35)!important}html.mc-dark body.cx .cx-back,html.mc-dark body.cx .cx-globe{background:rgba(0,0,0,.35)!important}';
+  document.head.append(corner);
   if (!isCase()) return;
 
   // Sky behind the glass (only used in light mode).
@@ -39,7 +43,7 @@ html.mc-light .mc-case-sky{display:block}
 html.mc-light,html.mc-light body.cx{background:transparent!important}
 html.mc-light{--paper-light:transparent;--tile:rgba(255,255,255,.38);--tile-2:rgba(255,255,255,.3);--line:rgba(11,11,10,.12)}
 html.mc-light body.cx .cx-bar,html.mc-light body.cx .cx-chips{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
-html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rgba(11,11,10,.45)!important;color:#0b0b0a!important;background:transparent!important}
+html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rgba(11,11,10,.45)!important;color:#0b0b0a!important}html.mc-light body.cx .cx-btn:not([data-cx-story]){background:transparent!important}
 @media (hover:hover){html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#0b0b0a!important;border-color:#0b0b0a!important;color:#eeeae1!important}}
 
 /* the switch: sun - track - moon, quiet until hovered */
