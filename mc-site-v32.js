@@ -27,22 +27,23 @@ document.addEventListener('click',(event)=>{
 },true);
 for(const d of Object.values(panels))if(d){d.addEventListener('close',mobileScrollLock);d.addEventListener('click',(e)=>{if(e.target===d)d.close()});}
 if(contact){contact.addEventListener('close',mobileScrollLock);contact.addEventListener('click',(e)=>{if(e.target===contact)contact.close()});}
-// Netlify Forms processes the POST on a deployed Netlify website. Do NOT fake a sent confirmation locally.
-form?.addEventListener('submit',async(e)=>{
+// The site is hosted on Vercel, which has no form inbox, so the inquiry is handed to the visitor's
+// email app, addressed to the studio and filled in with what they typed.
+form?.addEventListener('submit',(e)=>{
  e.preventDefault();
  if(!form.reportValidity())return;
- const hostname=location.hostname;
- const local=location.protocol==='file:'||['localhost','127.0.0.1','0.0.0.0'].includes(hostname);
- if(local){feedback.textContent='Preview mode: messages cannot send from Live Server. Deploy on Netlify with Forms enabled to activate in-site delivery.';feedback.dataset.state='error';return;}
- const submit=form.querySelector('[type="submit"]');submit.disabled=true;
- feedback.textContent='Sending your message…';feedback.dataset.state='';
- try{
-  const data=new URLSearchParams(new FormData(form));data.set('form-name','mc-contact');
-  const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});
-  if(!response.ok)throw new Error('Form submission was not accepted (HTTP '+response.status+').');
-  feedback.dataset.state='sent';feedback.textContent='Message received. A real person will be in touch soon.';
-  form.reset();
- }catch(error){feedback.dataset.state='error';feedback.textContent='The message could not be submitted. Please try again, or email hello@modernclimate.com.';console.error('Modern Climate inquiry:',error)}finally{submit.disabled=false;}
+ const fd=new FormData(form);
+ const val=(k)=>String(fd.get(k)||'').trim();
+ const first=val('first-name')||val('first_name')||val('firstName')||val('first');
+ const last=val('last-name')||val('last_name')||val('lastName')||val('last');
+ const name=(first+' '+last).trim()||val('name');
+ const email=val('email');
+ const msg=val('message')||[...form.querySelectorAll('textarea')].map(t=>t.value.trim()).filter(Boolean).join('\n\n');
+ const interest=val('interest')||val('contact-interest');
+ const subject='Project inquiry'+(name?' from '+name:'');
+ const body=[msg,'',name&&('Name: '+name),email&&('Email: '+email),interest&&('Interest: '+interest)].filter(x=>x!==false&&x!=null).join('\n');
+ location.href='mailto:hello@modernclimate.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ if(feedback){feedback.dataset.state='sent';feedback.textContent='Your email app should open with your message ready to send. If it doesn\u2019t, email hello@modernclimate.com.';}
 });
 window.addEventListener('load',()=>{
  const param=new URLSearchParams(location.search).get('panel');
@@ -58,7 +59,13 @@ window.addEventListener('load',()=>{
   '.mc-contact-logo{display:inline-flex;align-items:center;gap:.72rem;margin-right:auto;color:inherit;font:700 clamp(1.45rem,2.05vw,1.95rem)/1.1 Helvetica,Arial,sans-serif;letter-spacing:-.038em;white-space:nowrap;pointer-events:none}'+
   '.mc-contact-logo svg{flex:0 0 44px;width:44px;height:54px;fill:currentColor}'+
   '.mc-contact-logo span{font-size:104.5%;line-height:1.05}'+
-  '@media(max-width:700px){.mc-contact-logo{font-size:1.3rem}.mc-contact-logo svg{flex-basis:36px;width:36px;height:44px}}';
+  '@media(max-width:700px){.mc-contact-logo{font-size:1.3rem}.mc-contact-logo svg{flex-basis:36px;width:36px;height:44px}}'+
+  /* button fits its label; logo, button and note wrap instead of colliding; the status line is visible */
+  '.mc-contact-dialog .mc-contact-actions{display:flex!important;flex-wrap:wrap!important;gap:14px 24px!important}'+
+  '.mc-contact-dialog .mc-contact-submit{min-width:0!important;width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;padding:0 28px!important;min-height:46px;justify-content:center!important;gap:0!important;letter-spacing:.08em}'+
+  '.mc-contact-dialog .mc-contact-privacy{flex:1 1 100%;text-align:right;margin:0!important}'+
+  '.mc-contact-dialog .mc-contact-status{text-align:right;position:static!important;width:100%!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0!important;font-size:14px;opacity:.9}'+
+  '.mc-contact-dialog .mc-contact-status:empty{display:none}';
  document.head.append(st);
  const mark='<svg aria-hidden="true" viewBox="0 0 98.32 182.12"><polygon points="98.32 .46 98.32 103.03 81.76 90.68 81.76 36.28 50.39 62.65 0 21.93 0 0 50.34 40.82 98.32 .46"/><polygon points="98.32 125.72 98.32 142.07 50.34 182.12 0 141.74 0 43.96 18.35 59.31 18.35 134.06 50.34 160.43 81.76 133.73 81.76 113.04 98.32 125.72"/></svg><span>Modern Climate</span>';
  document.querySelectorAll('.mc-contact-dialog .mc-contact-actions').forEach((row)=>{

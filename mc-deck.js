@@ -37,7 +37,7 @@
   const fitHeads = () => {
     const wh = document.querySelector('.work .work-head');
     if (wh) {
-      wh.style.setProperty('display', 'block', 'important');
+      wh.style.setProperty('display', wh.classList.contains('mc-split-head') && vw() > 900 ? 'grid' : 'block', 'important');
       wh.style.setProperty('padding-left', '0px', 'important');
       const ref = document.querySelector('#discipline-title');
       const dx = ref ? ref.getBoundingClientRect().left - wh.getBoundingClientRect().left : 0;
@@ -52,7 +52,15 @@
       const w = vw() - 2 * el.getBoundingClientRect().left, sw = rangeWidth(el);   // same blank space left and right
       if (w > 0 && sw) size = Math.min(size, 200 * w / sw * .985);
     }
+    // a head with copy beside it keeps room for that copy (about 340px plus the gap)
+    if (vw() > 900) for (const el of heads) {
+      const box = el.closest('.mc-split-head');
+      if (!box) continue;
+      const room = box.getBoundingClientRect().right - el.getBoundingClientRect().left - 340 - Math.min(96, Math.max(40, vw() * .05)), sw = rangeWidth(el);
+      if (room > 0 && sw) size = Math.min(size, 200 * room / sw * .985);
+    }
     for (const el of heads) el.style.setProperty('font-size', size + 'px', 'important');
+    root.style.setProperty('--mc-head-size', size + 'px');
     document.querySelectorAll(CARD).forEach((el) => {
       if (!el.offsetParent) return;             // inactive tabs are sized when they open
       prep(el);
@@ -111,10 +119,10 @@
 (() => {
   const root = document.documentElement;
   const KEY = 'mc-mode-v44';
-  const MODES = ['day', 'dark', 'black', 'night'];
+  const MODES = ['day', 'dark', 'night']; // the 'black with sky openings' option is retired
   // v44: the sky is the default; solid black is the 'safe mode' option. Older saved choices are
   // re-read under a new key so everyone lands on the sky once.
-  const read = () => { try { const m = localStorage.getItem(KEY); return MODES.includes(m) ? m : 'day'; } catch (_) { return 'day'; } };
+  const read = () => { try { const m = localStorage.getItem(KEY); return m === 'black' ? 'dark' : (MODES.includes(m) ? m : 'day'); } catch (_) { return 'day'; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
   const SRC = { day: 'assets/video/clarity-loop.mp4', night: 'assets/video/night-loop.mp4' };
   let sw = null, mode = 'day';

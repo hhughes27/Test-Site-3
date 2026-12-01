@@ -58,6 +58,21 @@
     fit();
   });
 
+  /* ------------------------------------------------------------------ work archive views
+     Globe is retired. Desktop always shows the list; phones can switch between list and grid. */
+  ready(() => {
+    const wb = document.getElementById('work-browser');
+    if (!wb) return;
+    const keep = () => {
+      const v = wb.dataset.activeView;
+      const desktop = matchMedia('(min-width: 801px)').matches;
+      if (v === 'globe' || (desktop && v === 'grid')) wb.querySelector('[data-work-view-tab="list"]')?.click();
+    };
+    new MutationObserver(keep).observe(wb, { attributes: true, attributeFilter: ['data-active-view', 'open'] });
+    addEventListener('resize', keep, { passive: true });
+    keep();
+  });
+
   /* ------------------------------------------------------------------ 0. growth rows rise in */
   ready(() => {
     const rows = [...document.querySelectorAll('#growth .mc-big-stat')];
@@ -563,7 +578,8 @@
 
     // Capabilities: each tab's service list becomes a wheel with a proof stat.
     const caps = document.getElementById('mc-panel-capabilities');
-    caps?.querySelectorAll('.mcp-tabpanel').forEach((tp) => {
+    // Lists stay plain, readable lists now (no wheel).
+    if (false) caps?.querySelectorAll('.mcp-tabpanel').forEach((tp) => {
       const key = tp.dataset.tab;
       const list = tp.querySelector('.mcp-list');
       if (!list || !PROOF[key]) return;
@@ -622,4 +638,47 @@
     // Tab changes inside Capabilities: start the newly shown wheel.
     caps?.addEventListener('click', (e) => { if (e.target.closest('[data-tab-btn]')) requestAnimationFrame(() => caps.querySelectorAll('.mcp-tabpanel.is-active .mc-wheel').forEach((w) => w._start())); });
   });
+})();
+
+(() => {
+  const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
+// split heads: size the right-hand copy so its block is as tall as the headline beside it
+ready(() => {
+  const heads = [...document.querySelectorAll('.mc-split-head')];
+  const fit = () => {
+    const wide = matchMedia('(min-width: 901px)').matches;
+    heads.forEach((head) => {
+      const h = head.querySelector(':scope > h2'), c = head.querySelector('.mc-side-copy');
+      if (!h || !c) return;
+      c.style.width = '';
+      if (!wide) return;
+      const target = h.getBoundingClientRect().height;
+      const room = head.getBoundingClientRect().right - h.getBoundingClientRect().right - 48;
+      let lo = 220, hi = Math.max(260, Math.min(room, 640)), best = hi;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        c.style.width = mid + 'px';
+        if (c.getBoundingClientRect().height <= target) { best = mid; hi = mid; } else lo = mid;
+      }
+      c.style.width = best + 'px';
+    });
+  };
+  fit();
+  addEventListener('resize', fit, { passive: true });
+  document.fonts?.ready.then(fit);
+  addEventListener('load', fit);
+});
+
+// climbing gallery stage filter
+ready(() => {
+  const root = document.querySelector('.mc-climb');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-climb]')];
+  const cards = [...root.querySelectorAll('.mc-climb-card')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    const k = t.dataset.climb;
+    tabs.forEach((b) => { const on = b === t; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
+    cards.forEach((c) => { c.hidden = k !== 'all' && c.dataset.stage !== k; });
+  }));
+});
 })();
