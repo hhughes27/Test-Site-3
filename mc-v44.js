@@ -651,16 +651,15 @@ ready(() => {
       const h = head.querySelector(':scope > h2'), c = head.querySelector('.mc-side-copy');
       if (!h || !c) return;
       c.style.width = '';
-      return;
-      const target = h.getBoundingClientRect().height;
-      const room = head.getBoundingClientRect().right - h.getBoundingClientRect().right - 48;
-      let lo = 220, hi = Math.max(260, Math.min(room, 640)), best = hi;
-      for (let i = 0; i < 12; i++) {
-        const mid = (lo + hi) / 2;
-        c.style.width = mid + 'px';
-        if (c.getBoundingClientRect().height <= target) { best = mid; hi = mid; } else lo = mid;
+      c.style.removeProperty('font-size');
+      if (!wide) return;
+      // keep the copy within the headline's height: step the size down (17px to 14px) until it fits
+      const target = h.getBoundingClientRect().height + 6;
+      for (let fs = 17; fs >= 14; fs -= 0.5) {
+        c.style.setProperty('--mc-side-fs', fs + 'px');
+        if (c.getBoundingClientRect().height <= target) break;
       }
-      c.style.width = best + 'px';
+      return;
     });
   };
   fit();

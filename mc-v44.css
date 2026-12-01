@@ -473,3 +473,27 @@ html body .mc-side-copy .mc-side-lead{font-weight:600!important;text-transform:n
 
 /* contact popup question */
 html body .mc-contact-question{margin:.35em 0 .5em!important;font:400 clamp(20px,1.9vw,28px)/1.2 Helvetica,Arial,sans-serif!important;color:#fff!important}
+/* copy uses the full width to the right of the headline */
+@media (min-width:901px){
+html body #work.work > .work-head.mc-split-head .mc-side-copy,html body #capabilities .discipline-intro-copy.mc-split-head .mc-side-copy{justify-self:stretch!important;width:auto!important;max-width:none!important;align-self:start!important}
+html body #work.work > .work-head.mc-split-head .mc-side-copy p{max-width:none!important}
+html body #work.work > .work-head.mc-split-head{align-items:start!important}
+}
+@media (min-width:901px){
+html body main #work#work.work > .work-head.mc-split-head .mc-side-copy p{font-size:var(--mc-side-fs,17px)!important;line-height:1.42!important}
+}
+
+/* Saint Mary's bento (visualizer): campus photo with a number, then stat squares alternating navy / white */
+html body .mc-sm-preview .mc-sm-tile,html body .mc-sm-preview .mc-sm-photo{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(14px,1.6vw,22px)!important;overflow:hidden;border-radius:inherit}
+html body .mc-sm-preview .mc-sm-tile strong,html body .mc-sm-preview .mc-sm-photo strong{font:700 clamp(30px,3.4vw,56px)/.9 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+html body .mc-sm-preview .mc-sm-tile span,html body .mc-sm-preview .mc-sm-photo span{font:500 10.5px/1.35 Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;max-width:22ch}
+html body .mc-sm-preview .mc-sm-tile.is-blue{background:#0c2e50!important;color:#fff!important}
+html body .mc-sm-preview .mc-sm-tile.is-white{background:#fff!important;color:#0c2e50!important}
+html body .mc-sm-preview .mc-sm-photo{color:#fff!important;background:
+  linear-gradient(to top,rgba(8,26,48,.78) 0%,rgba(8,26,48,.25) 45%,rgba(8,26,48,0) 70%),
+  url("https://unsplash.com/photos/B_EOCjQvNn0/download?w=1400") center/cover no-repeat,
+  url("assets/work/gallery/saint-marys-web.jpg") center/cover no-repeat,#0c2e50!important}
+html body .mc-sm-preview .mc-sm-photo strong{font-size:clamp(48px,6vw,96px)}
+html body .mc-sm-preview > .mc-sm-tile,html body .mc-sm-preview > .mc-sm-photo{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:flex-start!important;text-align:left!important;gap:10px!important}
+html body .mc-sm-preview > :is(.mc-sm-tile,.mc-sm-photo) > *{position:static!important;margin:0!important;transform:none!important;display:block!important;text-align:left!important}
+html body #work-browser#work-browser .mc-bento-preview.mc-sm-preview > .mc-bento-tile:is(.mc-sm-tile,.mc-sm-photo){display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important}
