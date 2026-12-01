@@ -652,6 +652,7 @@ ready(() => {
       if (!h || !c) return;
       c.style.width = '';
       c.style.removeProperty('font-size');
+      c.style.removeProperty('max-width');
       if (!wide) return;
       // keep the copy within the headline's height: step the size down (17px to 14px) until it fits
       // right edge stops a little past where the 4th work card starts
@@ -663,7 +664,17 @@ ready(() => {
       for (let fs = 17; fs >= 14; fs -= 0.5) {
         c.style.setProperty('--mc-side-fs', fs + 'px');
         const ps = [...c.querySelectorAll('p')]; const textH = ps.length ? ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top : c.getBoundingClientRect().height;
-        if (textH <= target) break;
+        const l1w = c.querySelector('.mc-l1')?.getBoundingClientRect().width || 0;
+        const room = head.getBoundingClientRect().right - c.getBoundingClientRect().left;
+        if (textH <= target && l1w <= room) break;
+      }
+      // the first line ("…regain relevance.") sets the paragraph width; the rest wraps to it
+      const l1 = c.querySelector('.mc-l1');
+      if (l1) {
+        l1.classList.remove('is-wrap');
+        const room = head.getBoundingClientRect().right - c.getBoundingClientRect().left;
+        if (l1.getBoundingClientRect().width > room) { l1.classList.add('is-wrap'); c.style.setProperty('max-width', 'none', 'important'); }   // too narrow: let it wrap
+        else c.style.setProperty('max-width', Math.ceil(l1.getBoundingClientRect().width) + 2 + 'px', 'important');
       }
       return;
     });

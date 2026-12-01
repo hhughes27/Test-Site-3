@@ -533,3 +533,11 @@ html body #work .project-bethel figure img{width:100%;height:100%;object-fit:cov
 /* black mode: footer goes black too */
 html.mc-dark-mode,html.mc-dark-mode body{background-color:#000!important}
 html.mc-dark-mode body :is(.footer-stage,.site-footer,#mc-footer-secret,.mc-footer-secret){background-color:#000!important;background-image:none!important}
+@media (min-width:901px){html body #work .mc-side-copy .mc-l1{white-space:nowrap}}
+html body #work .mc-side-copy .mc-l1.is-wrap{white-space:normal}
+/* night: intro copy fully lit, no word-by-word fade */
+html.mc-night-mode body #belief .belief-copy :is(.word,p,.belief-reveal-word,.manifesto-line),html.mc-night-mode body #belief .belief-copy .word *{opacity:1!important;color:#f4f3ef!important;filter:none!important;transform:none!important}
+/* night: every section's copy fully lit (the day sky rule skipped night, so text stayed dimmed) */
+html.mc-night-mode body :is(#belief .belief-copy p,#belief .belief-reveal-word,#belief .word,.momentum-heading p,.discipline-deck,.work-head-side p,.mc-side-copy p,.growth-deck,.clarity-copy p,.mc-section-heading,.momentum-heading h2,#discipline-title,#growth-title,#clarity-title,#work-title,.project-copy p,.project-copy h3){color:#f4f3ef!important;opacity:1!important;filter:none!important}
+/* breathing room between the intro (with its buttons) and Work that shifts */
+html body main > section#belief.mc-compact-belief{padding-bottom:clamp(120px,14vw,240px)!important}
