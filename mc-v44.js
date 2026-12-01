@@ -17,6 +17,47 @@
   };
   const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 
+  /* ------------------------------------------------------------------ hero line: quietly editable
+     Click the headline and type to try a new line. Enter keeps it, Esc undoes, clearing it brings
+     back the original. The line is remembered in this browser only; ?line=Your+line also sets it. */
+  ready(() => {
+    const h = document.querySelector('#top .mc-hero-lockup h1');
+    if (!h) return;
+    const KEY = 'mc-hero-line', ORIGINAL = h.textContent.trim();
+    const read = () => { try { return localStorage.getItem(KEY) || ''; } catch (_) { return ''; } };
+    const write = (v) => { try { v && v !== ORIGINAL ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (_) {} };
+    const fit = () => {
+      h.style.fontSize = '';
+      const room = h.parentElement.clientWidth - 32;
+      const w = h.scrollWidth;
+      if (w > room && room > 0) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / w).toFixed(1) + 'px';
+    };
+    const fromUrl = new URLSearchParams(location.search).get('line');
+    const start = (fromUrl || read() || ORIGINAL).trim();
+    if (fromUrl) write(fromUrl.trim());
+    h.textContent = start;
+    try { h.contentEditable = 'plaintext-only'; } catch (_) { h.contentEditable = 'true'; }
+    if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true';
+    h.spellcheck = false;
+    h.setAttribute('autocorrect', 'off'); h.setAttribute('autocapitalize', 'off'); h.setAttribute('translate', 'no');
+    let before = start;
+    h.addEventListener('focus', () => { before = h.textContent; });
+    h.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); h.blur(); }
+      if (e.key === 'Escape') { h.textContent = before; fit(); h.blur(); }
+    });
+    h.addEventListener('input', () => { if (h.textContent.includes('\n')) h.textContent = h.textContent.replace(/\n/g, ' '); fit(); });
+    h.addEventListener('blur', () => {
+      const v = h.textContent.replace(/\s+/g, ' ').trim();
+      h.textContent = v || ORIGINAL;
+      write(v);
+      fit();
+    });
+    addEventListener('resize', fit, { passive: true });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+    fit();
+  });
+
   /* ------------------------------------------------------------------ 0. growth rows rise in */
   ready(() => {
     const rows = [...document.querySelectorAll('#growth .mc-big-stat')];

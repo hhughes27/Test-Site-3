@@ -319,3 +319,16 @@ html body #clarity .mc-glass-lens{position:absolute;inset:0;z-index:2;pointer-ev
   background:radial-gradient(ellipse 60% 55% at 50% 38%,rgba(255,255,255,.34),rgba(255,255,255,.14) 60%,rgba(255,255,255,.1))}
 html body #clarity .mc-glass-lens-edge{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible;opacity:0}
 html body #clarity .mc-glass-lens-edge path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+
+/* fade the glass out before the bottom of the section so it never shows a hard cut */
+html body #clarity .mc-glass-disc{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 88%);mask-image:linear-gradient(180deg,#000 55%,transparent 88%)}
+html body #clarity :is(.mc-glass-lens,.mc-glass-lens-edge){-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 92%);mask-image:linear-gradient(180deg,#000 62%,transparent 92%)}
+/* values list: one typeface with the popup headlines, no repeated number */
+.mc-wheel.is-values .mc-wheel-item{font:400 clamp(26px,2.6vw,40px)/.95 "fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:0}
+.mc-wheel.is-values .mc-wheel-big{display:none}
+.mc-wheel.is-values .mc-wheel-title{display:none}
+.mc-wheel.is-values .mc-wheel-body{font-size:clamp(18px,1.5vw,24px);line-height:1.3;color:#fff!important;max-width:26ch}
+
+/* hero line is editable but gives no sign of it: no outline, no edit cursor, no highlight */
+#top .mc-hero-lockup h1[contenteditable]{outline:none!important;cursor:inherit;caret-color:currentColor;-webkit-user-modify:read-write-plaintext-only}
+#top .mc-hero-lockup h1[contenteditable]:focus,#top .mc-hero-lockup h1[contenteditable]:focus-visible{outline:none!important;box-shadow:none!important}
