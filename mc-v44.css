@@ -324,9 +324,7 @@ html body #work-browser [data-work-view-tab="globe"]{display:none!important}
 /* ---------- night: leaves the landing page the way black does (pinned hero, the page rises over it), no fade ---------- */
 html.mc-night-mode body main > section#top{opacity:1!important}
 html.mc-night-mode body main > section#top .mc-hero-lockup{opacity:calc(1 - var(--rise,0) * .6)!important;filter:none!important;transform:translateY(calc(var(--rise,0) * -6vh))!important}
-html.mc-night-mode body main > section#belief{
-  background:linear-gradient(to bottom,#060a1c 0%,#060a1c 72%,rgba(6,10,28,0) 100%)!important;
-  box-shadow:0 -28px 60px rgba(0,0,0,.5)}
+/* night: the section rising over the hero cuts it off from below (mc-v44.js), so the night sky shows behind */
 /* footer: Reach out sits under the anvil figure, where the Minneapolis line was */
 html body .site-footer .footer-contact .mc-footer-reach{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:auto;min-height:38px;padding:0 22px!important;margin:0 0 22px!important;border:1px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font:500 11px/1 Inter,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .25s,color .25s}
 html body .site-footer .footer-contact .mc-footer-reach::after{content:none!important}
@@ -497,3 +495,41 @@ html body .mc-sm-preview .mc-sm-photo strong{font-size:clamp(48px,6vw,96px)}
 html body .mc-sm-preview > .mc-sm-tile,html body .mc-sm-preview > .mc-sm-photo{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:flex-start!important;text-align:left!important;gap:10px!important}
 html body .mc-sm-preview > :is(.mc-sm-tile,.mc-sm-photo) > *{position:static!important;margin:0!important;transform:none!important;display:block!important;text-align:left!important}
 html body #work-browser#work-browser .mc-bento-preview.mc-sm-preview > .mc-bento-tile:is(.mc-sm-tile,.mc-sm-photo){display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important}
+
+/* Venn: fade everything out before the stage's bottom edge so nothing is cut flat */
+html body #clarity .clarity-fluid-stage{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,transparent 96%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 66%,transparent 96%)!important}
+html body #clarity :is(.mc-glass-lens,.mc-glass-lens-edge){-webkit-mask-image:none!important;mask-image:none!important}
+/* Reveal clarity: same pill as the other buttons */
+html body #clarity .clarity-reveal{background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:none!important;padding:0 22px!important;min-height:38px!important;height:auto!important;font:500 11px/1 Helvetica,Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;transition:background .25s,color .25s!important}
+html body #clarity .clarity-reveal:hover{background:#fff!important;color:#111!important}
+
+/* Saint Mary's bento v2: big numbers on top, the shared chart style filling the rest */
+html body #work-browser#work-browser .mc-bento-preview.mc-sm-preview > .mc-sm-tile{justify-content:space-between!important;align-items:stretch!important;gap:14px!important}
+html body #work-browser .mc-sm-preview .mc-sm-head{display:flex!important;flex-direction:column;gap:8px}
+html body #work-browser .mc-sm-preview .mc-sm-tile strong{font:700 clamp(44px,4.6vw,84px)/.86 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.055em!important}
+html body #work-browser .mc-sm-preview .mc-sm-photo strong{font:700 clamp(80px,9vw,150px)/.84 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.06em!important}
+html body #work-browser .mc-sm-preview .mc-sm-tile .mc-stat-bars{flex:1 1 auto;min-height:56px;display:block!important;position:relative}
+html body #work-browser .mc-sm-preview .mc-sm-tile.is-blue .mc-stat-bars{color:#fff}
+html body #work-browser .mc-sm-preview .mc-sm-tile.is-white .mc-stat-bars{color:#0c2e50}
+html body #work-browser#work-browser .mc-sm-preview > .mc-sm-tile > .mc-stat-bars{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;flex:1 1 0!important;min-height:0!important;margin:0!important;transform:none!important;overflow:hidden!important;display:block!important}
+html body #work-browser#work-browser .mc-sm-preview > .mc-sm-tile > .mc-sm-head{flex:0 0 auto!important;position:relative!important;z-index:1}
+
+/* ===== work head: two paragraphs, button right under them, copy stops near the 4th card ===== */
+@media (min-width:901px){
+html body #work.work > .work-head.mc-split-head{grid-template-rows:auto!important}
+html body #work.work > .work-head.mc-split-head .mc-side-copy{max-width:var(--mc-copy-max,620px)!important}
+html body main #work#work.work > .work-head.mc-split-head .mc-side-copy p{margin:0 0 .6em!important}
+html body #work.work > .work-head.mc-split-head .mc-side-copy .work-all-button{display:inline-flex!important;margin:14px 0 0!important}
+/* enduring: deck + tabs stacked in the right column */
+html body #capabilities .discipline-intro-copy .mc-side-stack{display:flex!important;flex-direction:column;align-items:flex-start;gap:18px}
+html body #capabilities .discipline-intro-copy .mc-side-stack .discipline-deck{margin:0!important;max-width:none!important}
+html body #capabilities .mc-side-stack .discipline-tabs{margin:0!important}
+}
+/* tabs: exactly the nav's size */
+html body #capabilities .discipline-tabs{height:44px!important;box-sizing:border-box!important;font-size:11.232px!important;width:max-content!important}
+html body #capabilities .discipline-tabs .discipline-tab{height:34.39px!important;min-height:0!important;line-height:11.232px!important;font-size:11.232px!important;display:inline-flex!important;align-items:center!important}
+html body #work .project-bethel figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+
+/* black mode: footer goes black too */
+html.mc-dark-mode,html.mc-dark-mode body{background-color:#000!important}
+html.mc-dark-mode body :is(.footer-stage,.site-footer,#mc-footer-secret,.mc-footer-secret){background-color:#000!important;background-image:none!important}

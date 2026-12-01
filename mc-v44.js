@@ -233,11 +233,11 @@
   };
   // Charts where the drawing has to stay round instead of stretching to the box.
   ready(() => {
-    document.querySelectorAll('#work-browser .mc-stat-tile').forEach((tile) => {
+    document.querySelectorAll('#work-browser .mc-stat-tile, #work-browser .mc-sm-tile[data-chart]').forEach((tile) => {
       const holder = tile.querySelector('.mc-stat-bars');
       const preview = tile.closest('[data-work-preview-image]');
       if (!holder || !preview) return;
-      const type = CHART[preview.dataset.workPreviewImage] || 'columns';
+      const type = tile.dataset.chart || CHART[preview.dataset.workPreviewImage] || 'columns';
       const values = [...holder.querySelectorAll('i')].map((i) => parseFloat(i.style.getPropertyValue('--h')) || 0);
       const pct = parseFloat((tile.querySelector('strong')?.textContent || '').replace(/[^\d.]/g, '')) || 0;
       holder.textContent = '';
@@ -654,10 +654,16 @@ ready(() => {
       c.style.removeProperty('font-size');
       if (!wide) return;
       // keep the copy within the headline's height: step the size down (17px to 14px) until it fits
+      // right edge stops a little past where the 4th work card starts
+      if (head.matches('.work-head')) {
+        const card = document.querySelectorAll('#work .project-grid > .project')[3];
+        if (card) c.parentElement && head.style.setProperty('--mc-copy-max', Math.max(360, card.getBoundingClientRect().left + 40 - c.getBoundingClientRect().left) + 'px');
+      }
       const target = h.getBoundingClientRect().height + 6;
       for (let fs = 17; fs >= 14; fs -= 0.5) {
         c.style.setProperty('--mc-side-fs', fs + 'px');
-        if (c.getBoundingClientRect().height <= target) break;
+        const ps = [...c.querySelectorAll('p')]; const textH = ps.length ? ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top : c.getBoundingClientRect().height;
+        if (textH <= target) break;
       }
       return;
     });
@@ -679,5 +685,25 @@ ready(() => {
     tabs.forEach((b) => { const on = b === t; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
     cards.forEach((c) => { c.hidden = k !== 'all' && c.dataset.stage !== k; });
   }));
+});
+
+// night mode: the hero isn't faded; the section rising over it cuts it off from below,
+// so the night sky (not the hero video) shows behind the rest of the page
+ready(() => {
+  const hero = document.querySelector('main > section#top'), next = document.getElementById('belief');
+  if (!hero || !next) return;
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    if (!document.documentElement.classList.contains('mc-night-mode')) { hero.style.removeProperty('clip-path'); return; }
+    const hb = hero.getBoundingClientRect(), nt = next.getBoundingClientRect().top;
+    const cut = Math.max(0, Math.min(hb.height, hb.bottom - nt));
+    hero.style.setProperty('clip-path', cut > 0 ? `inset(0 0 ${cut}px 0)` : 'none', 'important');
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', req, { passive: true, capture: true });
+  addEventListener('resize', req);
+  new MutationObserver(req).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  tick();
 });
 })();
