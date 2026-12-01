@@ -41,7 +41,7 @@
       wh.style.setProperty('padding-left', '0px', 'important');
       const ref = document.querySelector('#discipline-title');
       const dx = ref ? ref.getBoundingClientRect().left - wh.getBoundingClientRect().left : 0;
-      if (dx > 0) wh.style.setProperty('padding-left', Math.round(dx) + 'px', 'important');
+      if (dx > 0 && !wh.classList.contains('mc-split-head')) wh.style.setProperty('padding-left', Math.round(dx) + 'px', 'important');
     }
     const ca = document.getElementById('clear-air-title');
     if (ca) for (const el of [ca, ...ca.querySelectorAll('*')]) for (const [k, v] of [['font-family', '"fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif'], ['font-weight', '400'], ['letter-spacing', '0'], ['text-transform', 'uppercase'], ['text-shadow', 'none']]) el.style.setProperty(k, v, 'important');

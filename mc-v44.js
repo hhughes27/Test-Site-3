@@ -651,7 +651,7 @@ ready(() => {
       const h = head.querySelector(':scope > h2'), c = head.querySelector('.mc-side-copy');
       if (!h || !c) return;
       c.style.width = '';
-      if (!wide) return;
+      return;
       const target = h.getBoundingClientRect().height;
       const room = head.getBoundingClientRect().right - h.getBoundingClientRect().right - 48;
       let lo = 220, hi = Math.max(260, Math.min(room, 640)), best = hi;
