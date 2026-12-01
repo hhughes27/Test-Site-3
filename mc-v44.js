@@ -355,6 +355,21 @@
     }).observe(st);
   });
 
+  /* ------------------------------------------------------------------ Reveal clarity opens How we work
+     The button in the middle of the Venn now opens the How we work page instead of the sky takeover. */
+  ready(() => {
+    const btn = document.querySelector('#clarity [data-clarity-reveal]');
+    const how = document.getElementById('mc-panel-how-we-work');
+    if (!btn || !how) return;
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+      const opener = document.querySelector('[data-mc-panel="how-we-work"]');
+      if (opener) opener.click();
+      else if (how.showModal && !how.open) how.showModal();
+    }, true);
+  });
+
   /* ------------------------------------------------------------------ 5. popups */
   // Proof points are real results from the case studies on this site. Each service is paired with a
   // result from the work so the wheel always has a number beside it; swap pairings here as needed.

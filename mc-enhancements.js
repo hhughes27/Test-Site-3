@@ -669,7 +669,7 @@ const activateDiscipline = (discipline, moveFocus = false) => {
 
 if (disciplineSystem && disciplineTabs.length) {
   disciplineSystem.classList.add('tabs-ready');
-  disciplineSystem.querySelector('.discipline-tabs').dataset.active = 'brand';
+  disciplineSystem.querySelector('.discipline-tabs').dataset.active = disciplineTabs[0].dataset.discipline;
   disciplineTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => activateDiscipline(tab.dataset.discipline));
     tab.addEventListener('keydown', (event) => {

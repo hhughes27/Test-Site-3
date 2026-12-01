@@ -22,7 +22,7 @@
         panel.setAttribute('aria-hidden',String(!yes));
       });
     };
-    activate('brand');
+    activate(tabs[0].dataset.discipline); // first tab opens (Media & demand)
     tabs.forEach((tab,index)=>{
       tab.addEventListener('click',()=>activate(tab.dataset.discipline));
       tab.addEventListener('keydown',event=>{
