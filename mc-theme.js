@@ -34,20 +34,23 @@
   css.textContent = `
 .mc-case-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:#5f8fd6 center/cover no-repeat url("${base}assets/video/sky-loop-poster.jpg")}
 .mc-case-sky video{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.25);transform:scale(1.08)}
-.mc-case-sky::after{content:"";position:absolute;inset:0;background:rgba(244,242,237,.62);-webkit-backdrop-filter:blur(30px) saturate(1.1);backdrop-filter:blur(30px) saturate(1.1)}
+.mc-case-sky::after{content:"";position:absolute;inset:0;background:rgba(244,242,237,.48);-webkit-backdrop-filter:blur(30px) saturate(1.1);backdrop-filter:blur(30px) saturate(1.1)}
 html.mc-light .mc-case-sky{display:block}
 html.mc-light,html.mc-light body.cx{background:transparent!important}
 html.mc-light{--paper-light:transparent;--tile:rgba(255,255,255,.38);--tile-2:rgba(255,255,255,.3);--line:rgba(11,11,10,.12)}
-html.mc-light body.cx .cx-bar,html.mc-light body.cx .cx-chips{background:rgba(240,239,235,.8)!important;-webkit-backdrop-filter:blur(22px) saturate(1.2)!important;backdrop-filter:blur(22px) saturate(1.2)!important}
+html.mc-light body.cx .cx-bar,html.mc-light body.cx .cx-chips{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rgba(11,11,10,.45)!important;color:#0b0b0a!important;background:transparent!important}
 @media (hover:hover){html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#0b0b0a!important;border-color:#0b0b0a!important;color:#eeeae1!important}}
 
-/* the switch: a quiet track with a sliding knob */
-.mc-case-mode{display:inline-flex;align-items:center;gap:10px;padding:0;margin:-.4rem 0 -.2rem;border:0;background:none;color:var(--fg,#0b0b0a);cursor:pointer;font:500 10px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.72;transition:opacity .2s}
+/* the switch: sun - track - moon, quiet until hovered */
+.mc-case-mode{display:inline-flex;align-items:center;gap:7px;padding:0;margin:-.4rem 0 -.2rem;border:0;background:none;color:var(--fg,#0b0b0a);cursor:pointer;opacity:.6;transition:opacity .2s}
 .mc-case-mode:hover,.mc-case-mode:focus-visible{opacity:1}
-.mc-case-mode .t{position:relative;width:34px;height:18px;border-radius:999px;border:1px solid currentColor;opacity:.9}
-.mc-case-mode .t::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:currentColor;transition:transform .28s cubic-bezier(.23,1,.32,1)}
-.mc-case-mode[aria-checked="true"] .t::after{transform:translateX(16px)}
+.mc-case-mode svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;transition:opacity .2s}
+.mc-case-mode svg .fill{fill:currentColor;stroke:none}
+.mc-case-mode .t{position:relative;width:28px;height:15px;border-radius:999px;border:1px solid currentColor}
+.mc-case-mode .t::after{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:currentColor;transition:transform .28s cubic-bezier(.23,1,.32,1)}
+.mc-case-mode[aria-checked="true"] .t::after{transform:translateX(13px)}
+.mc-case-mode[aria-checked="true"] .sun,.mc-case-mode[aria-checked="false"] .moon{opacity:.35}
 `;
   document.head.append(css);
 
@@ -57,7 +60,6 @@ html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rg
     root.classList.toggle('mc-light', t === 'light');
     switches.forEach((b) => {
       b.setAttribute('aria-checked', String(t === 'dark'));
-      b.querySelector('.l').textContent = t === 'dark' ? 'Dark' : 'Light';
     });
     if (t === 'light') { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } else vid.pause();
   };
@@ -67,7 +69,7 @@ html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rg
     b.className = 'mc-case-mode';
     b.setAttribute('role', 'switch');
     b.setAttribute('aria-label', 'Dark mode');
-    b.innerHTML = '<span class="t" aria-hidden="true"></span><span class="l"></span>';
+    b.innerHTML = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="t" aria-hidden="true"></span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>';
     b.addEventListener('click', () => {
       const t = root.classList.contains('mc-dark') ? 'light' : 'dark';
       try { localStorage.setItem(KEY, t); } catch (_) {}
