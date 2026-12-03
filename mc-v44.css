@@ -1176,12 +1176,20 @@ html body #mc-panel-capabilities.mc-pop[data-mcp] .mc-content-shell .mcp-faq det
 
 html body #capabilities.discipline-system .discipline-stage{
   display:grid!important;
-  background:#e6eaf0;
+  position:relative!important;
+  isolation:isolate;
+  background:#e6e8ed!important;
   color:#1d1d1f;
-  border-radius:18px;
+  border-radius:18px!important;
 }
-html:is(.mc-dark-mode,.mc-night-mode,.mc-holes-mode) body #capabilities.discipline-system .discipline-stage{
-  background:#e6eaf0;
+html body #capabilities.discipline-system .discipline-stage::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1;
+  background:#e6e8ed!important;
+  border-radius:inherit;
+  pointer-events:none;
 }
 html body #capabilities.discipline-system .discipline-stage>.discipline-panel[data-discipline-panel]{
   grid-area:1/1;
@@ -1193,8 +1201,11 @@ html body #capabilities.discipline-system .discipline-stage>.discipline-panel[da
   transform:none!important;
   animation:none!important;
 }
-html body #capabilities.discipline-system .discipline-stage>.discipline-panel:not(.is-active){
-  visibility:hidden!important;pointer-events:none!important;
+html body #capabilities.discipline-system .discipline-stage>.discipline-panel[data-discipline-panel]:not(.is-active){
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+@media(min-width:801px){
+  html body #capabilities.discipline-system .discipline-stage{min-height:clamp(23rem,33vw,29rem)}
 }
 html body #capabilities .discipline-stage>.discipline-panel.is-active :is(.discipline-copy,.mc-cap-brief){
   animation:mcDisciplineIn .28s ease-out both;
