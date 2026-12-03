@@ -9,7 +9,7 @@
   // First visit: follow the homepage (black / safe mode -> black; sky -> light by day, black at night).
   // Default is light (the sky); dark only when the visitor picks it.
   const read = () => {
-    try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (_) { return 'light'; }
+    try { const m = localStorage.getItem('mc-mode-v44'); if (m) return m === 'dark' ? 'dark' : 'light'; return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (_) { return 'light'; }
   };
 
   root.classList.add('mc-dark');
@@ -18,6 +18,11 @@
   corner.textContent = 'body.cx .cx-bar{padding-right:clamp(16px,2.5vw,36px)!important}body.cx .cx-menu{right:calc(clamp(16px,2.5vw,36px) + 3.6rem)!important}body.cx .cx-menu nav{background:rgba(35,35,35,.27)!important;border:1px solid rgba(255,255,255,.48)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.1)!important;-webkit-backdrop-filter:blur(24px) saturate(1.25)!important;backdrop-filter:blur(24px) saturate(1.25)!important}body.cx .cx-menu a{color:#fff!important}body.cx .cx-menu a:hover,body.cx .cx-menu a:focus-visible{background:rgba(255,255,255,.15)!important}body.cx.menu-open .cx-globe,.menu-open body.cx .cx-globe,body.cx .menu-open .cx-globe{background:#fff!important;color:#0b0b0a!important;border-color:#fff!important}body.cx .cx-back,body.cx .cx-globe{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html.mc-light body.cx .cx-back,html.mc-light body.cx .cx-globe{background:transparent!important;color:#1d1d1f!important;border-color:rgba(29,29,31,.35)!important}html.mc-dark body.cx .cx-back,html.mc-dark body.cx .cx-globe{background:rgba(0,0,0,.35)!important}';
   corner.textContent += 'html body.cx .cx-bar.cx-bar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;padding:32px 36px 0 38px!important;pointer-events:none}html body.cx .cx-bar.cx-bar>*{pointer-events:auto}html body.cx .cx-bar.cx-bar .cx-home{gap:12px!important;margin-top:4px!important;align-items:center!important;pointer-events:auto!important;font-size:clamp(1.45rem,2.05vw,1.95rem)!important}html body.cx .cx-bar.cx-bar .cx-home svg{display:block!important;visibility:visible!important;opacity:1!important;flex:0 0 44px!important;width:44px!important;height:54px!important;fill:currentColor!important}html body.cx .cx-bar.cx-bar .cx-home svg :is(polygon,path){fill:currentColor!important}html body.cx .cx-bar.cx-bar :is(.cx-globe,.cx-back){margin-top:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html body.cx .cx-bar.cx-bar .cx-globe{width:44px!important;height:44px!important}html body.cx .cx-chips{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';
   document.head.append(corner);
+  const menuNav = document.querySelector('#cx-menu nav');
+  if (menuNav) {
+    const rootPath = (document.querySelector('script[src*="mc-theme.js"]')?.getAttribute('src') || '').replace(/mc-theme\.js.*$/, '');
+    menuNav.innerHTML = `<a href="${rootPath}index.html#open-work">Work</a><a href="${rootPath}index.html#open-careers">Careers</a><a data-mc-contact-open="1" href="#mc-contact-dialog">Contact</a>`;
+  }
   if (!isCase()) return;
 
   // Sky behind the glass (only used in light mode).
@@ -56,27 +61,45 @@ html.mc-light body.cx{text-shadow:none}
   const apply = (t) => {
     root.classList.toggle('mc-dark', t === 'dark');
     root.classList.toggle('mc-light', t === 'light');
-    switches.forEach((b) => {
-      b.setAttribute('aria-checked', String(t === 'dark'));
-    });
     vid.pause();
   };
-  const make = () => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'mc-case-mode';
-    b.setAttribute('role', 'switch');
-    b.setAttribute('aria-label', 'Dark mode');
-    b.innerHTML = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="t" aria-hidden="true"></span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>';
-    b.addEventListener('click', () => {
-      const t = root.classList.contains('mc-dark') ? 'light' : 'dark';
-      try { localStorage.setItem(KEY, t); } catch (_) {}
-      apply(t);
-    });
-    switches.push(b);
-    return b;
+  // colour mode lives in the globe menu, stacked under the globe like the homepage: sun on top, moon below,
+  // a white circle slides to the chosen one. It shares the homepage setting.
+  const sw = document.createElement('div');
+  sw.className = 'mc-mode-switch mc-case-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Colour mode');
+  sw.innerHTML = '<button type="button" data-t="light" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button type="button" data-t="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></button>';
+  document.body.append(sw);
+  sw.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const t = b.dataset.t;
+    try { localStorage.setItem(KEY, t); localStorage.setItem('mc-mode-v44', t === 'dark' ? 'dark' : 'sky'); } catch (_) {}
+    apply(t);
+  });
+  const swCss = document.createElement('style');
+  swCss.textContent = `
+.mc-case-switch{position:fixed;z-index:60;display:flex;flex-direction:column;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.48);border-radius:999px;background:rgba(35,35,35,.5);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .15s ease,transform .2s cubic-bezier(.23,1,.32,1),visibility 0s linear .2s}
+.menu-open .mc-case-switch{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.23,1,.32,1),visibility 0s}
+.mc-case-switch::before{content:"";position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:#fff;transition:transform .38s cubic-bezier(.23,1,.32,1);pointer-events:none}
+html.mc-dark .mc-case-switch::before{transform:translateY(40px)}
+.mc-case-switch button{position:relative;z-index:1;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:color .3s ease}
+html.mc-light .mc-case-switch button[data-t="light"],html.mc-dark .mc-case-switch button[data-t="dark"]{color:#0b0b0a}
+.mc-case-switch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.mc-case-switch svg .fill{fill:currentColor;stroke:none}
+html.mc-light body.cx .cx-menu nav{background:rgba(29,29,31,.86)!important}
+@media (prefers-reduced-motion:reduce){.mc-case-switch::before{transition:none}}
+`;
+  document.head.append(swCss);
+  const globe = document.querySelector('.cx-globe');
+  const place = () => {
+    if (!globe) return;
+    const r = globe.getBoundingClientRect(), w = sw.offsetWidth || 46;
+    sw.style.top = (r.bottom + 10) + 'px';
+    sw.style.left = (r.left + r.width / 2 - w / 2) + 'px';
   };
-  // after each project name block (the left rail, and the mobile header)
-  document.querySelectorAll('.cx-side-name').forEach((n) => n.after(make()));
+  addEventListener('resize', place); addEventListener('load', place);
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  place();
+  // the old switch in the left rail is gone
+  document.querySelectorAll('.mc-case-mode').forEach((n) => n.remove());
   apply(read());
 })();

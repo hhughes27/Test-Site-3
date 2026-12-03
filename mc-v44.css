@@ -533,7 +533,7 @@ html body #work .project-bethel figure img{width:100%;height:100%;object-fit:cov
 /* black mode: footer goes black too */
 /* black mode: the sky shows in the frame around the page and opens up across the footer */
 /* one sky layer only (the fixed .mc-sky-frame), so the frame and the footer are the same picture */
-html.mc-dark-mode body :is(.mc-sky-side-frame,.mc-sky-top){display:none!important}
+html.mc-dark-mode body .mc-sky-side-frame{display:none!important}
 html.mc-dark-mode body{background-color:transparent!important}
 html.mc-dark-mode body :is(.footer-stage,.site-footer,#mc-footer-secret,.mc-footer-secret){background:transparent!important;background-image:none!important}
 @media (min-width:901px){html body #work .mc-side-copy .mc-l1{white-space:nowrap}}
@@ -875,3 +875,6 @@ html body #clarity .mc-cloud-bank .back{animation:mcCloudBack2 13s ease-in-out i
 @keyframes mcCloudFront2{0%{translate:-3.5% .6%;rotate:-1.6deg;scale:1}35%{translate:-.5% -1.6%;rotate:.4deg;scale:1.035}70%{translate:2.5% -.4%;rotate:1.4deg;scale:1.015}100%{translate:4% 1%;rotate:.6deg;scale:1.045}}
 @keyframes mcCloudBack2{0%{translate:3% 1.2%;rotate:1deg}100%{translate:-4% -2%;rotate:-1.2deg}}
 @media (prefers-reduced-motion:reduce){html body #clarity .mc-cloud-bank :is(.front,.back){animation:none!important}}
+/* black mode: the sky strip across the top (with the rounded inner corners) is back; same picture as the frame */
+html.mc-dark-mode body .mc-sky-top{display:block!important}
+html.mc-dark-mode body .mc-sky-top video{filter:blur(12px) brightness(.72)!important;transform:scale(1.08)!important}
