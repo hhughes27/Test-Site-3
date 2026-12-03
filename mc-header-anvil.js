@@ -129,6 +129,9 @@ if (link && img) {
   const canvas = document.createElement('canvas'); canvas.className = 'mc-anvil-canvas'; canvas.setAttribute('aria-hidden','true'); document.body.append(canvas);
   let x0=0,y0=0,markH=54,S=180,T=1e9,TURN=500,raf=0,ys=scrollY,lastT=0,ready=false,meta=null,drawState=null,crushed=false;
   const DROP=64,GROW=1.25;
+  // Start the reaction just before the anvil visually reaches the top of his head.
+  // Keeping a wider reset gap prevents flicker when the user scrolls slowly near impact.
+  const IMPACT_LEAD=44,IMPACT_RESET=54;
   const smallW=()=>Math.max(40,markH*1.05);
   const headX=()=>{if(!peeker)return x0;const r=peeker.getBoundingClientRect();return r.left+r.width*HEAD_FRAC;};
   const headTop=()=>{const r=peeker.getBoundingClientRect();return r.top+r.height*(24/VB_H);};
@@ -181,8 +184,8 @@ if (link && img) {
         const endScroll=Math.max(T+1,document.documentElement.scrollHeight-innerHeight-2),p=clamp((ys-T)/Math.max(1,endScroll-T));
         const land=lineY()-halfH;s.x=lerp(s.x,headX(),smooth(p));s.y=Math.min(land,lerp(s.y,land,p*p));
         const bottom=s.y+halfH;
-        if(!crushed&&p>0&&bottom>=headTop()-10)setCrushed(true);
-        else if(crushed&&(p<=0||bottom<headTop()-18))setCrushed(false);
+        if(!crushed&&p>0&&bottom>=headTop()-IMPACT_LEAD)setCrushed(true);
+        else if(crushed&&(p<=0||bottom<headTop()-IMPACT_RESET))setCrushed(false);
       }
     }
     if(hit&&crushed){const h=s.w*(end.height/end.width);hit.style.setProperty('--anvil-w',s.w.toFixed(1)+'px');hit.style.setProperty('--anvil-h',h.toFixed(1)+'px');hit.style.setProperty('--anvil-dy',(lineY()-(s.y+h/2)).toFixed(1)+'px');}

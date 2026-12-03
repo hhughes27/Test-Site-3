@@ -443,13 +443,25 @@
       return b;
     });
     const d = (s) => box.querySelector(s);
+    const count = d('.mc-wheel-count');
+    const countNumber = document.createTextNode('');
+    const formatNumber = (n) => String(n).padStart(2, '0');
+    if (opts.arc) count.append(countNumber, ' / ' + formatNumber(items.length));
     let pos = 0, target = 0, raf = 0, timer = 0, acc = 0;
     const render = () => {
-      const step = 360 / Math.max(14, items.length * 1.6), R = drum.clientHeight * 0.42;
+      const step = opts.arc ? 12 : 360 / Math.max(14, items.length * 1.6);
+      const R = drum.clientHeight * (opts.arc ? 0.72 : 0.42);
       rows.forEach((b, i) => {
         const delta = i - pos, ang = delta * step, abs = Math.abs(ang);
         const vis = abs < 88;
-        b.style.transform = `translateY(-50%) translateZ(${-R}px) rotateX(${-ang}deg) translateZ(${R}px)`;
+        if (opts.arc) {
+          const radians = ang * Math.PI / 180;
+          const x = R * (Math.cos(radians) - 1);
+          const y = R * Math.sin(radians);
+          b.style.transform = `translate(${x}px, calc(-50% + ${y}px)) rotate(${ang}deg)`;
+        } else {
+          b.style.transform = `translateY(-50%) translateZ(${-R}px) rotateX(${-ang}deg) translateZ(${R}px)`;
+        }
         b.style.opacity = vis ? String(Math.max(0, 1 - abs / 80) ** 1.2) : '0';
         b.style.filter = `blur(${Math.min(6, abs / 12).toFixed(2)}px)`;
         b.style.visibility = vis ? 'visible' : 'hidden';
@@ -460,7 +472,8 @@
     };
     const show = (i) => {
       const it = items[i];
-      d('.mc-wheel-count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      if (opts.arc) countNumber.data = formatNumber(i + 1);
+      else count.textContent = `${formatNumber(i + 1)} / ${formatNumber(items.length)}`;
       d('.mc-wheel-big').textContent = it.big || '';
       d('.mc-wheel-title').textContent = it.title || '';
       d('.mc-wheel-body').textContent = it.body || '';
@@ -624,7 +637,7 @@
       const vals = p?.querySelector('.mcp-values');
       if (!vals) return;
       const items = [...vals.querySelectorAll('.mcp-value')].map((v) => ({ label: text(v, 'h4'), big: text(v, '.mcp-num'), title: text(v, 'h4'), body: text(v, 'p') }));
-      const w = wheel(items, { label: 'Our values', className: 'is-values', interval: 3200 });
+      const w = wheel(items, { label: 'Our values', className: 'is-values', interval: 3200, arc: id === 'mc-panel-about' });
       vals.replaceWith(w);
     });
 

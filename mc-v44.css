@@ -878,3 +878,55 @@ html body #clarity .mc-cloud-bank .back{animation:mcCloudBack2 13s ease-in-out i
 /* black mode: the sky strip across the top (with the rounded inner corners) is back; same picture as the frame */
 html.mc-dark-mode body .mc-sky-top{display:block!important}
 html.mc-dark-mode body .mc-sky-top video{filter:blur(12px) brightness(.72)!important;transform:scale(1.08)!important}
+
+/* About: curved values wheel and editorial copy rows. */
+#mc-panel-about .mc-pop-grid{display:none!important}
+#mc-panel-about .mc-wheel-drum{perspective:none}
+#mc-panel-about .mc-wheel-item{
+  left:26%;
+  right:auto;
+  white-space:nowrap;
+  transform-origin:left center;
+  font:700 clamp(22px,3vw,46px)/1 Helvetica,Arial,sans-serif;
+  letter-spacing:-.045em;
+  text-transform:none;
+}
+#mc-panel-about .mc-wheel-pointer{display:none}
+#mc-panel-about .mc-wheel-detail.is-in>*{animation:none}
+#mc-panel-about .mc-wheel-detail.is-in>.mc-wheel-body{
+  animation:mcAboutValueIn .32s ease-out both;
+}
+@keyframes mcAboutValueIn{
+  from{opacity:.45;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #mc-panel-about .mc-wheel-detail.is-in>.mc-wheel-body{animation:none}
+}
+
+html body #mc-panel-about .mc-about-split{container-type:inline-size}
+html body #mc-panel-about .mc-about-split>.mcp-block-head{display:contents}
+html body #mc-panel-about .mc-about-split :is(.mcp-eyebrow,.mcp-h3){
+  grid-column:1/-1;
+  margin:0;
+  padding-inline:var(--in);
+}
+html body #mc-panel-about .mc-about-split .mcp-eyebrow{margin-bottom:14px}
+html body #mc-panel-about .mc-about-split .mcp-h3{
+  font-size:clamp(18px,5.6cqw,76px)!important;
+  letter-spacing:-.035em;
+}
+html body #mc-panel-about .mc-about-split>.mcp-block-body{margin-top:16px!important}
+@media(min-width:901px){
+  html body #mc-panel-about .mc-about-split .mcp-h3{
+    grid-column:1/9;
+    grid-row:2;
+    font-size:clamp(26px,3.8cqw,76px)!important;
+  }
+  html body #mc-panel-about .mc-about-split>.mcp-block-body{
+    grid-column:9/-1!important;
+    grid-row:2;
+    align-self:center;
+    margin-top:0!important;
+  }
+}
