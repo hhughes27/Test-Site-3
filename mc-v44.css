@@ -715,3 +715,15 @@ html body #clarity .mc-cloud-field img{position:absolute;max-width:none;transfor
 /* the footer keeps its normal background: everything from the clarity section stays inside it */
 html body .footer-stage::before{content:none!important;display:none!important}
 /* beams fade a little into the footer; the cloud art is masked in mc-clouds.js so the clouds stay inside the section */
+
+/* clarity (sky): extra layers of small clouds around the words — crisp mid layer, soft near layer with parallax */
+html body #clarity .mc-bank-puffs{position:absolute;pointer-events:none;z-index:4;transform:translate(-50%,-50%)}
+html body #clarity .mc-cloud-bank.is-a .mc-bank-puffs{left:60%;top:58%}
+html body #clarity .mc-cloud-bank.is-b .mc-bank-puffs{left:40%;top:58%}
+html body #clarity .mc-bank-puffs .puff{position:absolute;max-width:none;height:auto;transform:translate(-50%,-50%) scaleX(var(--flip,1));animation-name:mcPuff;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+html body #clarity .mc-bank-puffs .puff.mid{filter:blur(1.1px) brightness(.94);opacity:.95}
+html body #clarity .mc-bank-puffs .puff.near{z-index:2;filter:blur(7px) brightness(.98);opacity:.9;translate:var(--par,0px) 0;animation-name:mcPuffNear}
+@keyframes mcPuff{from{translate:-4px 1px}to{translate:5px -3px}}
+@keyframes mcPuffNear{from{margin-left:-8px}to{margin-left:10px}}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-bank-puffs .puff{animation:none!important}}
+html.mc-dark-mode body #clarity .mc-bank-puffs{display:none}

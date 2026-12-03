@@ -82,6 +82,25 @@
     const labA = mkLabel(word(srcF, 'Finding what matters'), 'cloud-4.webp');
     const labB = mkLabel(word(srcD, 'Doing what matters'), 'cloud-1.webp');
     bankA.appendChild(labA); bankB.appendChild(labB);
+    // extra layers of small clouds around the words: a crisp "mid" layer hugging the ends and underside
+    // of the words (never over the letters), and a soft, out-of-focus "near" layer closest to the viewer
+    // that drifts a little further as the banks slide (parallax)
+    const PUFFS = [
+      // [cloud, x%, y%, width%, layer, flip]
+      [2, -17, 96, 28, 'mid', 0], [3, 116, 92, 25, 'mid', 1], [1, 26, 132, 34, 'mid', 1], [4, 76, 136, 30, 'mid', 0],
+      [1, 2, 168, 58, 'near', 0], [3, 96, 172, 52, 'near', 1], [4, 52, 196, 44, 'near', 0]
+    ];
+    const mkPuffs = (flipAll) => {
+      const d = document.createElement('div');
+      d.className = 'mc-bank-puffs'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = PUFFS.map(([n, x, y, w, layer, f], i) => {
+        const fl = (f ^ flipAll) ? -1 : 1;
+        return `<img class="puff ${layer}" alt="" src="${base}assets/clouds/cloud-${n}.webp" style="left:${flipAll ? 100 - x : x}%;top:${y}%;width:${w}%;--flip:${fl};animation-delay:${-i * 1.7}s;animation-duration:${8 + (i % 4) * 2.5}s">`;
+      }).join('');
+      return d;
+    };
+    const puffA = mkPuffs(0), puffB = mkPuffs(1);
+    bankA.appendChild(puffA); bankB.appendChild(puffB);
     const oldLabels = st.querySelector('.mc-venn-labels');
     // a bright sun glow in the gap where the banks meet (sits over the clouds, under the button)
     const glow = document.createElement('div');
@@ -185,6 +204,13 @@ void main(){
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let live = false, raf = 0, W = 0, H = 0, dpr = 1;
     const SIZE = 0.72; // clouds are a little smaller than the old circles
+    const sec = document.getElementById('clarity') || st;
+    const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const anim = {
+      target: 0, from: 0, start: 0, dur: 1,
+      go(t, now) { this.from = this.value(now); this.target = t; this.start = now; this.dur = reduce ? 1 : (t ? 2800 : 1400); },
+      value(now) { const q = Math.min(1, Math.max(0, (now - this.start) / this.dur)); return this.from + (this.target - this.from) * ease(q); }
+    };
     const frame = (now) => {
       raf = 0;
       const w = st.clientWidth, h = st.clientHeight * 2;
@@ -208,8 +234,20 @@ void main(){
       }
       // black mode: no clouds, the glass circles stay and the sunlight bursts out of their opening
       const isDark = dark(), sz = isDark ? 1 : SIZE;
-      const ax = +ca.getAttribute('cx'), ay = +ca.getAttribute('cy'), ar = +ca.getAttribute('r') * sz;
-      const bx = +cb.getAttribute('cx'), by = +cb.getAttribute('cy'), br = +cb.getAttribute('r') * sz;
+      let ax = +ca.getAttribute('cx'), ay = +ca.getAttribute('cy'), ar = +ca.getAttribute('r') * sz;
+      let bx = +cb.getAttribute('cx'), by = +cb.getAttribute('cy'), br = +cb.getAttribute('r') * sz;
+      // sky mode: the clouds don't follow the scroll step by step. Once the section settles in view they
+      // glide together as one timed animation (and glide apart again if you scroll back up above it).
+      let joinP = 1;
+      if (!isDark) {
+        const secTop = sec.getBoundingClientRect().top, ih = innerHeight;
+        if (anim.target === 0 && secTop < -ih * .06) anim.go(1, now);
+        else if (anim.target === 1 && secTop > ih * .02) anim.go(0, now);
+        joinP = anim.value(now);
+        const R = +ca.getAttribute('r'), mid = (ax + bx) / 2;
+        const half = R * (0.95 + (0.297 - 0.95) * joinP);
+        ax = mid - half; bx = mid + half; by = ay;
+      }
       if (ar > 0) {
         const dist = Math.hypot(bx - ax, by - ay);
         const k = Math.min(1, Math.max(0, (ar + br - dist) / (ar * 0.9)));
@@ -227,9 +265,13 @@ void main(){
           glow.style.transform = `translate(${((ax + bx) / 2 - gs / 2).toFixed(1)}px, ${((ay + by) / 2 - gs / 2).toFixed(1)}px)`;
           glow.style.opacity = kk.toFixed(3);
           // words fade as the banks close in (same timing as before)
-          const lw = st.querySelector('.mc-venn-labels');
-          const lo = lw ? lw.style.opacity : '1';
-          labA.style.opacity = labB.style.opacity = lo === '' ? '1' : lo;
+          const lo = 1 - Math.min(1, Math.max(0, (joinP - .45) / .3));
+          // puffs sit exactly over each word and drift with a little parallax as the banks travel
+          for (const [pf, lb, dir] of [[puffA, labA, 1], [puffB, labB, -1]]) {
+            pf.style.width = lb.offsetWidth + 'px'; pf.style.height = lb.offsetHeight + 'px';
+            pf.style.setProperty('--par', ((1 - joinP) * dir * -R0 * .14).toFixed(1) + 'px');
+          }
+          labA.style.opacity = labB.style.opacity = lo.toFixed(3);
           // Reveal clarity arrives with the sun
           if (result) {
             const ro = Math.min(1, Math.max(0, (kk - 0.18) / 0.32));
