@@ -648,3 +648,40 @@ html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label.is-do::after{
 @keyframes mcWisp{from{translate:-3% 0}to{translate:3% -4%}}
 html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label::after{left:-8%!important;right:-8%!important;bottom:-.42em!important;height:.8em!important;background-size:120% auto!important;background-position:center 42%!important;filter:blur(3px) brightness(.96)!important;
   -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 35%,transparent 100%)}
+
+/* labels live inside the cloud banks so they track them exactly */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-labels{display:none!important}
+html body #clarity .mc-bank-label{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);white-space:nowrap;z-index:3;pointer-events:none}
+html body #clarity .mc-bank-label .w{position:relative;z-index:1;display:block;font:700 clamp(30px,3.4vw,58px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.035em;color:#fff;text-shadow:0 6px 34px rgba(8,30,90,.32)}
+/* real cloud in front: its puffy top edge covers the bottom of the letters */
+html body #clarity .mc-bank-label .veil{position:absolute;z-index:2;left:50%;top:62%;width:125%;max-width:none;transform:translateX(-50%);filter:blur(.6px) brightness(.93);opacity:1;animation:mcWisp 16s ease-in-out infinite alternate}
+html body #clarity .mc-bank-b-flip,html body #clarity .mc-cloud-bank.is-b .mc-bank-label .veil{transform:translateX(-50%) scaleX(-1)}
+/* sharper clouds */
+html body #clarity .mc-cloud-bank .front{filter:blur(1px) brightness(.9) saturate(.9) drop-shadow(0 30px 40px rgba(10,40,110,.16))!important}
+html body #clarity .mc-cloud-bank .back{filter:blur(3px) brightness(.86)!important}
+html body #clarity .mc-cloud-bank{aspect-ratio:1800/806}
+html body #clarity .mc-cloud-bank.is-a .mc-bank-label{left:60%;top:58%}
+html body #clarity .mc-cloud-bank.is-b .mc-bank-label{left:40%;top:58%}
+
+/* clouds breathe and drift (subtle, looping) */
+html body #clarity .mc-cloud-bank .front{animation:mcCloudFront 11s ease-in-out infinite alternate!important;transform-origin:50% 70%}
+html body #clarity .mc-cloud-bank .back{animation:mcCloudBack 15s ease-in-out infinite alternate!important}
+html body #clarity .mc-cloud-bank.is-b .front{animation-duration:13s!important;animation-delay:-4s!important}
+@keyframes mcCloudFront{0%{translate:-2% 0;scale:1}50%{translate:0 -1.2%;scale:1.025}100%{translate:2.2% .4%;scale:1.01}}
+@keyframes mcCloudBack{0%{translate:2% 1%}100%{translate:-3% -2%}}
+html body #clarity .mc-cloud-bank.is-b .front{scale:1;}
+/* smaller cloud wisp over the letters */
+html body #clarity .mc-bank-label .veil{width:95%!important;top:70%!important;animation:mcWisp 9s ease-in-out infinite alternate!important}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-cloud-bank img,html body #clarity .mc-bank-label .veil{animation:none!important}}
+html body #clarity .mc-bank-label .veil{top:56%!important;width:88%!important}
+
+/* varied cloud pieces over the letters: different shapes, sizes, offsets and speeds */
+html body #clarity .mc-bank-label .veil{animation:mcWisp 9s ease-in-out infinite alternate!important}
+html body #clarity .mc-bank-label .veil.v1{left:30%!important;top:58%!important;width:62%!important;filter:blur(.6px) brightness(.94)}
+html body #clarity .mc-bank-label .veil.v2{left:78%!important;top:52%!important;width:48%!important;filter:blur(1.2px) brightness(.9);opacity:.92;animation-duration:12s!important;animation-delay:-5s!important}
+html body #clarity .mc-bank-label .veil.v3{left:54%!important;top:68%!important;width:40%!important;filter:blur(.8px) brightness(.96);animation-duration:7s!important;animation-delay:-2s!important}
+html body #clarity .mc-cloud-bank.is-b .mc-bank-label .veil.v1{transform:translateX(-50%) scaleX(-1)}
+html body #clarity .mc-cloud-bank.is-a .mc-bank-label .veil.v2{transform:translateX(-50%) scaleX(-1)}
+html body #clarity .mc-cloud-bank.is-b .mc-bank-label .veil.v3{transform:translateX(-50%) scaleX(-1) scaleY(.85)}
+/* black mode: no sunburst; the overlap is simply a window onto the sky (the same sky as the footer) */
+html.mc-dark-mode body #clarity .mc-clouds,html.mc-dark-mode body #clarity .clarity-sticky > .mc-clouds{display:none!important}

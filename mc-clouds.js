@@ -47,6 +47,20 @@
       `<div class="mc-cloud-bank is-b"><img class="back" alt="" src="${base}assets/clouds/cloud-3.webp"><img class="front" alt="" src="${base}assets/clouds/cloud-1.webp"></div>`;
     st.insertBefore(art, st.firstChild);
     const bankA = art.children[0], bankB = art.children[1];
+    const srcF = st.querySelector('.clarity-orbit-find .clarity-orbit-copy strong'), srcD = st.querySelector('.clarity-orbit-do .clarity-orbit-copy strong');
+    const word = (el, fb) => { const t = (el ? el.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '') : fb).trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const mkLabel = (txt, cloud) => {
+      const l = document.createElement('div');
+      l.className = 'mc-bank-label';
+      // a few different cloud pieces drifting over the bottom of the letters
+      const pick = cloud === 'cloud-4.webp' ? ['cloud-4', 'cloud-2', 'cloud-1'] : ['cloud-1', 'cloud-3', 'cloud-4'];
+      l.innerHTML = `<span class="w">${txt}</span>` + pick.map((c, i) => `<img class="veil v${i + 1}" alt="" src="${base}assets/clouds/${c}.webp">`).join('');
+      return l;
+    };
+    const labA = mkLabel(word(srcF, 'Finding what matters'), 'cloud-4.webp');
+    const labB = mkLabel(word(srcD, 'Doing what matters'), 'cloud-1.webp');
+    bankA.appendChild(labA); bankB.appendChild(labB);
+    const oldLabels = st.querySelector('.mc-venn-labels');
     // a bright sun glow in the gap where the banks meet (sits over the clouds, under the button)
     const glow = document.createElement('div');
     glow.className = 'mc-sun-glow'; glow.setAttribute('aria-hidden', 'true');
@@ -115,13 +129,13 @@ void main(){
   }
   float aCloud=1.-T;
   // sunbeams where the two meet, pouring downward
-  vec2 v=p-sun; float r=length(v), ang=atan(v.y,v.x);
+  vec2 v=p-sun; float r=length(v), ang=atan(v.y,v.x)+sin(uT*.21)*.045;  // beams sway gently
   float rays=n2(vec2(ang*7.,uT*.12))*.55+n2(vec2(ang*19.+3.,-uT*.09))*.45;
-  rays=pow(rays,2.6)*2.2;
+  rays=pow(rays,2.6)*2.2*(.86+.14*sin(uT*.9+ang*3.));  // and shimmer
   float down=.35+.65*smoothstep(-.2,.85,v.y/max(r,1.));
   float beams=rays*down*(exp(-r/(R*1.9))+.35*exp(-r/(R*5.)))*smoothstep(0.,R*.25,r);
   float core=exp(-r/(R*.16))+exp(-r/(R*.5))*.35;
-  float light=(beams*.7+core)*uK;
+  float light=(beams*.38+core)*uK;
   vec3 lc=vec3(1.,.97,.88);
   col+=lc*core*uK*.5*aCloud;
   vec3 rgb=col+lc*light*(1.-aCloud*.6);
@@ -185,6 +199,10 @@ void main(){
           glow.style.width = glow.style.height = gs.toFixed(1) + 'px';
           glow.style.transform = `translate(${((ax + bx) / 2 - gs / 2).toFixed(1)}px, ${((ay + by) / 2 - gs / 2).toFixed(1)}px)`;
           glow.style.opacity = kk.toFixed(3);
+          // words fade as the banks close in (same timing as before)
+          const lw = st.querySelector('.mc-venn-labels');
+          const lo = lw ? lw.style.opacity : '1';
+          labA.style.opacity = labB.style.opacity = lo === '' ? '1' : lo;
         }
         gl.uniform1f(uDark, 1);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
