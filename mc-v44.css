@@ -764,16 +764,6 @@ html body #work .project .project-stat{gap:clamp(12px,1.2vw,18px)!important}
 html body #work .project .project-stat p{text-transform:none!important;letter-spacing:-.005em!important;font-size:clamp(13px,1.05vw,16px)!important;line-height:1.18!important;overflow-wrap:normal!important;word-break:normal!important}
 html body #work .project .project-stat strong,html body #work .project .project-stat div>span{font-size:clamp(30px,2.75vw,50px)!important}
 html body #work .project .project-stat{padding:14px 16px 14px 18px!important}
-/* sky: scrolling fades only the hero video; the headline and living wordmark stay solid and rise with the
-   page, so they end up sitting in the sky above the intro */
-html:not(.mc-dark-mode) body #top.hero{opacity:1!important}
-html:not(.mc-dark-mode) body #top .hero-video{opacity:var(--mc-hero-vid,1)!important;transition:none!important}
-html:not(.mc-dark-mode) body #top .mc-hero-lockup{opacity:1!important;transform:translateY(var(--mc-lock-y,0px))!important;transition:none!important}
-html:not(.mc-dark-mode) body #top .mc-hero-lockup *{opacity:1!important}
-html:not(.mc-dark-mode) body #top.hero{background:transparent!important;background-color:transparent!important}
-html:not(.mc-dark-mode) body #top.hero::before,html:not(.mc-dark-mode) body #top.hero::after{opacity:var(--mc-hero-vid,1)!important}
-html:not(.mc-dark-mode) body #top .mc-hero-lockup,html:not(.mc-dark-mode) body #top .mc-hero-lockup *{filter:none!important}
-html:not(.mc-dark-mode) body #top .hero-identity{opacity:var(--mc-hero-vid,1)!important}
 /* popouts: no dark bar and no second logo; just Close at the top right, like the work archive */
 html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-panel-head{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;justify-content:flex-end!important;pointer-events:none}
 html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-panel-head .mc-panel-close{pointer-events:auto}
@@ -818,7 +808,6 @@ html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list
 html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell :is(.work-browser-head,.work-list-row,.work-browser-tabs,.work-browser-close,select,.work-filter,[class*="filter"]){border-color:rgba(0,0,0,.14)!important}
 html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-browser-close{color:#1d1d1f!important;background:transparent!important;box-shadow:none!important;outline:0!important}
 html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-browser-tabs button:is(.is-active,[aria-selected="true"]){background:#1d1d1f!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-row:is(.is-active,[aria-selected="true"],:hover){background:#fff!important}
 
 /* colour-mode switch: stacked under the globe; the white circle slides to the chosen mode */
 html body .mc-mode-switch{flex-direction:column!important;position:fixed}
@@ -831,3 +820,58 @@ html body .mc-mode-switch button[aria-pressed="true"]{color:#0b0b0a!important}
 html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn:not(.is-ghost),html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn:not(.is-ghost) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html:not(.mc-dark-mode) body #work-browser.mc-pop #work-browser-title{color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;background:none!important;text-shadow:none!important}
 html body .mc-mode-switch{background:rgba(35,35,35,.27)!important;-webkit-backdrop-filter:blur(24px) saturate(1.25)!important;backdrop-filter:blur(24px) saturate(1.25)!important;border-color:rgba(255,255,255,.48)!important}
+
+/* work archive rows: the current / hovered client becomes a black bar with all its type in white (light grey window);
+   in black mode it inverts the other way, a white bar with black type */
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-rows .work-list-row:is(.is-current,:hover,:focus-visible){background:#1d1d1f!important;border-color:#1d1d1f!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-rows .work-list-row:is(.is-current,:hover,:focus-visible),html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-rows .work-list-row:is(.is-current,:hover,:focus-visible) :is(span,strong,small,sup,*){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-rows .work-list-row:is(.is-current,:hover,:focus-visible) :is(span,small){opacity:.7!important}
+.work-list-rows .work-list-row{transition:background-color .2s ease,color .2s ease,padding .25s ease!important}
+
+/* Reveal clarity: an outline button (clear inside, crisp white outline, white type); fills white on hover */
+html body #clarity .clarity-reveal.clarity-reveal,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal{background:rgba(12,42,120,.16)!important;border:1.5px solid #fff!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;box-shadow:0 6px 26px -8px rgba(8,30,90,.45)!important;transition:background-color .25s ease,color .25s ease!important}
+html body #clarity .clarity-reveal.clarity-reveal,html body #clarity .clarity-reveal.clarity-reveal *,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 8px rgba(8,30,90,.6)!important}
+html body #clarity .clarity-reveal.clarity-reveal:is(:hover,:focus-visible),html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal:is(:hover,:focus-visible){background:#fff!important}
+html body #clarity .clarity-reveal.clarity-reveal:is(:hover,:focus-visible),html body #clarity .clarity-reveal.clarity-reveal:is(:hover,:focus-visible) *,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal:is(:hover,:focus-visible),html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal:is(:hover,:focus-visible) *{color:#0c2a6e!important;-webkit-text-fill-color:#0c2a6e!important;text-shadow:none!important}
+/* sky mode: the button sits on the bright sun, so the outline and type are deep navy (clear inside); fills navy on hover */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal{background:transparent!important;border:1.5px solid #0c2a6e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal *{color:#0c2a6e!important;-webkit-text-fill-color:#0c2a6e!important;text-shadow:none!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal:is(:hover,:focus-visible){background:#0c2a6e!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal:is(:hover,:focus-visible),html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal:is(:hover,:focus-visible) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* black mode: white outline, white type, clear inside; fills white on hover */
+html.mc-dark-mode body #clarity .clarity-reveal.clarity-reveal.clarity-reveal{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* popups: full width, more room; no gradient card at the end; no visible scrollbar */
+html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-body.mcp-body{max-width:none!important;margin:0!important;--pad:clamp(28px,4.2vw,88px);padding:0 var(--pad) var(--pad)!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-body :is(.mcp-hero-copy,.mcp-block-body,.mcp-top-copy)>p{max-width:46rem}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-cta.mcp-cta{background:none!important;background-image:none!important;border:0!important;border-top:1px solid var(--gridline)!important;border-radius:0!important;box-shadow:none!important;margin-top:clamp(24px,3vw,48px)!important;padding-top:clamp(40px,5vw,80px)!important;padding-bottom:clamp(20px,3vw,40px)!important}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mcp-cta.mcp-cta :is(h3,p,span){color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mcp-cta.mcp-cta :is(h3,p,span){color:#f5f5f7!important;-webkit-text-fill-color:#f5f5f7!important}
+html body :is(dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell,#work-browser.mc-pop .work-browser-shell,#work-browser.mc-pop .work-browser-shell *){scrollbar-width:none!important;-ms-overflow-style:none}
+html body :is(dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell,#work-browser.mc-pop .work-browser-shell,#work-browser.mc-pop .work-browser-shell *)::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-pop-grid{left:var(--pad)!important;right:var(--pad)!important}
+
+/* discipline tabs: the selection pill slides to the tab you pick */
+html body #capabilities .discipline-tabs{position:relative!important}
+html body #capabilities .discipline-tabs .mc-tab-pill{position:absolute;top:0;left:0;height:0;width:0;border-radius:999px;background:rgba(255,255,255,.15);pointer-events:none;z-index:0;transition:transform .42s cubic-bezier(.23,1,.32,1),width .42s cubic-bezier(.23,1,.32,1),height .2s;will-change:transform}
+html body #capabilities .discipline-tabs.has-pill .discipline-tab{background:transparent!important;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){html body #capabilities .discipline-tabs .mc-tab-pill{transition:none}}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-endbar.mcp-endbar{background:none!important;border:0!important;border-top:1px solid var(--gridline)!important;border-radius:0!important;padding-left:var(--in)!important;padding-right:var(--in)!important}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mcp-endbar.mcp-endbar :is(h2,h3,p,span){color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-panel-close{background:#f5f5f7!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mc-panel-close{background:#1c1c1e!important}
+/* Reveal clarity hover (sky): fills white, navy type; a soft shadow and the sun's shine make it pop */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal:is(:hover,:focus-visible){background:#fff!important;border-color:#fff!important;box-shadow:0 8px 30px -8px rgba(8,30,90,.45),0 0 0 1px rgba(12,42,110,.12)!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal:is(:hover,:focus-visible),html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal:is(:hover,:focus-visible) *{color:#0c2a6e!important;-webkit-text-fill-color:#0c2a6e!important}
+/* Reveal clarity (sky): white outline, frosted-glass fill you can still see through, navy type; no arrow */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal.clarity-reveal.clarity-reveal{background:rgba(255,255,255,.3)!important;border:1.5px solid #fff!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;box-shadow:0 8px 28px -10px rgba(8,30,90,.4),inset 0 1px 0 rgba(255,255,255,.7)!important}
+html body #clarity .clarity-reveal span[aria-hidden="true"]{display:none!important}
+/* performance: blur the sky video at a quarter size and scale it up (looks the same, a fraction of the work per frame) */
+html.mc-sky-mode:not(.mc-night-mode) body .mc-sky-frame video{width:25%!important;height:25%!important;transform-origin:0 0!important;transform:translate(-6vw,-6vh) scale(4.48)!important;filter:blur(6px) saturate(1.6) brightness(.78) contrast(1.1)!important;will-change:transform}
+/* front cloud banks: a clearer slow drift, gentle turn and breathing scale (both clouds out of step) */
+html body #clarity .mc-cloud-bank .front{animation:mcCloudFront2 9s ease-in-out infinite alternate!important;transform-origin:50% 65%!important}
+html body #clarity .mc-cloud-bank.is-b .front{animation-duration:10.5s!important;animation-delay:-4s!important}
+html body #clarity .mc-cloud-bank .back{animation:mcCloudBack2 13s ease-in-out infinite alternate!important;transform-origin:50% 60%!important}
+@keyframes mcCloudFront2{0%{translate:-3.5% .6%;rotate:-1.6deg;scale:1}35%{translate:-.5% -1.6%;rotate:.4deg;scale:1.035}70%{translate:2.5% -.4%;rotate:1.4deg;scale:1.015}100%{translate:4% 1%;rotate:.6deg;scale:1.045}}
+@keyframes mcCloudBack2{0%{translate:3% 1.2%;rotate:1deg}100%{translate:-4% -2%;rotate:-1.2deg}}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-cloud-bank :is(.front,.back){animation:none!important}}

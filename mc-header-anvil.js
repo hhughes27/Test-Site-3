@@ -169,7 +169,7 @@ if (link && img) {
   const frame=now=>{
     raf=0;if(!ready)return;
     const dt=lastT?Math.min(64,now-lastT):16;lastT=now;const target=scrollY;
-    ys=motion.matches?target:ys+(target-ys)*(1-Math.exp(-dt/90));if(Math.abs(target-ys)<.3)ys=target;
+    ys=(motion.matches||window.mcLenis)?target:ys+(target-ys)*(1-Math.exp(-dt/90));if(Math.abs(target-ys)<.3)ys=target;
     const s=pathAt(Math.min(ys,T));const end=meta.bounds.at(-1),halfH=s.w*(end.height/end.width)/2;
     if(motion.matches){
       document.body.classList.remove('mc-anvil-ready');canvas.style.opacity='1';

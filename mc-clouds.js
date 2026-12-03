@@ -241,7 +241,7 @@ void main(){
         // back up), smoothed a touch so it glides instead of stepping
         const raw = Math.min(1, Math.max(0, (-secTop - ih * .15) / (ih * .45)));
         const dtc = Math.min(100, anim.t ? now - anim.t : 16); anim.t = now;
-        anim.p += (raw - anim.p) * (reduce ? 1 : 1 - Math.exp(-dtc / 110));
+        anim.p += (raw - anim.p) * ((reduce || window.mcLenis) ? 1 : 1 - Math.exp(-dtc / 110));
         if (Math.abs(raw - anim.p) < .001) anim.p = raw;
         joinP = ease(anim.p);
         const R = +ca.getAttribute('r'), mid = (ax + bx) / 2;

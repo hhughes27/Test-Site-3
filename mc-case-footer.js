@@ -27,7 +27,7 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
 .mcf-social{display:flex;flex-direction:column;gap:18px}
 .mcf-social svg{width:15px;height:15px;fill:#fff}
 .mcf-word{display:flex;justify-content:center;margin-top:clamp(24px,4vh,48px)}
-.mcf-word video,.mcf-word img{width:min(68vw,1120px);height:auto;display:block}
+.mcf-word video,.mcf-word img{width:75.5vw;max-width:none;height:auto;display:block}
 @media (max-width:800px){.mcf-util{grid-template-columns:1fr 1fr}.mcf-social{flex-direction:row}.mcf-word video,.mcf-word img{width:92vw}}
 `;
   const st = document.createElement('style');

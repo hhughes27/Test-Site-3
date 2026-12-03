@@ -726,21 +726,6 @@ ready(() => {
   });
 });
 
-/* sky: hero video fades as you scroll; the lockup stays and moves up with the page */
-ready(() => {
-  const hero = document.getElementById('top');
-  if (!hero) return;
-  let raf = 0;
-  const run = () => {
-    raf = 0;
-    const y = scrollY, ih = innerHeight;
-    hero.style.setProperty('--mc-hero-vid', Math.max(0, 1 - y / (ih * .55)).toFixed(3));
-    hero.style.setProperty('--mc-lock-y', (-Math.min(y, ih * 1.4)).toFixed(1) + 'px');
-  };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
-  addEventListener('resize', run); run();
-});
-
 /* popups open without a modal layer so the logo and globe stay sharp and usable on top of them */
 (() => {
   const isPop = (d) => d.matches && d.matches('dialog.mc-content-panel[data-mcp], #work-browser');
@@ -778,4 +763,41 @@ ready(() => {
   });
   new MutationObserver(sync).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
 })();
+
+/* discipline tabs: a single pill that slides under whichever tab is selected */
+ready(() => {
+  const tabs = document.querySelector('#capabilities .discipline-tabs');
+  if (!tabs) return;
+  const pill = document.createElement('span');
+  pill.className = 'mc-tab-pill'; pill.setAttribute('aria-hidden', 'true');
+  tabs.prepend(pill); tabs.classList.add('has-pill');
+  const place = () => {
+    const a = tabs.querySelector('.discipline-tab.is-active, .discipline-tab[aria-selected="true"]');
+    if (!a) return;
+    pill.style.width = a.offsetWidth + 'px'; pill.style.height = a.offsetHeight + 'px';
+    pill.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+  };
+  new MutationObserver(place).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+  addEventListener('resize', place); addEventListener('load', place);
+  (document.fonts?.ready || Promise.resolve()).then(place); place();
+});
+
+/* colour-mode switch: centred under the globe */
+ready(() => {
+  const globe = document.querySelector('.globe-menu-toggle');
+  if (!globe) return;
+  const fix = () => {
+    const sw = document.querySelector('.mc-mode-switch');
+    if (!sw) return;
+    const r = globe.getBoundingClientRect(), w = sw.offsetWidth;
+    if (!r.width || !w) return;
+    const cx = r.left + r.width / 2;
+    sw.style.setProperty('right', (innerWidth - cx - w / 2).toFixed(1) + 'px', 'important');
+    sw.style.setProperty('left', 'auto', 'important');
+  };
+  addEventListener('resize', () => setTimeout(fix, 30));
+  addEventListener('load', fix);
+  new MutationObserver(fix).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(fix, 300); fix();
+});
 })();
