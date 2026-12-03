@@ -727,3 +727,8 @@ html body #clarity .mc-bank-puffs .puff.near{z-index:2;filter:blur(7px) brightne
 @keyframes mcPuffNear{from{margin-left:-8px}to{margin-left:10px}}
 @media (prefers-reduced-motion:reduce){html body #clarity .mc-bank-puffs .puff{animation:none!important}}
 html.mc-dark-mode body #clarity .mc-bank-puffs{display:none}
+
+/* sky mode: the clouds animate on their own, so the section only holds briefly before you scroll on */
+html.mc-has-clouds:not(.mc-dark-mode) body section#clarity.clarity-section{height:128svh!important;min-height:0!important}
+/* black mode: where the black melts into the sky, the side edges fade softly into the sky border instead of a hard line */
+html.mc-dark-mode body section#clarity#clarity{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 72vh),transparent calc(100% - 40vh)),linear-gradient(90deg,transparent 16px,#000 140px,#000 calc(100% - 140px),transparent calc(100% - 16px));mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 72vh),transparent calc(100% - 40vh)),linear-gradient(90deg,transparent 16px,#000 140px,#000 calc(100% - 140px),transparent calc(100% - 16px));-webkit-mask-composite:source-over;mask-composite:add}

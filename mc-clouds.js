@@ -206,11 +206,7 @@ void main(){
     const SIZE = 0.72; // clouds are a little smaller than the old circles
     const sec = document.getElementById('clarity') || st;
     const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const anim = {
-      target: 0, from: 0, start: 0, dur: 1,
-      go(t, now) { this.from = this.value(now); this.target = t; this.start = now; this.dur = reduce ? 1 : (t ? 2800 : 1400); },
-      value(now) { const q = Math.min(1, Math.max(0, (now - this.start) / this.dur)); return this.from + (this.target - this.from) * ease(q); }
-    };
+    const anim = { p: 0 };
     const frame = (now) => {
       raf = 0;
       const w = st.clientWidth, h = st.clientHeight * 2;
@@ -241,9 +237,12 @@ void main(){
       let joinP = 1;
       if (!isDark) {
         const secTop = sec.getBoundingClientRect().top, ih = innerHeight;
-        if (anim.target === 0 && secTop < -ih * .06) anim.go(1, now);
-        else if (anim.target === 1 && secTop > ih * .02) anim.go(0, now);
-        joinP = anim.value(now);
+        // scroll-driven: the clouds come together over a short stretch of scroll (and part again on the way
+        // back up), smoothed a touch so it glides instead of stepping
+        const raw = Math.min(1, Math.max(0, (ih * .42 - secTop) / (ih * .58)));
+        anim.p += (raw - anim.p) * (reduce ? 1 : .14);
+        if (Math.abs(raw - anim.p) < .001) anim.p = raw;
+        joinP = ease(anim.p);
         const R = +ca.getAttribute('r'), mid = (ax + bx) / 2;
         const half = R * (0.95 + (0.297 - 0.95) * joinP);
         ax = mid - half; bx = mid + half; by = ay;
@@ -278,6 +277,12 @@ void main(){
             result.style.setProperty('opacity', ro.toFixed(3), 'important');
             result.style.setProperty('pointer-events', ro > 0.5 ? 'auto' : 'none', 'important');
           }
+        }
+        // black mode: Reveal clarity stays hidden until the sky opens up where the circles overlap
+        if (isDark && result) {
+          const kd = k * k * (3 - 2 * k), ro = Math.min(1, Math.max(0, (kd - 0.3) / 0.45));
+          result.style.setProperty('opacity', ro.toFixed(3), 'important');
+          result.style.setProperty('pointer-events', ro > 0.5 ? 'auto' : 'none', 'important');
         }
         gl.uniform1f(uDark, 1);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
