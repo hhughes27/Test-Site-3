@@ -239,8 +239,9 @@ void main(){
         const secTop = sec.getBoundingClientRect().top, ih = innerHeight;
         // scroll-driven: the clouds come together over a short stretch of scroll (and part again on the way
         // back up), smoothed a touch so it glides instead of stepping
-        const raw = Math.min(1, Math.max(0, (ih * .42 - secTop) / (ih * .58)));
-        anim.p += (raw - anim.p) * (reduce ? 1 : .14);
+        const raw = Math.min(1, Math.max(0, (-secTop - ih * .15) / (ih * .45)));
+        const dtc = Math.min(100, anim.t ? now - anim.t : 16); anim.t = now;
+        anim.p += (raw - anim.p) * (reduce ? 1 : 1 - Math.exp(-dtc / 110));
         if (Math.abs(raw - anim.p) < .001) anim.p = raw;
         joinP = ease(anim.p);
         const R = +ca.getAttribute('r'), mid = (ax + bx) / 2;

@@ -729,6 +729,17 @@ html body #clarity .mc-bank-puffs .puff.near{z-index:2;filter:blur(7px) brightne
 html.mc-dark-mode body #clarity .mc-bank-puffs{display:none}
 
 /* sky mode: the clouds animate on their own, so the section only holds briefly before you scroll on */
-html.mc-has-clouds:not(.mc-dark-mode) body section#clarity.clarity-section{height:128svh!important;min-height:0!important}
+html.mc-has-clouds:not(.mc-dark-mode) body section#clarity.clarity-section{height:180svh!important;min-height:0!important}
 /* black mode: where the black melts into the sky, the side edges fade softly into the sky border instead of a hard line */
 html.mc-dark-mode body section#clarity#clarity{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 72vh),transparent calc(100% - 40vh)),linear-gradient(90deg,transparent 16px,#000 140px,#000 calc(100% - 140px),transparent calc(100% - 16px));mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 72vh),transparent calc(100% - 40vh)),linear-gradient(90deg,transparent 16px,#000 140px,#000 calc(100% - 140px),transparent calc(100% - 16px));-webkit-mask-composite:source-over;mask-composite:add}
+
+/* Reveal clarity: clear glass (all modes) */
+html body #clarity .clarity-reveal,html.mc-has-clouds body #clarity .clarity-reveal{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6) brightness(1.12)!important;backdrop-filter:blur(18px) saturate(1.6) brightness(1.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 10px 34px -12px rgba(8,30,90,.45)!important}
+html body #clarity .clarity-reveal,html body #clarity .clarity-reveal *{color:#fff!important;text-shadow:0 1px 10px rgba(8,30,90,.55)!important}
+html body #clarity .clarity-reveal:hover{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.24))!important}
+/* footer: only a little room under the morphing wordmark */
+html body .site-footer{padding-bottom:10px!important}
+html body .site-footer .footer-living-wordmark{margin-bottom:0!important}
+/* sky mode: the button sits on the bright sun, so the glass is frosted and the type is deep navy */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.22))!important;border-color:rgba(255,255,255,.95)!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal *{color:#0c2a6e!important;text-shadow:none!important}

@@ -68,13 +68,13 @@ html body .site-footer .footer-utility{position:relative!important;overflow:visi
 .pk-arms{transform:translateY(170px);transition:transform .26s cubic-bezier(.55,0,1,.45) 0s}
 .pk-arm-l{transform-origin:163px 129px;rotate:-8deg}
 .pk-arm-r{transform-origin:300px 121px;rotate:8deg}
-.is-crushed .pk-body{transform:translateY(124px) scale(1.08,.84);transition:transform .24s cubic-bezier(.55,0,1,.45) 0s}
+.is-crushed .pk-body{transform:translateY(124px) scale(1.08,.84);transition:transform .14s cubic-bezier(.5,0,.9,.5) 0s}
 .is-crushed .pk-low{opacity:0;transition:none}
 .is-crushed .pk-a{animation:none;opacity:1}
 .is-crushed .pk-b{animation:none;opacity:0}
-.is-crushed .pk-arms{transform:none;transition:transform .42s cubic-bezier(.34,1.56,.64,1) .26s}
-.is-crushed .pk-arm-l{animation:pk-flail-l .46s ease-in-out .6s infinite alternate}
-.is-crushed .pk-arm-r{animation:pk-flail-r .4s ease-in-out .64s infinite alternate}
+.is-crushed .pk-arms{transform:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1) .06s}
+.is-crushed .pk-arm-l{animation:pk-flail-l .4s ease-in-out .2s infinite alternate}
+.is-crushed .pk-arm-r{animation:pk-flail-r .36s ease-in-out .24s infinite alternate}
 @keyframes pk-flail-l{from{rotate:-24deg}to{rotate:-2deg}}
 @keyframes pk-flail-r{from{rotate:22deg}to{rotate:0deg}}
 /* Near impact, center the gaze, then lift only the pupils under the raised brow. */
@@ -181,7 +181,7 @@ if (link && img) {
         const endScroll=Math.max(T+1,document.documentElement.scrollHeight-innerHeight-2),p=clamp((ys-T)/Math.max(1,endScroll-T));
         const land=lineY()-halfH;s.x=lerp(s.x,headX(),smooth(p));s.y=Math.min(land,lerp(s.y,land,p*p));
         const bottom=s.y+halfH;
-        if(!crushed&&p>0&&bottom>=headTop()-4)setCrushed(true);
+        if(!crushed&&p>0&&bottom>=headTop()-10)setCrushed(true);
         else if(crushed&&(p<=0||bottom<headTop()-18))setCrushed(false);
       }
     }
