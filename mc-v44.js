@@ -634,16 +634,6 @@
       shared.selectCapability('cap-demand');
     }
 
-    // Keep the rotating values treatment on Careers only.
-    ['mc-panel-careers'].forEach((id) => {
-      const p = document.getElementById(id);
-      const vals = p?.querySelector('.mcp-values');
-      if (!vals) return;
-      const items = [...vals.querySelectorAll('.mcp-value')].map((v) => ({ label: text(v, 'h4'), big: text(v, '.mcp-num'), title: text(v, 'h4'), body: text(v, 'p') }));
-      const w = wheel(items, { label: 'Our values', className: 'is-values', interval: 3200 });
-      vals.replaceWith(w);
-    });
-
     const modes = document.querySelector('#mc-panel-how-we-work .mcp-modes');
     if (modes) {
       const entries = [...modes.querySelectorAll('.mcp-mode')].map((mode) => ({

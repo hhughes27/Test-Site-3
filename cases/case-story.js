@@ -53,7 +53,12 @@
     for (const a of links) {
       const on = a.hash === '#' + active.id;
       a.setAttribute('aria-current', on ? 'true' : 'false');
-      if (on && a.closest('.cx-chips')) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+      const rail = on && a.closest('.cx-chips ol');
+      if (rail) {
+        const chip = a.getBoundingClientRect();
+        const strip = rail.getBoundingClientRect();
+        rail.scrollLeft += chip.left + chip.width / 2 - strip.left - strip.width / 2;
+      }
     }
   }
 

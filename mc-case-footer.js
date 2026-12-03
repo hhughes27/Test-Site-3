@@ -10,9 +10,6 @@
   const css = `
 .mcf-reveal{position:relative;height:var(--mcf-h,64vh);clip-path:inset(0);margin:0}
 html:has(.mcf-reveal){overscroll-behavior-y:none}
-html.mc-case-scroll-stop:not(.lenis-smooth){scroll-snap-type:y proximity}
-.mcf-scroll-stop{height:1px;margin-top:-1px;pointer-events:none;scroll-snap-align:end;scroll-snap-stop:always}
-.mcf-reveal{scroll-snap-align:end}
 .mcf-pin{position:fixed;left:0;right:0;bottom:0;overflow:hidden;color:#fff;z-index:0}
 .mcf-reveal.is-taller-than-viewport .mcf-pin{position:absolute}
 .mcf-sky{position:absolute;inset:-6%;background:#3f78d8 center/cover no-repeat url("${base}assets/video/sky-loop-poster.jpg")}
@@ -71,12 +68,6 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
   layout.after(sec);
 
   if (layout.querySelector('.cx-more-head')) {
-    const stop = document.createElement('div');
-    stop.className = 'mcf-scroll-stop';
-    stop.setAttribute('aria-hidden', 'true');
-    sec.before(stop);
-    document.documentElement.classList.add('mc-case-scroll-stop');
-
     // Lenis scrolls programmatically, so its wheel gestures need their own stop.
     // Keep consuming the tail of the same gesture until the wheel goes quiet.
     const gestureGap = 200;
@@ -101,7 +92,7 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
 
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (!held) lenis.scrollTo(Math.floor(scrollY + distance), { immediate: true });
+      if (!held) lenis.scrollTo(Math.floor(scrollY + distance), { lerp: 0.1, programmatic: false });
       held = true;
     }, { capture: true, passive: false });
   }
