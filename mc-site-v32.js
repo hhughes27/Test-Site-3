@@ -9,7 +9,19 @@ const interest=document.getElementById('mc-inquiry-type');
 const mobileScrollLock=()=>document.body.classList.toggle('mc-v32-modal-open',Object.values(panels).some(d=>d?.open)||contact?.open);
 function closeMenu(){const toggle=document.querySelector('.globe-menu-toggle');if(document.body.classList.contains('menu-open')&&toggle)toggle.click();}
 function closePanels(){for(const d of Object.values(panels))if(d?.open)d.close();}
-function openPanel(name){const dialog=panels[name];if(!dialog)return;closeMenu();if(contact?.open)contact.close();closePanels();dialog.showModal();dialog.scrollTop=0;mobileScrollLock();}
+function openPanel(name){
+ const requested=panels[name];
+ if(!requested)return;
+ const shared=panels['cap-demand'];
+ const useShared=requested.matches('.mc-capability-deep-dive')&&shared?.selectCapability;
+ const dialog=useShared?shared:requested;
+ closeMenu();
+ if(contact?.open)contact.close();
+ if(useShared)shared.selectCapability(name);
+ if(!dialog.open){closePanels();dialog.showModal();}
+ dialog.scrollTop=0;
+ mobileScrollLock();
+}
 function openContact(preset){closeMenu();closePanels();if(!contact)return;if(interest)interest.value=preset||'General';if(!contact.open)contact.showModal();mobileScrollLock();contact.querySelector('input[name="first_name"]')?.focus({preventScroll:true});}
 // Capture navigation clicks before unrelated legacy click handlers can alter focus or navigate away.
 document.addEventListener('click',(event)=>{

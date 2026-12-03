@@ -425,7 +425,6 @@
       ['300%', 'Increase in website conversions YoY', 'Bethel University'],
     ],
   };
-  const ALL_PROOF = [...PROOF.brand, ...PROOF.media, ...PROOF.tech];
 
   // A cylinder of words: the centred item is lit, the rest tilt away and blur.
   // items: [{label, big, title, body, foot}]
@@ -444,24 +443,15 @@
     });
     const d = (s) => box.querySelector(s);
     const count = d('.mc-wheel-count');
-    const countNumber = document.createTextNode('');
     const formatNumber = (n) => String(n).padStart(2, '0');
-    if (opts.arc) count.append(countNumber, ' / ' + formatNumber(items.length));
     let pos = 0, target = 0, raf = 0, timer = 0, acc = 0;
     const render = () => {
-      const step = opts.arc ? 12 : 360 / Math.max(14, items.length * 1.6);
-      const R = drum.clientHeight * (opts.arc ? 0.72 : 0.42);
+      const step = 360 / Math.max(14, items.length * 1.6);
+      const R = drum.clientHeight * 0.42;
       rows.forEach((b, i) => {
         const delta = i - pos, ang = delta * step, abs = Math.abs(ang);
         const vis = abs < 88;
-        if (opts.arc) {
-          const radians = ang * Math.PI / 180;
-          const x = R * (Math.cos(radians) - 1);
-          const y = R * Math.sin(radians);
-          b.style.transform = `translate(${x}px, calc(-50% + ${y}px)) rotate(${ang}deg)`;
-        } else {
-          b.style.transform = `translateY(-50%) translateZ(${-R}px) rotateX(${-ang}deg) translateZ(${R}px)`;
-        }
+        b.style.transform = `translateY(-50%) translateZ(${-R}px) rotateX(${-ang}deg) translateZ(${R}px)`;
         b.style.opacity = vis ? String(Math.max(0, 1 - abs / 80) ** 1.2) : '0';
         b.style.filter = `blur(${Math.min(6, abs / 12).toFixed(2)}px)`;
         b.style.visibility = vis ? 'visible' : 'hidden';
@@ -472,8 +462,7 @@
     };
     const show = (i) => {
       const it = items[i];
-      if (opts.arc) countNumber.data = formatNumber(i + 1);
-      else count.textContent = `${formatNumber(i + 1)} / ${formatNumber(items.length)}`;
+      count.textContent = `${formatNumber(i + 1)} / ${formatNumber(items.length)}`;
       d('.mc-wheel-big').textContent = it.big || '';
       d('.mc-wheel-title').textContent = it.title || '';
       d('.mc-wheel-body').textContent = it.body || '';
@@ -532,10 +521,10 @@
     const W = 900, H = 300;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, wrap);
     for (let i = 1; i < 6; i++) el('line', { x1: (W / 6) * i, x2: (W / 6) * i, y1: 0, y2: H, class: 'hair' }, svg);
-    const d = 'M0,262 C160,258 240,236 330,180 C420,124 470,70 600,62 C700,56 760,96 900,170';
+    const d = 'M0,262 C225,262 275,82 450,82 C625,82 675,262 900,262';
     el('path', { d: d + ' L900,300 L0,300 Z', class: 'area' }, svg);
     el('path', { d, class: 'line', pathLength: 1 }, svg);
-    const at = [[300, 198], [600, 62], [860, 150]];
+    const at = [[205, 197], [450, 82], [695, 197]];
     const labels = document.createElement('div');
     labels.className = 'mc-curve-labels';
     modes.forEach((m, i) => {
@@ -609,37 +598,59 @@
       w.prepend(head);
     });
 
-    // Capability deep dives: every service across the three phases in one wheel.
-    const DEEP = { 'mc-panel-cap-brand': PROOF.brand, 'mc-panel-cap-demand': PROOF.media, 'mc-panel-cap-tech': PROOF.tech };
-    document.querySelectorAll('dialog.mc-capability-deep-dive').forEach((p) => {
-      const proof = DEEP[p.id] || ALL_PROOF;
-      const phases = [...p.querySelectorAll('.mcp-phase')];
-      const items = [];
-      phases.forEach((ph, pi) => {
-        const t = text(ph, 'h4');
-        ph.querySelectorAll('li').forEach((li) => {
-          const pr = proof[items.length % proof.length];
-          items.push({ label: li.textContent.trim(), big: pr[0], title: pr[1], body: `Phase ${String(pi + 1).padStart(2, '0')}: ${t}`, foot: 'From the work: ' + pr[2] });
-        });
-      });
-      if (!items.length) return;
-      const sec = document.createElement('section');
-      sec.className = 'mcp-block mc-wheel-block';
-      sec.innerHTML = `<div class="mcp-block-head"><span class="mcp-eyebrow">${items.length} services · scroll to explore</span><h3 class="mcp-h3">Everything we do.</h3></div>`;
-      sec.appendChild(wheel(items, { label: 'Services', className: 'is-services' }));
-      const phaseBlock = p.querySelector('.mcp-phases')?.closest('.mcp-block');
-      (phaseBlock || p.querySelector('.mcp-cta'))?.before(sec);
-    });
+    // Use one window for all three deep dives. Only swap the content inside it.
+    const shared = document.getElementById('mc-panel-cap-demand');
+    const shell = shared?.querySelector('.mc-content-shell');
+    const disciplines = [
+      ['cap-demand', 'Media & Demand'], ['cap-brand', 'Brand'], ['cap-tech', 'UX & Technology'],
+    ].map(([key, label]) => ({ key, label, body: document.querySelector(`#mc-panel-${key} .mcp-body`) }));
+    if (shell && disciplines.every(({ body }) => body)) {
+      const nav = document.createElement('nav');
+      nav.className = 'mc-discipline-nav';
+      nav.setAttribute('aria-label', 'Explore capabilities');
+      shell.querySelector('.mc-content-panel-head').prepend(nav);
+      for (const discipline of disciplines) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = discipline.label;
+        button.addEventListener('click', () => shared.selectCapability(discipline.key));
+        discipline.button = button;
+        discipline.body.classList.add('mc-discipline-body');
+        nav.append(button);
+        shell.append(discipline.body);
+      }
+      shared.selectCapability = (key) => {
+        const active = disciplines.find((item) => item.key === key);
+        if (!active || !active.body.hidden && shared.dataset.discipline === key) return;
+        shared.dataset.discipline = key;
+        shared.setAttribute('aria-label', active.label);
+        shared.querySelector('.mc-panel-close').setAttribute('aria-label', `Close ${active.label}`);
+        for (const { body, button } of disciplines) {
+          body.hidden = body !== active.body;
+          button.setAttribute('aria-pressed', String(body === active.body));
+        }
+        shell.scrollTop = 0;
+      };
+      shared.selectCapability('cap-demand');
+    }
 
-    // About + Careers: values as a wheel.
-    ['mc-panel-about', 'mc-panel-careers'].forEach((id) => {
+    // Keep the rotating values treatment on Careers only.
+    ['mc-panel-careers'].forEach((id) => {
       const p = document.getElementById(id);
       const vals = p?.querySelector('.mcp-values');
       if (!vals) return;
       const items = [...vals.querySelectorAll('.mcp-value')].map((v) => ({ label: text(v, 'h4'), big: text(v, '.mcp-num'), title: text(v, 'h4'), body: text(v, 'p') }));
-      const w = wheel(items, { label: 'Our values', className: 'is-values', interval: 3200, arc: id === 'mc-panel-about' });
+      const w = wheel(items, { label: 'Our values', className: 'is-values', interval: 3200 });
       vals.replaceWith(w);
     });
+
+    const modes = document.querySelector('#mc-panel-how-we-work .mcp-modes');
+    if (modes) {
+      const entries = [...modes.querySelectorAll('.mcp-mode')].map((mode) => ({
+        c: mode.style.getPropertyValue('--c'), t: text(mode, 'h4'), p: text(mode, 'p'),
+      }));
+      modes.before(curve(entries));
+    }
 
     // Start and stop wheels with their popup.
     panels.forEach((p) => {

@@ -131,7 +131,7 @@ if (link && img) {
   const DROP=64,GROW=1.25;
   // Start the reaction just before the anvil visually reaches the top of his head.
   // Keeping a wider reset gap prevents flicker when the user scrolls slowly near impact.
-  const IMPACT_LEAD=44,IMPACT_RESET=54;
+  const IMPACT_LEAD=16,IMPACT_RESET=28;
   const smallW=()=>Math.max(40,markH*1.05);
   const headX=()=>{if(!peeker)return x0;const r=peeker.getBoundingClientRect();return r.left+r.width*HEAD_FRAC;};
   const headTop=()=>{const r=peeker.getBoundingClientRect();return r.top+r.height*(24/VB_H);};
@@ -183,9 +183,15 @@ if (link && img) {
       if(peeker){
         const endScroll=Math.max(T+1,document.documentElement.scrollHeight-innerHeight-2),p=clamp((ys-T)/Math.max(1,endScroll-T));
         const land=lineY()-halfH;s.x=lerp(s.x,headX(),smooth(p));s.y=Math.min(land,lerp(s.y,land,p*p));
-        const bottom=s.y+halfH;
-        if(!crushed&&p>0&&bottom>=headTop()-IMPACT_LEAD)setCrushed(true);
-        else if(crushed&&(p<=0||bottom<headTop()-IMPACT_RESET))setCrushed(false);
+        // Test the rendered approach even before the final landing phase begins.
+        const bounds = meta.bounds[Math.round(s.turn * (meta.count - 1))];
+        const scale = lerp(markH / meta.bounds[0].height, s.w / end.width, s.turn);
+        const aligned = Math.abs(s.x - headX()) <= bounds.width * scale / 2;
+        const crown = headTop();
+        const gap = crown - (s.y + bounds.height * scale / 2);
+        const visible = crown >= 0 && crown < innerHeight;
+        const lead = crushed ? IMPACT_RESET : IMPACT_LEAD;
+        setCrushed(visible && aligned && gap <= lead);
       }
     }
     if(hit&&crushed){const h=s.w*(end.height/end.width);hit.style.setProperty('--anvil-w',s.w.toFixed(1)+'px');hit.style.setProperty('--anvil-h',h.toFixed(1)+'px');hit.style.setProperty('--anvil-dy',(lineY()-(s.y+h/2)).toFixed(1)+'px');}

@@ -917,6 +917,71 @@ html body #mc-panel-about .mc-about-split .mcp-h3{
   letter-spacing:-.035em;
 }
 html body #mc-panel-about .mc-about-split>.mcp-block-body{margin-top:16px!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-pop-grid{display:none!important}
+html body #mc-panel-about :is(.mc-about-team,.mcp-block:has(.mcp-values))>:is(.mcp-block-head,.mcp-block-body){
+  grid-column:1/-1!important;
+}
+html body #mc-panel-about :is(.mc-about-team,.mcp-block:has(.mcp-values))>.mcp-block-body{
+  margin-top:24px!important;
+}
+.mc-about-team .mcp-link{display:inline-flex;margin-top:28px}
+html body #mc-panel-about .mcp-values{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:24px!important;
+}
+html body #mc-panel-about .mcp-value{
+  padding:18px 0!important;
+  background:none!important;
+  border:0!important;
+  border-top:1px solid var(--gridline)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html body #mc-panel-about .mcp-value h4{
+  font:700 clamp(19px,2.3vw,32px)/1 Helvetica,Arial,sans-serif!important;
+  text-transform:none!important;
+}
+html body dialog[data-mcp] .mcp-block:has(.mc-curve)>.mcp-block-body{padding-inline:var(--in)!important}
+html body #mc-panel-how-we-work .mc-curve{color:var(--paper);margin-bottom:20px}
+#mc-panel-how-we-work .mc-curve .line{stroke:currentColor}
+#mc-panel-how-we-work .mc-curve .area{fill:currentColor;opacity:.08}
+#mc-panel-how-we-work .mc-curve .hair{stroke:currentColor;opacity:.13}
+#mc-panel-how-we-work .mc-curve .pt{stroke:currentColor}
+#mc-panel-how-we-work .mc-curve-label span{display:none}
+.mc-discipline-nav{
+  display:flex;align-items:center;gap:4px;max-width:100%;overflow:auto;
+  margin-right:auto;pointer-events:auto;border:1px solid var(--gridline);border-radius:999px;padding:3px;
+}
+.mc-discipline-nav button{
+  flex:none;padding:8px 12px;border:0;border-radius:999px;
+  background:transparent;cursor:pointer;font:600 12px/1.25 Helvetica,Arial,sans-serif;
+}
+.mc-discipline-nav button:is(:hover,[aria-pressed="true"]){background:var(--glass-line)}
+.mc-discipline-body[hidden]{display:none!important}
+dialog[open] .mc-discipline-body:not([hidden]){animation:mcDisciplineIn .28s ease-out both}
+html body dialog[data-mcp].mc-pop :is(.mcp-phase,.mcp-mode,.mcp-stat){
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  border-width:1px 0 0!important;
+  padding-inline:0!important;
+}
+html body dialog[data-mcp].mc-pop :is(.mcp-phases,.mcp-modes,.mcp-stats){gap:clamp(18px,3vw,42px)}
+html body dialog[data-mcp].mc-pop .mc-discipline-body .mcp-phases{padding-inline:var(--in)!important}
+@keyframes mcDisciplineIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:680px){
+  html body dialog[data-mcp].mc-pop :is(.mcp-phases,.mcp-modes,.mcp-stats){grid-template-columns:1fr!important}
+  html body #mc-panel-about .mcp-values{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body dialog[data-mcp] .mc-content-panel-head:has(.mc-discipline-nav){flex-wrap:wrap;gap:6px}
+  .mc-discipline-nav{order:1;flex-basis:100%;width:max-content;margin-right:auto}
+  #mc-panel-how-we-work .mc-curve-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog[open] .mc-discipline-body:not([hidden]){animation:none}
+  dialog[open] #mc-panel-how-we-work .mc-curve .line,
+  #mc-panel-how-we-work[open] .mc-curve .line{animation:none;stroke-dashoffset:0}
+}
 @media(min-width:901px){
   html body #mc-panel-about .mc-about-split .mcp-h3{
     grid-column:1/9;

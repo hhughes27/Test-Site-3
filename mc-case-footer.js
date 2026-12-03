@@ -8,14 +8,18 @@
   if (!layout) return;
 
   const css = `
-.mcf-reveal::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(4,18,60,.28),rgba(4,18,60,0))}
 .mcf-reveal{position:relative;height:var(--mcf-h,64vh);clip-path:inset(0);margin:0}
-.mcf-pin{position:fixed;left:0;right:0;bottom:0;height:var(--mcf-h,64vh);overflow:hidden;color:#fff;z-index:0}
+html:has(.mcf-reveal){overscroll-behavior-y:none}
+html.mc-case-scroll-stop:not(.lenis-smooth){scroll-snap-type:y proximity}
+.mcf-scroll-stop{height:1px;margin-top:-1px;pointer-events:none;scroll-snap-align:end;scroll-snap-stop:always}
+.mcf-reveal{scroll-snap-align:end}
+.mcf-pin{position:fixed;left:0;right:0;bottom:0;overflow:hidden;color:#fff;z-index:0}
+.mcf-reveal.is-taller-than-viewport .mcf-pin{position:absolute}
 .mcf-sky{position:absolute;inset:-6%;background:#3f78d8 center/cover no-repeat url("${base}assets/video/sky-loop-poster.jpg")}
 .mcf-sky video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(24px) saturate(1.6) brightness(.9) contrast(1.06);transform:scale(1.08)}
 .mcf-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,50,170,.1),rgba(8,36,140,.32))}
 html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) contrast(1.08)}
-.mcf{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(22px,6vw,96px) 10px;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.mcf{position:relative;display:flex;flex-direction:column;padding:0 clamp(22px,6vw,96px) 10px;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
 .mcf-util{display:grid;grid-template-columns:1.25fr .7fr .35fr;gap:24px;border-top:1px solid rgba(255,255,255,.85);margin:0 calc(-1*clamp(22px,6vw,96px));padding:24px clamp(22px,6vw,96px) 0}
 .mcf-reach{display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border:1px solid rgba(255,255,255,.75);border-radius:999px;color:#fff;font:500 12px/1 inherit;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .25s,color .25s;cursor:pointer}
 .mcf-reach:hover{background:#fff;color:#0c2a6e}
@@ -66,6 +70,42 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
 </div>`;
   layout.after(sec);
 
+  if (layout.querySelector('.cx-more-head')) {
+    const stop = document.createElement('div');
+    stop.className = 'mcf-scroll-stop';
+    stop.setAttribute('aria-hidden', 'true');
+    sec.before(stop);
+    document.documentElement.classList.add('mc-case-scroll-stop');
+
+    // Lenis scrolls programmatically, so its wheel gestures need their own stop.
+    // Keep consuming the tail of the same gesture until the wheel goes quiet.
+    const gestureGap = 200;
+    let lastWheel = -Infinity;
+    let held = false;
+    window.addEventListener('wheel', (event) => {
+      const lenis = window.mcLenis;
+      if (!lenis || lenis.isStopped || event.ctrlKey || event.shiftKey ||
+          !(event.target instanceof Element) ||
+          event.target.closest('dialog, .global-menu, .cx-menu, [data-lenis-prevent]') ||
+          Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
+      const now = performance.now();
+      if (now - lastWheel >= gestureGap || event.deltaY < 0) held = false;
+      lastWheel = now;
+      if (event.deltaY <= 0) return;
+
+      const distance = sec.getBoundingClientRect().top - document.documentElement.clientHeight;
+      const scale = event.deltaMode === 1 ? 100 / 6 : event.deltaMode === 2 ? innerHeight : 1;
+      const pending = lenis.targetScroll - scrollY;
+      if (!held && (distance <= 1 || pending + event.deltaY * scale * .95 < distance)) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!held) lenis.scrollTo(Math.floor(scrollY + distance), { immediate: true });
+      held = true;
+    }, { capture: true, passive: false });
+  }
+
   // Videos only load and play once the footer is close to being revealed.
   const vids = [...sec.querySelectorAll('video')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,15 +123,14 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
     vids.forEach((v) => { if (on && !reduce) v.play().catch(() => {}); else v.pause(); });
   }, { rootMargin: '300px 0px' }).observe(sec);
 
-  // Slot height = the footer's own height, so the page ends exactly when the footer is fully revealed.
+  // Match the slot to the content starting at the divider, with no extra runway.
+  const footer = sec.querySelector('.mcf');
   const fit = () => {
-    const pin = sec.querySelector('.mcf-pin');
-    const inner = sec.querySelector('.mcf');
-    pin.style.height = 'auto'; inner.style.position = 'relative';
-    const h = Math.min(innerHeight, Math.max(inner.scrollHeight + 70, innerHeight * .5));
-    inner.style.position = ''; pin.style.height = '';
-    sec.style.setProperty('--mcf-h', h + 'px');
-    sec.querySelector('.mcf-pin').style.setProperty('--mcf-h', h + 'px');
+    const height = footer.getBoundingClientRect().height;
+    sec.style.setProperty('--mcf-h', `${height}px`);
+    sec.classList.toggle('is-taller-than-viewport', height > document.documentElement.clientHeight);
   };
-  addEventListener('resize', fit); addEventListener('load', fit); fit();
+  new ResizeObserver(fit).observe(footer);
+  addEventListener('resize', fit);
+  fit();
 })();

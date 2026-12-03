@@ -1,0 +1,14 @@
+.mc-portrait-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px)}
+.mc-portrait-grid figure{margin:0;min-width:0}
+.mc-portrait-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#ddd}
+.mc-portrait-grid figcaption{padding-top:10px;display:grid;gap:4px}
+.mc-portrait-grid strong{font:700 clamp(16px,2vw,26px)/1.1 Helvetica,Arial,sans-serif}
+.mc-portrait-grid span{font:400 14px/1.35 Helvetica,Arial,sans-serif}
+.mc-team-page{margin:0;background:#f5f5f7;color:#1d1d1f;font:16px/1.4 Helvetica,Arial,sans-serif}
+.mc-team-page header,.mc-team-page main{max-width:1400px;margin:auto;padding:24px clamp(20px,6vw,90px)}
+.mc-team-page header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ccc}
+.mc-team-page a{color:inherit;text-underline-offset:4px}
+.mc-team-page h1{font-size:clamp(52px,11vw,150px);letter-spacing:-.075em;line-height:.9;margin:clamp(32px,8vw,100px) 0 20px}
+.mc-team-page p{margin:0 0 40px}
+.mc-team-page main{padding-bottom:80px}
+@media(max-width:680px){.mc-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
