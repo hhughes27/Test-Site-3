@@ -927,11 +927,20 @@ const setWorkView = (view, moveFocus = false) => {
   });
 };
 
+const mobileWorkLayout = matchMedia('(max-width: 800px)');
+let desktopWorkView = 'list';
+mobileWorkLayout.addEventListener('change', ({ matches }) => {
+  if (!workBrowser?.open) return;
+  if (matches) desktopWorkView = workBrowser.dataset.activeView || 'list';
+  setWorkView(matches ? 'grid' : desktopWorkView);
+});
+
 const setWorkBrowserOpen = (open) => {
   if (!workBrowser) return;
   if (open && !workBrowser.open) {
     workBrowser.showModal();
-    setWorkView('list');
+    desktopWorkView = 'list';
+    setWorkView(mobileWorkLayout.matches ? 'grid' : 'list');
   }
   if (!open && workBrowser.open) workBrowser.close();
   document.body.classList.toggle('work-browser-open', open);
