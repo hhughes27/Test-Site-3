@@ -7,21 +7,15 @@
   const isCase = () => document.body && document.body.classList.contains('cx') && !document.body.classList.contains('mc-page');
 
   // First visit: follow the homepage (black / safe mode -> black; sky -> light by day, black at night).
+  // Default is light (the sky); dark only when the visitor picks it.
   const read = () => {
-    try {
-      const v = localStorage.getItem(KEY);
-      if (v === 'light' || v === 'dark') return v;
-      const home = localStorage.getItem('mc-mode-v44');
-      if (home === 'dark' || home === 'black') return 'dark';
-      const h = new Date().getHours();
-      return (h < 6 || h >= 19) ? 'dark' : 'light';
-    } catch (_) { return 'dark'; }
+    try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (_) { return 'light'; }
   };
 
   root.classList.add('mc-dark');
   // Back + globe sit in the top-right corner (same spot as the homepage globe), clear of the content
   const corner = document.createElement('style');
-  corner.textContent = 'body.cx .cx-bar{padding-right:clamp(16px,2.5vw,36px)!important}body.cx .cx-back,body.cx .cx-globe{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html.mc-light body.cx .cx-back,html.mc-light body.cx .cx-globe{background:rgba(255,255,255,.35)!important}html.mc-dark body.cx .cx-back,html.mc-dark body.cx .cx-globe{background:rgba(0,0,0,.35)!important}';
+  corner.textContent = 'body.cx .cx-bar{padding-right:clamp(16px,2.5vw,36px)!important}body.cx .cx-menu{right:calc(clamp(16px,2.5vw,36px) + 3.6rem)!important}body.cx .cx-menu nav{background:rgba(35,35,35,.27)!important;border:1px solid rgba(255,255,255,.48)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.1)!important;-webkit-backdrop-filter:blur(24px) saturate(1.25)!important;backdrop-filter:blur(24px) saturate(1.25)!important}body.cx .cx-menu a{color:#fff!important}body.cx .cx-menu a:hover,body.cx .cx-menu a:focus-visible{background:rgba(255,255,255,.15)!important}body.cx.menu-open .cx-globe,.menu-open body.cx .cx-globe,body.cx .menu-open .cx-globe{background:#fff!important;color:#0b0b0a!important;border-color:#fff!important}body.cx .cx-back,body.cx .cx-globe{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html.mc-light body.cx .cx-back,html.mc-light body.cx .cx-globe{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.7)!important}html.mc-dark body.cx .cx-back,html.mc-dark body.cx .cx-globe{background:rgba(0,0,0,.35)!important}';
   document.head.append(corner);
   if (!isCase()) return;
 
@@ -37,14 +31,18 @@
   const css = document.createElement('style');
   css.textContent = `
 .mc-case-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:#5f8fd6 center/cover no-repeat url("${base}assets/video/sky-loop-poster.jpg")}
-.mc-case-sky video{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.25);transform:scale(1.08)}
-.mc-case-sky::after{content:"";position:absolute;inset:0;background:rgba(244,242,237,.48);-webkit-backdrop-filter:blur(30px) saturate(1.1);backdrop-filter:blur(30px) saturate(1.1)}
+.mc-case-sky video{width:100%;height:100%;object-fit:cover;filter:blur(34px) saturate(1.6) brightness(.74) contrast(1.1);transform:scale(1.12)}
+.mc-case-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,50,140,.12),rgba(12,50,140,.26))}
 html.mc-light .mc-case-sky{display:block}
 html.mc-light,html.mc-light body.cx{background:transparent!important}
-html.mc-light{--paper-light:transparent;--tile:rgba(255,255,255,.38);--tile-2:rgba(255,255,255,.3);--line:rgba(11,11,10,.12)}
+html.mc-light{--paper-light:transparent;--tile:rgba(255,255,255,.16);--tile-2:rgba(255,255,255,.12);--ink:#fff;--fg:#fff;--fg-dim:rgba(255,255,255,.74);--line:rgba(255,255,255,.3)}
+html.mc-light body.cx{color:#fff;text-shadow:0 1px 14px rgba(6,28,90,.28)}
+html.mc-light body.cx :is(.cx-text p,.cx-text li,.cx-story p,.cx-story li,.cx-side-name span,.cx-index a,.cx-facts dt,.cx-label){color:rgba(255,255,255,.86)!important}
+html.mc-light body.cx .cx-ph>span{color:#0b0b0a!important;text-shadow:none!important}
+html.mc-light body.cx :is(.cx-side-name strong,.cx-facts dd,.cx-home,h1,h2,h3){color:#fff!important}
 html.mc-light body.cx .cx-bar,html.mc-light body.cx .cx-chips{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
-html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rgba(11,11,10,.45)!important;color:#0b0b0a!important}html.mc-light body.cx .cx-btn:not([data-cx-story]){background:transparent!important}
-@media (hover:hover){html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#0b0b0a!important;border-color:#0b0b0a!important;color:#eeeae1!important}}
+html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back){border-color:rgba(255,255,255,.6)!important;color:#fff!important}html.mc-light body.cx .cx-btn:not([data-cx-story]){background:transparent!important}
+@media (hover:hover){html.mc-light body.cx :is(.cx-btn:not([data-cx-story]),.cx-back):hover{background:#fff!important;border-color:#fff!important;color:#0b0b0a!important}}
 
 /* the switch: sun - track - moon, quiet until hovered */
 .mc-case-mode{display:inline-flex;align-items:center;gap:7px;padding:0;margin:-.4rem 0 -.2rem;border:0;background:none;color:var(--fg,#0b0b0a);cursor:pointer;opacity:.6;transition:opacity .2s}

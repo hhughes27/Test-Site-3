@@ -531,8 +531,11 @@ html body #capabilities .discipline-tabs .discipline-tab{height:34.39px!importan
 html body #work .project-bethel figure img{width:100%;height:100%;object-fit:cover}
 
 /* black mode: footer goes black too */
-html.mc-dark-mode,html.mc-dark-mode body{background-color:#000!important}
-html.mc-dark-mode body :is(.footer-stage,.site-footer,#mc-footer-secret,.mc-footer-secret){background-color:#000!important;background-image:none!important}
+/* black mode: the sky shows in the frame around the page and opens up across the footer */
+/* one sky layer only (the fixed .mc-sky-frame), so the frame and the footer are the same picture */
+html.mc-dark-mode body :is(.mc-sky-side-frame,.mc-sky-top){display:none!important}
+html.mc-dark-mode body{background-color:transparent!important}
+html.mc-dark-mode body :is(.footer-stage,.site-footer,#mc-footer-secret,.mc-footer-secret){background:transparent!important;background-image:none!important}
 @media (min-width:901px){html body #work .mc-side-copy .mc-l1{white-space:nowrap}}
 html body #work .mc-side-copy .mc-l1.is-wrap{white-space:normal}
 /* night: intro copy fully lit, no word-by-word fade */
@@ -568,3 +571,80 @@ html body #work .project .project-stat strong,html body #work .project .project-
 html body #work .project .project-stat p{min-width:0;overflow-wrap:break-word}
 html body #work .project .project-stat p{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;letter-spacing:.08em!important}
 html body #work .project .project-stat strong,html body #work .project .project-stat div>span{font-size:clamp(34px,3.1vw,58px)!important}
+
+/* clarity: volumetric clouds replace the glass circles when WebGL is available */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity :is(.mc-glass-disc,.mc-glass-lens,.mc-glass-lens-edge){display:none!important}
+html.mc-dark-mode body #clarity .mc-clouds{z-index:3;mix-blend-mode:screen}
+html.mc-dark-mode body #clarity .clarity-sticky > .mc-clouds{z-index:5}
+html body #clarity .mc-clouds{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:0}
+html.mc-has-clouds body #clarity .mc-venn-label{text-shadow:0 1px 18px rgba(10,40,110,.45),0 0 2px rgba(10,40,110,.25)}
+html.mc-has-clouds body #clarity .mc-venn-label{text-shadow:0 2px 24px rgba(8,30,90,.7),0 0 8px rgba(8,30,90,.45)!important}
+/* Reveal clarity sits in the sunlight: deep glass so it reads on the glow */
+html.mc-has-clouds body #clarity .clarity-reveal{background:rgba(10,32,96,.38)!important;border-color:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;box-shadow:0 10px 40px -10px rgba(8,30,90,.5)!important}
+html.mc-has-clouds body #clarity .clarity-reveal,html.mc-has-clouds body #clarity .clarity-reveal *{color:#fff!important;opacity:1!important}
+
+/* black mode (safe): the two glass circles stay; where they overlap, the black opens onto the real sky behind the page */
+html.mc-dark-mode body #clarity .mc-glass-lens{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;filter:none!important}
+html.mc-dark-mode body #clarity .mc-glass-lens::before,html.mc-dark-mode body #clarity .mc-glass-lens::after{display:none!important}
+html body #clarity .mc-glass-lens .mc-lens-sky{display:none}
+html.mc-dark-mode body #clarity .mc-glass-lens .mc-lens-sky{display:block;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;background:#7da8c8}
+html.mc-dark-mode body #clarity .mc-glass-lens .mc-lens-sky video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(12px) brightness(.72);transform:scale(1.08)}
+
+/* sky mode: the sunlight runs off the bottom of the clarity section straight into the footer */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-stage{-webkit-mask-image:none!important;mask-image:none!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-stage{overflow:visible!important}
+html.mc-sky-mode body .footer-stage{position:relative}
+html.mc-sky-mode body .footer-stage::before{content:"";position:absolute;left:50%;top:-35vh;width:min(1500px,130vw);height:100vh;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%,#000 55%,transparent 100%);transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 45% 55% at 50% 35%,rgba(255,250,232,.34),rgba(255,248,230,.12) 45%,rgba(255,248,230,0) 78%);mix-blend-mode:screen}
+html.mc-sky-mode body .footer-stage > *{position:relative;z-index:1}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-stage > :is(svg,.mc-clarity-lens,.clarity-orbit){visibility:hidden!important}
+/* the clouds fade out at the very bottom of their stage; the light carries on into the footer */
+html.mc-has-clouds body #clarity .mc-clouds{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity :is(.clarity-section,.clarity-sticky,.clarity-fluid-stage){overflow:visible!important;clip-path:none!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity{overflow:visible!important;clip-path:none!important}
+/* labels sit on the white clouds in deep navy */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label{color:#0c2a6e!important;text-shadow:none!important;font-weight:500}
+html.mc-has-clouds body section#clarity{contain:none!important}
+html.mc-has-clouds body #clarity :is(.clarity-sticky){overflow:visible!important;clip-path:none!important}
+
+html body #clarity canvas.mc-clouds{height:auto}
+/* black mode: the black melts into the sky at the bottom of the clarity section, under the falling light */
+html.mc-dark-mode body section#clarity{background:linear-gradient(180deg,#080808 0%,#080808 72%,rgba(8,8,8,0) 100%)!important}
+html.mc-dark-mode body #clarity .clarity-fluid-stage{background:transparent!important}
+html.mc-dark-mode body .footer-stage{position:relative}
+html.mc-dark-mode body .footer-stage::before{content:"";position:absolute;left:50%;top:-20vh;width:min(1500px,130vw);height:90vh;transform:translateX(-50%);pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 50%,transparent 100%);background:radial-gradient(ellipse 40% 55% at 50% 25%,rgba(255,248,228,.38),rgba(255,248,228,.1) 45%,rgba(255,248,228,0) 78%);mix-blend-mode:screen}
+html.mc-dark-mode body .footer-stage > *{position:relative;z-index:1}
+
+/* real cloud banks (sky mode) */
+html body #clarity .mc-cloud-art{position:absolute;inset:0;pointer-events:none;z-index:1}
+html.mc-dark-mode body #clarity .mc-cloud-art{display:none}
+html body #clarity .mc-cloud-bank{position:absolute;left:0;top:0;will-change:transform}
+html body #clarity .mc-cloud-bank img{position:absolute;display:block;max-width:none;user-select:none}
+html body #clarity .mc-cloud-bank .front{left:0;top:0;width:100%;filter:drop-shadow(0 30px 40px rgba(10,40,110,.18));animation:mcCloudDrift 18s ease-in-out infinite alternate}
+html body #clarity .mc-cloud-bank .back{left:-12%;top:-28%;width:92%;opacity:.82;filter:blur(1.5px);animation:mcCloudDrift 26s ease-in-out infinite alternate-reverse}
+html body #clarity .mc-cloud-bank.is-b .back{left:22%;top:-24%;transform:scaleX(-1)}
+html body #clarity .mc-cloud-bank.is-b .front{transform:scaleX(-1)}
+@keyframes mcCloudDrift{from{translate:-1.5% 0}to{translate:1.5% -1.2%}}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-cloud-bank img{animation:none}}
+/* the light sits behind the clouds in sky mode, so it breaks through between them */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-sticky > .mc-clouds{z-index:0}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-stage{z-index:1}
+/* softer clouds: a touch of blur, toned down so they sit in the sky; labels back to white */
+html body #clarity .mc-cloud-bank .front{filter:blur(2.4px) brightness(.9) saturate(.9) drop-shadow(0 30px 40px rgba(10,40,110,.16))!important;opacity:.9}
+html body #clarity .mc-cloud-bank .back{filter:blur(5px) brightness(.86)!important;opacity:.7!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label{color:#fff!important;text-shadow:0 2px 22px rgba(8,30,90,.55),0 0 6px rgba(8,30,90,.35)!important;font-weight:500}
+
+/* sun glow in the middle so Reveal clarity sits in the brightest light */
+html body #clarity .mc-sun-glow{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;z-index:3;
+  background:radial-gradient(circle,rgba(255,253,244,.98) 0%,rgba(255,250,232,.85) 16%,rgba(255,246,222,.45) 34%,rgba(255,244,220,.12) 55%,rgba(255,244,220,0) 70%);mix-blend-mode:screen}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-result,html.mc-has-clouds:not(.mc-dark-mode) body #clarity [data-clarity-reveal]{position:relative;z-index:6}
+/* the two words: big, bold, rising out of the clouds (a wisp of cloud drifts over the bottom of the letters) */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-labels{z-index:4}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label{position:absolute;font:700 clamp(30px,3.4vw,58px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.035em!important;white-space:nowrap;color:#fff!important;text-shadow:0 6px 40px rgba(8,30,90,.35)!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label strong{font:inherit!important;letter-spacing:inherit!important}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label::after{content:"";position:absolute;left:-14%;right:-14%;bottom:-.55em;height:1.05em;pointer-events:none;
+  background:url("assets/clouds/cloud-1.webp") center 38%/112% auto no-repeat;filter:blur(2px) brightness(.95);opacity:.95;animation:mcWisp 14s ease-in-out infinite alternate}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label.is-do::after{background-image:url("assets/clouds/cloud-4.webp");transform:scaleX(-1);animation-duration:17s}
+@keyframes mcWisp{from{translate:-3% 0}to{translate:3% -4%}}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .mc-venn-label::after{left:-8%!important;right:-8%!important;bottom:-.42em!important;height:.8em!important;background-size:120% auto!important;background-position:center 42%!important;filter:blur(3px) brightness(.96)!important;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 35%,transparent 100%)}
