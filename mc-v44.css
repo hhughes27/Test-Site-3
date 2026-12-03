@@ -5,6 +5,14 @@ html body #work-browser.work-browser .work-list-rows .work-list-row{
   position:relative;padding-left:.9rem!important;padding-right:.9rem!important;
   transition:background-color .22s ease,color .22s ease,box-shadow .3s ease,border-color .22s ease!important;
 }
+
+/* One headline treatment across the content popouts. */
+html body :is(#mc-panel-about,#mc-panel-how-we-work,#mc-panel-capabilities,#mc-panel-careers,.mc-capability-deep-dive).mc-pop[data-mcp] .mcp-body
+  :is(.mcp-title,.mcp-h3,.mcp-tab-title,.mcp-cta-title,.mcp-end-title,#mc-about-values-title,#mc-cap-title,#mc-cap-faq-title){
+  font:700 clamp(23px,2.2vw,34px)/1.08 Helvetica,Arial,sans-serif!important;
+  letter-spacing:-.035em!important;
+  text-transform:none!important;
+}
 html body #work-browser.work-browser .work-list-rows .work-list-row.is-current,
 html body #work-browser.work-browser .work-list-rows .work-list-row:focus-visible{
   background:#f4f3ef!important;color:#080808!important;border-color:#f4f3ef!important;
@@ -879,6 +887,30 @@ html body #clarity .mc-cloud-bank .back{animation:mcCloudBack2 13s ease-in-out i
 html.mc-dark-mode body .mc-sky-top{display:block!important}
 html.mc-dark-mode body .mc-sky-top video{filter:blur(12px) brightness(.72)!important;transform:scale(1.08)!important}
 
+.mc-interactive-curve .mc-curve{
+  height:clamp(154px,23vw,270px);
+  background:none;
+  border:0;
+}
+.mc-curve-guide,.mc-curve-progress{
+  fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;
+}
+.mc-curve-guide{stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 6;opacity:.45}
+.mc-curve-progress{stroke:var(--stage-color,#e7f000);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1}
+.mc-curve-traveler{
+  position:absolute;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--stage-color,#e7f000);border:2px solid currentColor;
+  box-shadow:0 0 18px var(--stage-color,#e7f000);pointer-events:none;
+}
+.mc-curve-controls{display:flex;flex-wrap:wrap;gap:6px}
+.mc-curve-controls button{
+  padding:8px 12px;cursor:pointer;background:transparent;border:1px solid var(--gridline);
+  border-radius:999px;font:600 14px/1.2 Helvetica,Arial,sans-serif;
+}
+.mc-curve-controls button[aria-pressed="true"]{background:var(--glass-line);box-shadow:inset 0 -2px var(--stage-color)}
+.mc-curve-detail{margin:8px 0 0;min-height:1.5em}
+html body #mc-panel-how-we-work .mcp-modes[hidden]{display:none!important}
+
 /* The footer supplies the full-width rule; page sections use spacing. */
 html body main > section:not(.site-footer),
 html body main > section :is(.discipline-intro,.work-head,.mc-climb-head,.mcm-stage,.mc-cap-stats,.mc-cap-stats>li){
@@ -887,7 +919,38 @@ html body main > section :is(.discipline-intro,.work-head,.mc-climb-head,.mcm-st
 html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-body :is(.mcp-block,.mcp-cta.mcp-cta,.mcp-endbar.mcp-endbar,.mc-about-editorial){
   border-block-color:transparent!important;
 }
-html body #mc-panel-capabilities .mc-cap-overview{border:0;padding-top:0}
+/* Capabilities fits as an overview and two short FAQ columns on wide screens. */
+#mc-panel-capabilities .mc-cap-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+  gap:clamp(24px,3.5vw,60px);
+  padding-block:clamp(12px,2vw,32px) 28px;
+}
+html body #mc-panel-capabilities .mc-cap-layout :is(h2,h3){
+  margin:0 0 16px;
+  font:700 clamp(23px,2.2vw,34px)/1.08 Helvetica,Arial,sans-serif!important;
+  text-transform:none!important;
+  letter-spacing:-.035em!important;
+}
+#mc-panel-capabilities .mc-cap-intro p{margin:0 0 14px;font:400 15px/1.5 Helvetica,Arial,sans-serif}
+#mc-panel-capabilities .mc-cap-faq-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(16px,2.5vw,38px);
+}
+html body #mc-panel-capabilities .mc-cap-faq-grid summary{
+  padding:10px 0!important;
+  min-height:44px;
+  font:500 15px/1.35 Helvetica,Arial,sans-serif!important;
+  gap:14px;
+}
+html body #mc-panel-capabilities .mc-cap-faq-grid details p{margin:0 0 12px;line-height:1.45!important}
+@media(max-width:960px){
+  #mc-panel-capabilities .mc-cap-layout{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  #mc-panel-capabilities .mc-cap-faq-grid{grid-template-columns:1fr}
+}
 .mc-about-operate{margin:0 var(--in) 16px}
 .mc-about-operate summary{
   width:fit-content;cursor:pointer;padding:10px 0;

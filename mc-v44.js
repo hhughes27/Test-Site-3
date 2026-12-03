@@ -518,27 +518,74 @@
   const curve = (modes) => {
     const wrap = document.createElement('div');
     wrap.className = 'mc-curve';
-    const W = 900, H = 300;
+    const W = 1200, H = 650;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, wrap);
     for (let i = 1; i < 6; i++) el('line', { x1: (W / 6) * i, x2: (W / 6) * i, y1: 0, y2: H, class: 'hair' }, svg);
-    const d = 'M0,262 C225,262 275,82 450,82 C625,82 675,262 900,262';
-    el('path', { d: d + ' L900,300 L0,300 Z', class: 'area' }, svg);
-    el('path', { d, class: 'line', pathLength: 1 }, svg);
-    const at = [[205, 197], [450, 82], [695, 197]];
-    const labels = document.createElement('div');
-    labels.className = 'mc-curve-labels';
-    modes.forEach((m, i) => {
-      const [x, y] = at[i];
-      el('circle', { cx: x, cy: y, r: 9, fill: m.c, class: 'pt' }, svg);
-      const lab = document.createElement('div');
-      lab.className = 'mc-curve-label';
-      lab.style.left = (x / W * 100) + '%'; lab.style.top = (y / H * 100) + '%';
-      lab.style.setProperty('--c', m.c);
-      lab.innerHTML = `<b>${m.t}</b><span>${m.p}</span>`;
-      labels.appendChild(lab);
+    const d = 'M45 606 C185 590 238 488 327 385 C435 260 478 126 649 96 C802 69 863 184 916 308 C988 474 1052 565 1155 586';
+    el('path', { d: d + ' L1155 650 L45 650 Z', class: 'area' }, svg);
+    const guide = el('path', { d, class: 'mc-curve-guide' }, svg);
+    const progress = el('path', { d, class: 'mc-curve-progress', pathLength: 1 }, svg);
+    const dot = document.createElement('span');
+    dot.className = 'mc-curve-traveler';
+    dot.setAttribute('aria-hidden', 'true');
+    wrap.append(dot);
+    const stops = [.14, .50, .82];
+    const detail = document.createElement('p');
+    detail.className = 'mc-curve-detail';
+    detail.setAttribute('aria-live', 'polite');
+    const controls = document.createElement('div');
+    controls.className = 'mc-curve-controls';
+    const buttons = modes.map(({ t, c }, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = t;
+      button.style.setProperty('--stage-color', c);
+      button.addEventListener('click', () => select(index));
+      controls.append(button);
+      return button;
     });
-    wrap.appendChild(labels);
-    return wrap;
+    let position = 0, animation = 0, active = -1, total = 0;
+    function draw(value) {
+      if (!total) total = guide.getTotalLength();
+      position = value;
+      const point = guide.getPointAtLength(total * value);
+      dot.style.left = (point.x / W * 100) + '%';
+      dot.style.top = (point.y / H * 100) + '%';
+      progress.style.strokeDashoffset = String(1 - value);
+    }
+    function select(index, travel = stops[index]) {
+      if (index !== active) {
+        active = index;
+        wrap.style.setProperty('--stage-color', modes[index].c);
+        detail.textContent = modes[index].p;
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      }
+      cancelAnimationFrame(animation);
+      if (reduce.matches) return draw(travel);
+      const from = position, start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / 450);
+        draw(from + (travel - from) * (1 - (1 - t) ** 3));
+        if (t < 1) animation = requestAnimationFrame(tick);
+      };
+      animation = requestAnimationFrame(tick);
+    }
+    wrap.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = wrap.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      select(x < 1 / 3 ? 0 : x < 2 / 3 ? 1 : 2, x);
+    });
+    dot.style.left = (45 / W * 100) + '%';
+    dot.style.top = (606 / H * 100) + '%';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && active < 0) select(0);
+    });
+    observer.observe(wrap);
+    const chart = document.createElement('div');
+    chart.className = 'mc-interactive-curve';
+    chart.append(wrap, controls, detail);
+    return chart;
   };
 
   // Petal chart: one wedge per result, sized by its number.
@@ -639,6 +686,7 @@
       const entries = [...modes.querySelectorAll('.mcp-mode')].map((mode) => ({
         c: mode.style.getPropertyValue('--c'), t: text(mode, 'h4'), p: text(mode, 'p'),
       }));
+      modes.hidden = true;
       modes.before(curve(entries));
     }
 
