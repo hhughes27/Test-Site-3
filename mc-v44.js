@@ -717,4 +717,65 @@ ready(() => {
   new MutationObserver(req).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   tick();
 });
+
+/* popout panels: each opens at the top of its own window */
+ready(() => {
+  document.querySelectorAll('dialog.mc-content-panel[data-mcp]').forEach((d) => {
+    new MutationObserver(() => { if (d.open) { const sh = d.querySelector('.mc-content-shell'); if (sh) sh.scrollTop = 0; } })
+      .observe(d, { attributes: true, attributeFilter: ['open'] });
+  });
+});
+
+/* sky: hero video fades as you scroll; the lockup stays and moves up with the page */
+ready(() => {
+  const hero = document.getElementById('top');
+  if (!hero) return;
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const y = scrollY, ih = innerHeight;
+    hero.style.setProperty('--mc-hero-vid', Math.max(0, 1 - y / (ih * .55)).toFixed(3));
+    hero.style.setProperty('--mc-lock-y', (-Math.min(y, ih * 1.4)).toFixed(1) + 'px');
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+  addEventListener('resize', run); run();
+});
+
+/* popups open without a modal layer so the logo and globe stay sharp and usable on top of them */
+(() => {
+  const isPop = (d) => d.matches && d.matches('dialog.mc-content-panel[data-mcp], #work-browser');
+  const proto = HTMLDialogElement.prototype, orig = proto.showModal;
+  const sync = () => {
+    const any = [...document.querySelectorAll('dialog.mc-pop')].some((d) => d.open);
+    document.body.classList.toggle('mc-pop-open', any);
+    document.documentElement.classList.toggle('mc-pop-lock', any);
+  };
+  proto.showModal = function () {
+    if (!isPop(this)) return orig.call(this);
+    if (!this.open) {
+      this.classList.add('mc-pop');
+      this.show();
+      if (!this.dataset.mcPopWired) {
+        this.dataset.mcPopWired = '1';
+        this.addEventListener('close', sync);
+        // a click on the dim area around the window closes it
+        this.addEventListener('click', (e) => {
+          if (e.target !== this) return;
+          const c = this.querySelector('.work-browser-close');
+          if (c) c.click(); else this.close();
+        });
+      }
+    }
+    sync();
+  };
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const d = [...document.querySelectorAll('dialog.mc-pop')].reverse().find((x) => x.open);
+    if (!d) return;
+    e.preventDefault();
+    const c = d.querySelector('.work-browser-close');
+    if (c) c.click(); else d.close();
+  });
+  new MutationObserver(sync).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
+})();
 })();

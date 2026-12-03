@@ -743,3 +743,91 @@ html body .site-footer .footer-living-wordmark{margin-bottom:0!important}
 /* sky mode: the button sits on the bright sun, so the glass is frosted and the type is deep navy */
 html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.22))!important;border-color:rgba(255,255,255,.95)!important}
 html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal,html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal *{color:#0c2a6e!important;text-shadow:none!important}
+
+/* ============ Popout panels (capabilities, learn more, how we work): a floating glass window like the work
+   archive. The dialog stays full-screen and transparent, so a click anywhere outside the window closes it. */
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp]{overflow:hidden!important;background:transparent!important}
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp]::backdrop{background:rgba(10,34,110,.16)!important;-webkit-backdrop-filter:blur(8px) saturate(1.1)!important;backdrop-filter:blur(8px) saturate(1.1)!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp]::backdrop,html.mc-night-mode body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp]::backdrop{background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-shell{position:absolute!important;inset:clamp(18px,3.4vw,54px) clamp(18px,4.5vw,84px)!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;border-radius:20px!important;border:1px solid rgba(255,255,255,.42)!important;
+  background:linear-gradient(180deg,rgba(40,92,220,.42),rgba(20,64,190,.36))!important;-webkit-backdrop-filter:blur(44px) saturate(1.25) brightness(1.04)!important;backdrop-filter:blur(44px) saturate(1.25) brightness(1.04)!important;box-shadow:0 40px 120px -30px rgba(4,20,70,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html:is(.mc-dark-mode,.mc-night-mode) body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-shell{background:linear-gradient(180deg,rgba(28,28,30,.72),rgba(14,14,16,.68))!important;border-color:rgba(255,255,255,.22)!important}
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-panel-head{border-radius:20px 20px 0 0}
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp][open] .mc-content-shell{animation:mcPopShell .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mcPopShell{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp][open] .mc-content-shell{animation:none}}
+/* work archive: no solid black behind the bento previews */
+html body #work-browser .work-list-preview,html body #work-browser .work-list-preview .mc-bento-preview{background:transparent!important;background-color:transparent!important}
+/* work card stats: the label is bigger, fills the space beside the number and sits centred on it */
+html body #work .project .project-stat p{align-self:center!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;display:block!important;font-size:clamp(12.5px,1.02vw,15.5px)!important;line-height:1.22!important;letter-spacing:.05em!important;font-weight:500!important;opacity:.82!important}
+html body #work .project .project-stat{gap:clamp(12px,1.2vw,18px)!important}
+html body #work .project .project-stat p{text-transform:none!important;letter-spacing:-.005em!important;font-size:clamp(13px,1.05vw,16px)!important;line-height:1.18!important;overflow-wrap:normal!important;word-break:normal!important}
+html body #work .project .project-stat strong,html body #work .project .project-stat div>span{font-size:clamp(30px,2.75vw,50px)!important}
+html body #work .project .project-stat{padding:14px 16px 14px 18px!important}
+/* sky: scrolling fades only the hero video; the headline and living wordmark stay solid and rise with the
+   page, so they end up sitting in the sky above the intro */
+html:not(.mc-dark-mode) body #top.hero{opacity:1!important}
+html:not(.mc-dark-mode) body #top .hero-video{opacity:var(--mc-hero-vid,1)!important;transition:none!important}
+html:not(.mc-dark-mode) body #top .mc-hero-lockup{opacity:1!important;transform:translateY(var(--mc-lock-y,0px))!important;transition:none!important}
+html:not(.mc-dark-mode) body #top .mc-hero-lockup *{opacity:1!important}
+html:not(.mc-dark-mode) body #top.hero{background:transparent!important;background-color:transparent!important}
+html:not(.mc-dark-mode) body #top.hero::before,html:not(.mc-dark-mode) body #top.hero::after{opacity:var(--mc-hero-vid,1)!important}
+html:not(.mc-dark-mode) body #top .mc-hero-lockup,html:not(.mc-dark-mode) body #top .mc-hero-lockup *{filter:none!important}
+html:not(.mc-dark-mode) body #top .hero-identity{opacity:var(--mc-hero-vid,1)!important}
+/* popouts: no dark bar and no second logo; just Close at the top right, like the work archive */
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-panel-head{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;justify-content:flex-end!important;pointer-events:none}
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-panel-head .mc-panel-close{pointer-events:auto}
+html body dialog.mc-content-panel[data-mcp][data-mcp][data-mcp] .mc-content-mark{display:none!important}
+
+/* ============ Popups v2: open without a modal layer, so the logo and globe stay sharp and clickable on top.
+   The window sits below the logo/globe row; everything around it is a soft dim you can click to close. */
+html body :is(dialog.mc-content-panel[data-mcp],#work-browser).mc-pop{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;z-index:90!important;overflow:hidden!important;box-shadow:none!important;
+  background:rgba(14,30,70,.22)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+html.mc-dark-mode body :is(dialog.mc-content-panel[data-mcp],#work-browser).mc-pop{background:rgba(0,0,0,.5)!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell.mc-content-shell,html body #work-browser.mc-pop .work-browser-shell.work-browser-shell{position:absolute!important;top:104px!important;left:38px!important;right:38px!important;bottom:24px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:22px!important;
+  background:#f5f5f7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:0 30px 90px -30px rgba(0,0,0,.45)!important;color:#1d1d1f!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell.mc-content-shell{overflow-y:auto!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell.mc-content-shell,html.mc-dark-mode body #work-browser.mc-pop .work-browser-shell.work-browser-shell{background:#1c1c1e!important;border-color:rgba(255,255,255,.08)!important;color:#f5f5f7!important}
+html body #work-browser.mc-pop[open] .work-browser-shell{animation:mcPopShell .5s cubic-bezier(.2,.8,.2,1) both}
+/* the header stays on top of any popup */
+html body.mc-pop-open :is(.mc-static-header-logo,.globe-menu-toggle){z-index:1000!important;filter:none!important}
+html body.mc-pop-open .mc-mode-switch{z-index:1001!important}
+html body.mc-pop-open .global-menu{z-index:999!important}
+html body.mc-pop-open :is(.mc-anvil-canvas,.mc-anvil-hit){visibility:hidden!important}
+html.mc-pop-lock,html.mc-pop-lock body{overflow:hidden!important}
+
+/* Apple-grey windows: dark type on light grey (light grey in sky mode, dark grey in black mode) */
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell :is(h1,h2,h3,h4,h5,h6,p,li,span,a,dt,dd,strong,em,small,label,summary,button,div,th,td){color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;text-shadow:none!important}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell :is(.mcp-eyebrow,.mcp-num,small){color:#6e6e73!important;-webkit-text-fill-color:#6e6e73!important}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop{--gridline:rgba(0,0,0,.07);--glass:rgba(0,0,0,.035);--glass-line:rgba(0,0,0,.12);--paper:#1d1d1f;--ink:#f5f5f7}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell *{border-color:rgba(0,0,0,.12)!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn,html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn *{background:#1d1d1f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn *{background:transparent!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn.is-ghost{background:transparent!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;border:1px solid rgba(0,0,0,.3)!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn.is-ghost *{color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn,html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn *{background:#f5f5f7!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn *{background:transparent!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-panel-close{border:1px solid rgba(0,0,0,.25)!important;background:transparent!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
+html.mc-dark-mode body dialog.mc-content-panel[data-mcp].mc-pop .mc-panel-close{border-color:rgba(255,255,255,.35)!important;color:#f5f5f7!important;-webkit-text-fill-color:#f5f5f7!important}
+html body dialog.mc-content-panel[data-mcp].mc-pop .mc-pop-grid{opacity:.5}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-pop-grid i{border-color:rgba(0,0,0,.06)!important}
+
+/* work archive in grey */
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell :is(.work-browser-head,.work-browser-controls,.work-list-rows) :is(h2,h3,p,span,strong,small,a,button,label,li,select,option,div){color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;text-shadow:none!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-row :is(span,small){color:#6e6e73!important;-webkit-text-fill-color:#6e6e73!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell :is(.work-browser-head,.work-list-row,.work-browser-tabs,.work-browser-close,select,.work-filter,[class*="filter"]){border-color:rgba(0,0,0,.14)!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-browser-close{color:#1d1d1f!important;background:transparent!important;box-shadow:none!important;outline:0!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-browser-tabs button:is(.is-active,[aria-selected="true"]){background:#1d1d1f!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop .work-browser-shell .work-list-row:is(.is-active,[aria-selected="true"],:hover){background:#fff!important}
+
+/* colour-mode switch: stacked under the globe; the white circle slides to the chosen mode */
+html body .mc-mode-switch{flex-direction:column!important;position:fixed}
+html body .mc-mode-switch::before{content:"";position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:#fff;transition:transform .38s cubic-bezier(.23,1,.32,1);pointer-events:none}
+html body .mc-mode-switch:has(button:nth-child(2)[aria-pressed="true"])::before{transform:translateY(40px)}
+html body .mc-mode-switch button{position:relative;z-index:1;background:transparent!important;transition:color .3s ease!important}
+html body .mc-mode-switch button[aria-pressed="true"]{color:#0b0b0a!important}
+@media (hover:hover){html body .mc-mode-switch button:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.16)!important;color:#fff!important}}
+@media (prefers-reduced-motion:reduce){html body .mc-mode-switch::before{transition:none}}
+html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn:not(.is-ghost),html:not(.mc-dark-mode) body dialog.mc-content-panel[data-mcp].mc-pop .mc-content-shell .mcp-btn:not(.is-ghost) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(.mc-dark-mode) body #work-browser.mc-pop #work-browser-title{color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;background:none!important;text-shadow:none!important}
+html body .mc-mode-switch{background:rgba(35,35,35,.27)!important;-webkit-backdrop-filter:blur(24px) saturate(1.25)!important;backdrop-filter:blur(24px) saturate(1.25)!important;border-color:rgba(255,255,255,.48)!important}
