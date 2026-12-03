@@ -45,8 +45,30 @@
     art.innerHTML =
       `<div class="mc-cloud-bank is-a"><img class="back" alt="" src="${base}assets/clouds/cloud-2.webp"><img class="front" alt="" src="${base}assets/clouds/cloud-4.webp"></div>` +
       `<div class="mc-cloud-bank is-b"><img class="back" alt="" src="${base}assets/clouds/cloud-3.webp"><img class="front" alt="" src="${base}assets/clouds/cloud-1.webp"></div>`;
+    // a softer field of clouds behind the two banks, so the blurred sky eases into the crisp foreground
+    const field = document.createElement('div');
+    field.className = 'mc-cloud-field';
+    field.setAttribute('aria-hidden', 'true');
+    const FIELD = [
+      // [image, left %, top %, width %, blur px, opacity, flip, drift s]
+      [3, -12, 10, 46, 9, .32, 0, 34], [1, 62, 6, 44, 10, .3, 1, 41], [2, 30, 26, 40, 10, .45, 0, 38], [4, 33, 12, 34, 12, .3, 1, 47], [3, 28, 44, 44, 8, .5, 1, 35],
+      [4, 70, 34, 40, 6, .6, 1, 29], [1, -8, 52, 50, 5, .65, 1, 36], [3, 40, 58, 46, 6, .6, 0, 44],
+      [2, 76, 66, 42, 5, .65, 1, 31], [4, 6, 80, 48, 4, .7, 0, 39], [1, 48, 86, 52, 4, .72, 1, 33]
+    ];
+    field.innerHTML = FIELD.map(([n, l, t, w, b, o, f, d], i) =>
+      `<img alt="" src="${base}assets/clouds/cloud-${n}.webp" style="left:${l}%;top:${t}%;width:${w}%;filter:blur(${b}px) brightness(.88);opacity:${o};${f ? '--flip:-1;' : ''}animation-duration:${d}s;animation-delay:-${(i * 7) % d}s">`).join('');
+    art.appendChild(field);
     st.insertBefore(art, st.firstChild);
-    const bankA = art.children[0], bankB = art.children[1];
+    art.appendChild(field); art.insertBefore(field, art.firstChild);
+    const bankA = art.querySelector('.mc-cloud-bank.is-a'), bankB = art.querySelector('.mc-cloud-bank.is-b');
+    // shape-shifting: a slowly evolving turbulence displaces the cloud edges
+    const NS = 'http://www.w3.org/2000/svg';
+    const fsvg = document.createElementNS(NS, 'svg');
+    fsvg.setAttribute('width', '0'); fsvg.setAttribute('height', '0'); fsvg.setAttribute('aria-hidden', 'true');
+    fsvg.style.position = 'absolute';
+    fsvg.innerHTML = '<filter id="mc-cloud-morph" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="22s" values="0.006 0.009;0.008 0.007;0.005 0.010;0.006 0.009" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    document.body.appendChild(fsvg);
+    const result = st.querySelector('.clarity-fluid-result');
     const srcF = st.querySelector('.clarity-orbit-find .clarity-orbit-copy strong'), srcD = st.querySelector('.clarity-orbit-do .clarity-orbit-copy strong');
     const word = (el, fb) => { const t = (el ? el.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '') : fb).trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
     const mkLabel = (txt, cloud) => {
@@ -129,9 +151,9 @@ void main(){
   }
   float aCloud=1.-T;
   // sunbeams where the two meet, pouring downward
-  vec2 v=p-sun; float r=length(v), ang=atan(v.y,v.x)+sin(uT*.21)*.045;  // beams sway gently
+  vec2 v=p-sun; float r=length(v), ang=atan(v.y,v.x)+sin(uT*.33)*.07+sin(uT*.11)*.04;  // beams sway
   float rays=n2(vec2(ang*7.,uT*.12))*.55+n2(vec2(ang*19.+3.,-uT*.09))*.45;
-  rays=pow(rays,2.6)*2.2*(.86+.14*sin(uT*.9+ang*3.));  // and shimmer
+  rays=pow(rays,2.6)*2.2*(.8+.2*sin(uT*1.3+ang*5.)*sin(uT*.7-ang*2.));  // and shimmer
   float down=.35+.65*smoothstep(-.2,.85,v.y/max(r,1.));
   float beams=rays*down*(exp(-r/(R*1.9))+.35*exp(-r/(R*5.)))*smoothstep(0.,R*.25,r);
   float core=exp(-r/(R*.16))+exp(-r/(R*.5))*.35;
@@ -167,12 +189,17 @@ void main(){
       raf = 0;
       const w = st.clientWidth, h = st.clientHeight * 2;
       cv.style.top = st.offsetTop + 'px'; cv.style.left = st.offsetLeft + 'px';
-      // black mode: the page is clipped at the bottom of <main>, so the light fades out just before it
-      if (dark()) {
-        const mb = (document.querySelector('main')?.getBoundingClientRect().bottom || 1e6) - cv.getBoundingClientRect().top;
-        const m = `linear-gradient(180deg,#000 0px,#000 ${Math.max(0, mb - innerHeight * .4)}px,transparent ${Math.max(1, mb - 2)}px)`;
+      // the light runs a little past the clarity section and fades out gradually over the top of the footer;
+      // the clouds themselves stay inside the section
+      {
+        const sec = document.getElementById('clarity')?.getBoundingClientRect().bottom || 1e6;
+        const sb = sec - cv.getBoundingClientRect().top;
+        const m = `linear-gradient(180deg,#000 0px,#000 ${Math.max(0, sb - innerHeight * .28)}px,rgba(0,0,0,.55) ${Math.max(1, sb)}px,rgba(0,0,0,.18) ${sb + innerHeight * .14}px,transparent ${sb + innerHeight * .3}px)`;
         cv.style.webkitMaskImage = cv.style.maskImage = m;
-      } else if (cv.style.maskImage) { cv.style.webkitMaskImage = cv.style.maskImage = ''; }
+        const ab = sec - art.getBoundingClientRect().top;
+        const am = `linear-gradient(180deg,#000 0px,#000 ${Math.max(0, ab - innerHeight * .18)}px,transparent ${Math.max(1, ab)}px)`;
+        art.style.webkitMaskImage = art.style.maskImage = am;
+      }
       dpr = 0.55;
       if (w !== W || h !== H || cv.width !== Math.round(w * dpr)) {
         W = w; H = h;
@@ -203,6 +230,12 @@ void main(){
           const lw = st.querySelector('.mc-venn-labels');
           const lo = lw ? lw.style.opacity : '1';
           labA.style.opacity = labB.style.opacity = lo === '' ? '1' : lo;
+          // Reveal clarity arrives with the sun
+          if (result) {
+            const ro = Math.min(1, Math.max(0, (kk - 0.18) / 0.32));
+            result.style.setProperty('opacity', ro.toFixed(3), 'important');
+            result.style.setProperty('pointer-events', ro > 0.5 ? 'auto' : 'none', 'important');
+          }
         }
         gl.uniform1f(uDark, 1);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

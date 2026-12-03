@@ -685,3 +685,33 @@ html body #clarity .mc-cloud-bank.is-a .mc-bank-label .veil.v2{transform:transla
 html body #clarity .mc-cloud-bank.is-b .mc-bank-label .veil.v3{transform:translateX(-50%) scaleX(-1) scaleY(.85)}
 /* black mode: no sunburst; the overlap is simply a window onto the sky (the same sky as the footer) */
 html.mc-dark-mode body #clarity .mc-clouds,html.mc-dark-mode body #clarity .clarity-sticky > .mc-clouds{display:none!important}
+
+/* clouds subtly change shape as well as drift */
+html body #clarity .mc-cloud-bank .front{filter:url(#mc-cloud-morph) blur(1px) brightness(.9) saturate(.9) drop-shadow(0 30px 40px rgba(10,40,110,.16))!important}
+html body #clarity .mc-cloud-bank .back{filter:url(#mc-cloud-morph) blur(3px) brightness(.86)!important}
+/* the sun pulses softly */
+html body #clarity .mc-sun-glow::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,250,.9),rgba(255,250,235,0) 65%);animation:mcSunPulse 4.5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes mcSunPulse{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.08);opacity:.95}}
+/* Reveal clarity: sunlight glare sweeps across it and a star glint twinkles on its edge */
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal{overflow:hidden;isolation:isolate;position:relative}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-reveal::before{content:"";position:absolute;inset:-40% -60%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 49%,rgba(255,250,230,.25) 53%,transparent 60%);transform:translateX(-60%);animation:mcSheen 5.5s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes mcSheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-result{position:relative}
+html.mc-has-clouds:not(.mc-dark-mode) body #clarity .clarity-fluid-result::after{content:"";position:absolute;right:-10px;top:-12px;width:28px;height:28px;pointer-events:none;z-index:7;
+  background:radial-gradient(circle,#fff 0 2px,rgba(255,255,255,.0) 3px),
+    linear-gradient(90deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%) center/100% 1.5px no-repeat,
+    linear-gradient(0deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%) center/1.5px 100% no-repeat;
+  filter:drop-shadow(0 0 6px rgba(255,250,225,.9));animation:mcTwinkle 5.5s ease-in-out infinite}
+@keyframes mcTwinkle{0%,60%{opacity:0;transform:scale(.3) rotate(0)}72%{opacity:1;transform:scale(1.1) rotate(25deg)}84%{opacity:.2;transform:scale(.6) rotate(45deg)}100%{opacity:0;transform:scale(.3) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-sun-glow::after,html body #clarity .clarity-reveal::before,html body #clarity .clarity-fluid-result::after{animation:none!important}}
+
+/* background cloud field: blurrier, slower, behind the two banks; denser toward the bottom (the footer) */
+html body #clarity .mc-cloud-field{position:absolute;left:0;top:0;width:100%;height:170%;pointer-events:none}
+html body #clarity .mc-cloud-field img{position:absolute;max-width:none;transform:scaleX(var(--flip,1));animation-name:mcFieldDrift;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes mcFieldDrift{from{translate:-3% 0}to{translate:3% -2%}}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-cloud-field img{animation:none}}
+
+/* the footer keeps its normal background: everything from the clarity section stays inside it */
+html body .footer-stage::before{content:none!important;display:none!important}
+/* beams fade a little into the footer; the cloud art is masked in mc-clouds.js so the clouds stay inside the section */
