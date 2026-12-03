@@ -126,6 +126,8 @@ if (line) {
 // ---------- approved render sequence, on the original flight/landing path ----------
 if (link && img) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 800px)');
+  const parked = () => mobile.matches || motion.matches;
   const canvas = document.createElement('canvas'); canvas.className = 'mc-anvil-canvas'; canvas.setAttribute('aria-hidden','true'); document.body.append(canvas);
   let x0=0,y0=0,markH=54,S=180,T=1e9,TURN=500,raf=0,ys=scrollY,lastT=0,ready=false,meta=null,drawState=null,crushed=false;
   const DROP=64,GROW=1.25;
@@ -144,7 +146,7 @@ if (link && img) {
       const side=lerp(markH/meta.bounds[0].height,s.w/meta.bounds.at(-1).width,p);
       return {side,cx:width/2,cy:height/2,imageCX:bounds.cx,imageCY:bounds.cy};
     },
-    onFrame:()=>{if(!motion.matches)document.body.classList.add('mc-anvil-ready');}
+    onFrame:()=>{if(!parked())document.body.classList.add('mc-anvil-ready');}
   });
   const layout=()=>{
     const r=img.getBoundingClientRect();if(!r.height)return;
@@ -167,17 +169,17 @@ if (link && img) {
   const render=s=>{
     drawState=s;canvas.style.transform=`translate3d(${(s.x-S/2).toFixed(2)}px,${(s.y-S/2).toFixed(2)}px,0)`;
     player.setProgress(s.turn).catch(()=>{});
-    if(hit&&meta){const bounds=meta.bounds[Math.round(s.turn*(meta.count-1))],side=lerp(markH/meta.bounds[0].height,s.w/meta.bounds.at(-1).width,s.turn),w=Math.max(44,side*bounds.width+12),h=Math.max(44,side*bounds.height+12);hit.style.width=w+'px';hit.style.height=h+'px';hit.style.transform=`translate3d(${s.x-w/2}px,${s.y-h/2}px,0)`;hit.hidden=motion.matches?canvas.style.visibility==='hidden':false;hit.tabIndex=hit.hidden?-1:0;hit.classList.toggle('is-active',!hit.hidden);}
+    if(hit&&meta){const bounds=meta.bounds[Math.round(s.turn*(meta.count-1))],side=lerp(markH/meta.bounds[0].height,s.w/meta.bounds.at(-1).width,s.turn),w=Math.max(44,side*bounds.width+12),h=Math.max(44,side*bounds.height+12);hit.style.width=w+'px';hit.style.height=h+'px';hit.style.transform=`translate3d(${s.x-w/2}px,${s.y-h/2}px,0)`;hit.hidden=parked()&&canvas.style.visibility==='hidden';hit.tabIndex=hit.hidden?-1:0;hit.classList.toggle('is-active',!hit.hidden);}
   };
   const frame=now=>{
     raf=0;if(!ready)return;
     const dt=lastT?Math.min(64,now-lastT):16;lastT=now;const target=scrollY;
-    ys=(motion.matches||window.mcLenis)?target:ys+(target-ys)*(1-Math.exp(-dt/90));if(Math.abs(target-ys)<.3)ys=target;
+    ys=(parked()||window.mcLenis)?target:ys+(target-ys)*(1-Math.exp(-dt/90));if(Math.abs(target-ys)<.3)ys=target;
     const s=pathAt(Math.min(ys,T));const end=meta.bounds.at(-1),halfH=s.w*(end.height/end.width)/2;
-    if(motion.matches){
+    if(parked()){
       document.body.classList.remove('mc-anvil-ready');canvas.style.opacity='1';
       const visible=line&&lineY()>0&&lineY()<innerHeight;
-      canvas.style.visibility=visible?'visible':'hidden';s.turn=1;s.x=headX();s.w=smallW()*GROW;s.y=lineY()-s.w*(end.height/end.width)/2;setCrushed(Boolean(visible));
+      canvas.style.visibility=visible?'visible':'hidden';s.turn=1;s.x=headX();s.w=smallW()*GROW;s.y=lineY()-s.w*(end.height/end.width)/2;setCrushed(Boolean(visible)&&!mobile.matches);
     }else{
       canvas.style.opacity='';canvas.style.visibility='';
       if(peeker){
@@ -195,7 +197,7 @@ if (link && img) {
       }
     }
     if(hit&&crushed){const h=s.w*(end.height/end.width);hit.style.setProperty('--anvil-w',s.w.toFixed(1)+'px');hit.style.setProperty('--anvil-h',h.toFixed(1)+'px');hit.style.setProperty('--anvil-dy',(lineY()-(s.y+h/2)).toFixed(1)+'px');}
-    if(peeker){const gap=headTop()-(s.y+halfH),near=!crushed&&lineY()>0&&lineY()<innerHeight+120?clamp((160-gap)/150):0;peeker.style.setProperty('--pk-alert',smooth(near).toFixed(4));peeker.classList.toggle('is-aware',near>0);}
+    if(peeker){const gap=headTop()-(s.y+halfH),near=!parked()&&!crushed&&lineY()>0&&lineY()<innerHeight+120?clamp((160-gap)/150):0;peeker.style.setProperty('--pk-alert',smooth(near).toFixed(4));peeker.classList.toggle('is-aware',near>0);}
     render(s);if(ys!==target)raf=requestAnimationFrame(frame);
   };
   const kick=()=>{if(!raf){lastT=0;raf=requestAnimationFrame(frame);}};
@@ -204,4 +206,5 @@ if (link && img) {
   let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{layout();kick();},120);},{passive:true});
   addEventListener('load',()=>{layout();kick();});(document.fonts?.ready||Promise.resolve()).then(()=>{layout();kick();});new ResizeObserver(()=>{layout();kick();}).observe(document.body);
   motion.addEventListener('change',()=>{layout();kick();});
+  mobile.addEventListener('change',()=>{layout();kick();});
 }
