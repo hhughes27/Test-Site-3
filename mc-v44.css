@@ -888,13 +888,6 @@ html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-body :is(.mcp-block,.mcp
   border-block-color:transparent!important;
 }
 html body #mc-panel-capabilities .mc-cap-overview{border:0;padding-top:0}
-.mc-cap-shortcuts{display:flex;flex-wrap:wrap;gap:8px;padding-inline:var(--in)}
-.mc-cap-shortcuts a{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:9px 14px;border:1px solid var(--glass-line);border-radius:999px;
-  font:600 13px/1.2 Helvetica,Arial,sans-serif;text-decoration:none;
-}
-.mc-cap-shortcuts a:is(:hover,:focus-visible){background:var(--glass-line)}
 .mc-about-operate{margin:0 var(--in) 16px}
 .mc-about-operate summary{
   width:fit-content;cursor:pointer;padding:10px 0;
@@ -952,6 +945,11 @@ html body #mc-panel-about .mc-about-values .mcp-value{min-height:0!important;pad
 html body #mc-panel-about .mc-about-values .mcp-value h4{margin:0 0 4px;font-size:15px!important}
 .mc-about-values .mcp-num{display:none}
 .mc-about-values .mcp-value p{margin:0;font-size:13px;line-height:1.35}
+html body #mc-panel-about .mcp-body :is(.mcp-title,.mcp-h3,.mcp-cta-title,#mc-about-values-title){
+  font:700 clamp(25px,3vw,42px)/1.04 Helvetica,Arial,sans-serif!important;
+  letter-spacing:-.04em!important;
+  text-transform:none!important;
+}
 @media(max-width:820px){
   .mc-about-editorial{grid-template-columns:minmax(0,1fr)}
   .mc-about-values{max-width:38rem}
