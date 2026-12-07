@@ -614,6 +614,77 @@
     const panels = [...document.querySelectorAll('dialog.mc-content-panel[data-mcp]')];
     if (!panels.length) return;
     const text = (n, s) => (n.querySelector(s)?.textContent || '').trim();
+    const mobilePanel = matchMedia('(max-width: 800px)');
+    const addMobileSections = (panel, body, key, groups) => {
+      const header = panel.querySelector('.mc-content-panel-head');
+      const shell = panel.querySelector('.mc-content-shell');
+      const sections = groups.map(([label, selector]) => ({
+        label, items: [...body.querySelectorAll(selector)],
+      })).filter(({ items }) => items.length);
+      if (sections.length < 2) return;
+
+      const nav = document.createElement('nav');
+      nav.className = 'mc-mobile-section-nav';
+      nav.setAttribute('aria-label', 'In this panel');
+      const select = (index) => {
+        for (const [position, { button, items }] of sections.entries()) {
+          const active = position === index;
+          button.setAttribute('aria-pressed', String(active));
+          items.forEach((item) => item.classList.toggle('is-current', active));
+        }
+      };
+      for (const [index, section] of sections.entries()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = section.label;
+        const ids = section.items.map((item, position) => {
+          item.id ||= `mc-${key}-section-${index + 1}-${position + 1}`;
+          item.setAttribute('data-mc-mobile-section', '');
+          return item.id;
+        });
+        button.setAttribute('aria-controls', ids.join(' '));
+        button.addEventListener('click', () => {
+          select(index);
+          shell.scrollTop = 0;
+        });
+        section.button = button;
+        nav.append(button);
+      }
+      body.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        const target = link && document.getElementById(link.hash.slice(1));
+        if (!target || !mobilePanel.matches) return;
+        const section = sections.find(({ items }) => items.some((item) => item.contains(target)));
+        if (!section || section.button.getAttribute('aria-pressed') === 'true') return;
+        event.preventDefault();
+        section.button.click();
+        section.button.focus({ preventScroll: true });
+      });
+      panel.addEventListener('close', () => select(0));
+      select(0);
+      header.append(nav);
+      return nav;
+    };
+
+    const panelSections = {
+      about: [
+        ['Overview', '.mcp-hero'], ['People', '.mc-about-team'],
+        ['Values', '.mc-about-editorial'],
+        ['Approach', ':scope > .mc-about-split, .mc-about-operate, .mcp-cta'],
+      ],
+      'how-we-work': [
+        ['Overview', '.mcp-hero'], ['Momentum', '.mcp-hero + .mcp-block'],
+        ['Results', '.mcp-block.is-light, .mcp-cta'],
+      ],
+      careers: [
+        ['Overview', '.mcp-top'], ['Values', '.mcp-block.is-light'], ['Openings', '#mcp-openings'],
+      ],
+    };
+    for (const [key, groups] of Object.entries(panelSections)) {
+      const panel = document.getElementById(`mc-panel-${key}`);
+      const body = panel?.querySelector('.mcp-body');
+      if (body) addMobileSections(panel, body, key, groups);
+    }
 
     panels.forEach((p) => {
       const body = p.querySelector('.mcp-body');
@@ -657,15 +728,21 @@
       nav.setAttribute('aria-label', 'Explore capabilities');
       shell.querySelector('.mc-content-panel-head').prepend(nav);
       for (const discipline of disciplines) {
-        const phases = discipline.body.querySelector('.mcp-phases-wrap');
-        if (phases) {
+        const approach = discipline.body.querySelector('.mcp-hero + .mcp-block');
+        if (approach) {
           const results = document.createElement('section');
           results.className = 'mc-discipline-proof';
           const key = discipline.key.replace('cap-', '').replace('demand', 'media');
           const proof = PROOF[key].slice(0, 2);
           results.innerHTML = '<h3>Results from the work</h3><ul>' + proof.map(([value, outcome, project]) =>
             `<li><strong>${value}</strong><span>${outcome}<small>${project}</small></span></li>`).join('') + '</ul>';
-          discipline.body.querySelector('.mcp-hero').after(results);
+          const overview = document.createElement('div');
+          overview.className = 'mc-discipline-overview';
+          approach.before(overview);
+          overview.append(results);
+          const clients = discipline.body.querySelector('.mc-media-clients');
+          if (clients) overview.append(clients);
+          overview.append(approach);
         }
         const button = document.createElement('button');
         button.type = 'button';
@@ -675,6 +752,11 @@
         discipline.body.classList.add('mc-discipline-body');
         nav.append(button);
         shell.append(discipline.body);
+        discipline.sectionNav = addMobileSections(shared, discipline.body, discipline.key, [
+          ['Overview', '.mcp-hero'], ['Results', '.mc-discipline-proof, .mc-media-clients'],
+          ['Approach', '.mc-discipline-overview > .mcp-block'],
+          ['Services', '.mcp-phases-wrap, .mcp-cta'],
+        ]);
       }
       shared.selectCapability = (key) => {
         const active = disciplines.find((item) => item.key === key);
@@ -682,9 +764,10 @@
         shared.dataset.discipline = key;
         shared.setAttribute('aria-label', active.label);
         shared.querySelector('.mc-panel-close').setAttribute('aria-label', `Close ${active.label}`);
-        for (const { body, button } of disciplines) {
+        for (const { body, button, sectionNav } of disciplines) {
           body.hidden = body !== active.body;
           button.setAttribute('aria-pressed', String(body === active.body));
+          if (sectionNav) sectionNav.hidden = body.hidden;
         }
         shell.scrollTop = 0;
       };
