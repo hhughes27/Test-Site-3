@@ -245,8 +245,10 @@ void main(){
         if (Math.abs(raw - anim.p) < .001) anim.p = raw;
         joinP = ease(anim.p);
         const R = +ca.getAttribute('r'), mid = (ax + bx) / 2;
-        const half = R * (0.95 + (0.297 - 0.95) * joinP);
-        ax = mid - half; bx = mid + half; by = ay;
+        const mobile = innerWidth <= 800;
+        const half = mobile ? W * (.23 - .15 * joinP) : R * (0.95 + (0.297 - 0.95) * joinP);
+        const center = mobile ? W / 2 : mid;
+        ax = center - half; bx = center + half; by = ay;
       }
       if (ar > 0) {
         const dist = Math.hypot(bx - ax, by - ay);
@@ -256,10 +258,13 @@ void main(){
         gl.uniform1f(uK, k * k * (3 - 2 * k));
         gl.uniform3f(uA, ax, ay, ar); gl.uniform3f(uB, bx, by, br);
         if (!isDark) {
-          const R0 = +ca.getAttribute('r'), wA = R0 * 2.5;
+          const R0 = +ca.getAttribute('r');
+          const mobile = innerWidth <= 800;
+          const wA = mobile ? Math.min(R0 * 2.5, W * .76) : R0 * 2.5;
+          const offset = mobile ? 0 : R0 * .5;
           bankA.style.width = bankB.style.width = wA.toFixed(1) + 'px';
-          bankA.style.transform = `translate(${(ax - R0 * .5 - wA / 2).toFixed(1)}px, ${(ay - wA * .27).toFixed(1)}px)`;
-          bankB.style.transform = `translate(${(bx + R0 * .5 - wA / 2).toFixed(1)}px, ${(by - wA * .27).toFixed(1)}px)`;
+          bankA.style.transform = `translate(${(ax - offset - wA / 2).toFixed(1)}px, ${(ay - wA * .27).toFixed(1)}px)`;
+          bankB.style.transform = `translate(${(bx + offset - wA / 2).toFixed(1)}px, ${(by - wA * .27).toFixed(1)}px)`;
           const gs = R0 * 2.2, kk = k * k * (3 - 2 * k);
           glow.style.width = glow.style.height = gs.toFixed(1) + 'px';
           glow.style.transform = `translate(${((ax + bx) / 2 - gs / 2).toFixed(1)}px, ${((ay + by) / 2 - gs / 2).toFixed(1)}px)`;
