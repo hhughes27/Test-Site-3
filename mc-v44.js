@@ -809,22 +809,22 @@
             mo: [45, 'Growth in cross-brand sales under one master brand'], ps: [41, 'Increase in requests for quote'],
             fe: [40, 'Sales growth over two years'], sm: [27, 'Increase in first-year applications'],
           };
+          // Each client lives in one discipline only, and every client in it gets a card.
           const BY = {
-            'cap-brand': ['me', 'fd', 'ze', 'bh', 'mb', 'zi', 'go', 'ro', 'ut', 'es', 'mo', 'ps', 'fe', 'sm', 'bf', 'md'],
-            'cap-demand': ['me', 'ze', 'mb', 'zi', 'ro', 'ps'],
-            'cap-tech': ['me', 'bh', 'zi', 'ps', 'sm', 'bf'],
+            'cap-brand': ['fd', 'go', 'ro', 'ut', 'es', 'mo', 'fe'],
+            'cap-demand': ['me', 'ze', 'mb', 'zi', 'ps'],
+            'cap-tech': ['bh', 'sm', 'bf', 'md'],
           };
           const keys = (BY[discipline.key] || []).slice().sort((x, y) => (STAT[y]?.[0] || 0) - (STAT[x]?.[0] || 0));
-          // Five headline cards keep the pop-up on one screen; every other client is a link below.
-          const statKeys = keys.filter((k) => STAT[k]);
-          const withStat = statKeys.slice(0, statKeys.length === 6 ? 6 : 5);
-          const rest = keys.filter((k) => !withStat.includes(k));
-          const cols = withStat.length;
+          const withStat = keys;
+          const rest = [];
+          const cols = keys.length;
           results.style.setProperty('--dd-cols', cols);
           results.classList.add('mc-dd-results');
           const mark = (name, logo) => logo ? `<img class="mc-dd-logo" src="${logo}" alt="${name}" loading="lazy">` : `<span class="mc-dd-wordmark">${name}</span>`;
           results.innerHTML = '<h3 class="mc-dd-label">Client results</h3><ul class="mc-dd-cards">' + withStat.map((k) => {
             const [name, slug, logo] = C[k];
+            if (!STAT[k]) return `<li><a href="cases/${slug}.html" aria-label="${name}: view the work"><span class="mc-dd-mark">${mark(name, logo)}</span><strong class="mc-dd-case">Case study</strong><span class="mc-dd-outcome">See the work</span><span class="mc-dd-arrow" aria-hidden="true">↗</span></a></li>`;
             const [value, outcome] = STAT[k];
             return `<li><a href="cases/${slug}.html" aria-label="${name}: ${value}% ${outcome.toLowerCase()}. View the work"><span class="mc-dd-mark">${mark(name, logo)}</span><strong>${value}%</strong><span class="mc-dd-outcome">${outcome}</span><span class="mc-dd-arrow" aria-hidden="true">↗</span></a></li>`;
           }).join('') + '</ul>' + (rest.length ? '<p class="mc-dd-more"><span>More clients</span>' + rest.map((k) => `<a href="cases/${C[k][1]}.html">${C[k][0]} <span aria-hidden="true">↗</span></a>`).join('') + '</p>' : '');

@@ -38,6 +38,9 @@ html body .footer-stage,html body.brand-at-footer .footer-stage{height:auto!impo
 html body .site-footer,html body.brand-at-footer .site-footer{height:auto!important;min-height:0!important;padding-top:clamp(96px,9vw,130px)!important;padding-bottom:clamp(18px,2vw,28px)!important}
 html body .site-footer .mc-footer-easter-trigger{display:none!important}
 html body .site-footer .footer-utility{position:relative!important;overflow:visible!important;border-top-color:#fff!important}
+.mc-peeker .pk-bump,.mc-peeker .pk-swirl{display:none!important}
+.mc-footer-dent{position:absolute;left:0;top:calc(-1 * var(--mc-line-t,1px));width:100%;height:60px;overflow:visible;pointer-events:none;opacity:0;z-index:1}
+.mc-footer-dent path{fill:none;stroke:#fff;stroke-linejoin:round}\nhtml body .site-footer .footer-utility.mc-dented{border-top-color:transparent!important}\nhtml body .site-footer .footer-utility.mc-dented::before{opacity:0!important}
 .mc-peeker{position:absolute;z-index:3;left:var(--mc-peeker-x,64px);width:clamp(132px,11vw,172px);aspect-ratio:${VB_W}/${VB_H};pointer-events:none;color:#fff;
   top:0;transform:translate(-${(HEAD_FRAC * 100).toFixed(2)}%,calc(-${(LINE_FRAC * 100).toFixed(2)}% - .5px))}
 .mc-peeker svg.pk{display:block;width:100%;height:100%;overflow:visible}
@@ -214,16 +217,30 @@ if (link && img) {
   const setCrushed=on=>{
     if(on===crushed)return;
     if(on){hits++;peeker?.classList.add('is-hurt');}
-    else if(hits&&peeker){
-      // anvil lifted: the bump pops up, much bigger every time; the swirl keeps spinning
-      peeker.classList.add('has-bump');
-      growBump(BUMP_STEPS[Math.min(hits,BUMP_STEPS.length-1)]);
-    }
     crushed=on;peeker?.classList.toggle('is-crushed',on);canvas.classList.toggle('is-landed',on);
+    dentTo(on);
 
   };
+  // ---- the dent: when the anvil lands, the footer line bends under it and the right foot breaks through ----
+  let dentK=0,dentGoal=0,dentRaf=0;
+  const dentSvg=line?document.createElementNS('http://www.w3.org/2000/svg','svg'):null,dentPath=dentSvg?document.createElementNS('http://www.w3.org/2000/svg','path'):null;
+  if(dentSvg){dentSvg.setAttribute('class','mc-footer-dent');dentSvg.setAttribute('aria-hidden','true');dentSvg.append(dentPath);line.append(dentSvg);}
+  const dentGeo=()=>{const st=drawState;if(!st||!line)return null;const lr=line.getBoundingClientRect();const w=st.w;
+    // base of the anvil spans ~28%..86% of its drawn width (horn on the left)
+    const x0=st.x-w/2+w*.3-lr.left,x1=st.x-w/2+w*.84-lr.left,D=Math.max(5,w*.06);
+    return {x0,x1,D,L:-lr.left-4,W:innerWidth-lr.left+4,t:parseFloat(getComputedStyle(line).borderTopWidth)||1};};
+  const drawDent=()=>{if(!dentSvg)return;const g=dentGeo();
+    if(!g||dentK<.02){dentSvg.style.opacity='0';line.classList.remove('mc-dented');return;}
+    const {x0,x1,D,L,W,t}=g,d1=D*dentK,d2=D*1.6*dentK,m=(x1-x0)*.5,y=t/2;
+    dentPath.setAttribute('d',`M${L.toFixed(1)} ${y}H${(x0-m).toFixed(1)}C${(x0-m*.4).toFixed(1)} ${y} ${(x0-m*.18).toFixed(1)} ${(y+d1).toFixed(1)} ${x0.toFixed(1)} ${(y+d1).toFixed(1)}L${x1.toFixed(1)} ${(y+d2).toFixed(1)}C${(x1+m*.18).toFixed(1)} ${(y+d2).toFixed(1)} ${(x1+m*.4).toFixed(1)} ${y} ${(x1+m).toFixed(1)} ${y}H${W.toFixed(1)}`);
+    dentPath.style.strokeWidth=t+'px';dentSvg.style.opacity='1';line.classList.add('mc-dented');};
+  const dentStep=()=>{dentRaf=0;const v=dentK+(dentGoal-dentK)*(dentGoal>dentK?.45:.22);dentK=Math.abs(dentGoal-v)<.01?dentGoal:v;drawDent();if(drawState)render(drawState);if(dentK!==dentGoal)dentRaf=requestAnimationFrame(dentStep);};
+  function dentTo(on){dentGoal=on?1:0;if(!dentRaf)dentRaf=requestAnimationFrame(dentStep);}
   const render=s=>{
-    drawState=s;canvas.style.transform=`translate3d(${(s.x-S/2).toFixed(2)}px,${(s.y-S/2).toFixed(2)}px,0)`;
+    drawState=s;
+    // landed: sink into the dent and tip right so the right foot goes past the line
+    let sink=0,tilt=0;if(dentK>0){const g=dentGeo();if(g){sink=(g.D*1.55+5)*dentK;tilt=Math.atan((g.D*1.3)/Math.max(20,g.x1-g.x0))*180/Math.PI*dentK;}}
+    canvas.style.transform=`translate3d(${(s.x-S/2).toFixed(2)}px,${(s.y-S/2+sink).toFixed(2)}px,0) rotate(${tilt.toFixed(2)}deg)`;
     player.setProgress(s.turn).catch(()=>{});
     if(hit&&meta){const bounds=meta.bounds[Math.round(s.turn*(meta.count-1))],side=lerp(markH/meta.bounds[0].height,s.w/meta.bounds.at(-1).width,s.turn),w=Math.max(44,side*bounds.width+12),h=Math.max(44,side*bounds.height+12);hit.style.width=w+'px';hit.style.height=h+'px';hit.style.transform=`translate3d(${s.x-w/2}px,${s.y-h/2}px,0)`;hit.hidden=parked()&&canvas.style.visibility==='hidden';hit.tabIndex=hit.hidden?-1:0;hit.classList.toggle('is-active',!hit.hidden);}
   };

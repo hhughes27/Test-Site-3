@@ -2379,3 +2379,12 @@ html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .
 }
 html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{text-align:left!important}
 html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{white-space:nowrap;max-width:none!important;font-size:clamp(17px,1.45vw,26px)!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards strong.mc-dd-case{font-size:clamp(22px,1.9vw,30px)!important;letter-spacing:-.02em!important;padding-top:.25em}
+@media (min-width:1101px) and (max-width:1500px){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-logo{max-width:min(150px,88%)!important}}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{white-space:normal;font-size:clamp(16px,1.3vw,24px)!important;line-height:1.02!important}
+/* Learn more: outline pill that fills on hover, like the other buttons */
+html body .discipline-explore,html body button.discipline-explore{background:transparent!important;color:currentColor!important;border:1px solid currentColor!important;box-shadow:none!important;transition:background-color .22s ease,color .22s ease,border-color .22s ease!important}
+html body .discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!important;border-color:#1d1d1f!important;color:#fff!important}
+html.mc-dark-mode body .discipline-explore:is(:hover,:focus-visible){background:#fff!important;border-color:#fff!important;color:#0b0b0a!important}
+html body #capabilities .discipline-panel button.discipline-explore,html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore,html body #capabilities .mc-side-stack button.discipline-explore{background:transparent!important;color:#1d1d1f!important;border:1px solid #1d1d1f!important;box-shadow:none!important}
+html body #capabilities .discipline-panel button.discipline-explore:is(:hover,:focus-visible),html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore:is(:hover,:focus-visible),html body #capabilities .mc-side-stack button.discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}
