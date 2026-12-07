@@ -940,11 +940,9 @@ html body main > section :is(.discipline-intro,.work-head,.mc-climb-head,.mcm-st
 html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-body :is(.mcp-block,.mcp-cta.mcp-cta,.mcp-endbar.mcp-endbar,.mc-about-editorial){
   border-block-color:transparent!important;
 }
-/* Capabilities fits as an overview and two short FAQ columns on wide screens. */
+/* FAQ uses the full panel width, with two short lists on wide screens. */
 #mc-panel-capabilities .mc-cap-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,3fr);
-  gap:clamp(24px,3.5vw,60px);
+  width:100%;
   padding-block:clamp(12px,2vw,32px) 28px;
 }
 html body #mc-panel-capabilities .mc-cap-layout :is(h2,h3){
@@ -953,7 +951,6 @@ html body #mc-panel-capabilities .mc-cap-layout :is(h2,h3){
   text-transform:none!important;
   letter-spacing:-.035em!important;
 }
-#mc-panel-capabilities .mc-cap-intro p{margin:0 0 14px;font:400 15px/1.5 Helvetica,Arial,sans-serif}
 #mc-panel-capabilities .mc-cap-faq-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -966,9 +963,6 @@ html body #mc-panel-capabilities .mc-cap-faq-grid summary{
   gap:14px;
 }
 html body #mc-panel-capabilities .mc-cap-faq-grid details p{margin:0 0 12px;line-height:1.45!important}
-@media(max-width:960px){
-  #mc-panel-capabilities .mc-cap-layout{grid-template-columns:1fr}
-}
 @media(max-width:620px){
   #mc-panel-capabilities .mc-cap-faq-grid{grid-template-columns:1fr}
 }
@@ -1405,3 +1399,48 @@ html body.mc-static-header #global-menu .mc-mobile-nav-link{display:none!importa
     font-weight:400!important;line-height:1.08!important;letter-spacing:0!important;
   }
 }
+
+/* Cursor preference lives next to the light and dark controls. */
+html body .mc-mode-switch .mc-cursor-toggle{display:none}
+@media (any-hover:hover) and (any-pointer:fine){
+  html body .mc-mode-switch .mc-cursor-toggle{display:grid}
+  html body .mc-mode-switch .mc-cursor-toggle[aria-pressed="true"]{
+    background:#fff!important;
+  }
+  html.mc-emblem-cursor body,
+  html.mc-emblem-cursor body :is(a[href],button,summary,[role="button"],[role="tab"]){
+    cursor:url("assets/brand/mc-emblem-cursor.svg") 2 7, auto!important;
+  }
+  html.mc-emblem-cursor body :is(textarea,input:is([type="text"],[type="email"],[type="tel"],[type="search"]),[contenteditable="true"]){
+    cursor:text!important;
+  }
+}
+
+/* Filled, wider primary actions and lighter contact links. */
+html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button,
+html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore{
+  display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-height:54px!important;height:auto!important;
+  min-width:min(100%,180px);padding:0 26px!important;
+  font-size:14px!important;font-weight:700!important;
+  border-radius:999px!important;
+}
+html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button{
+  background:#fff!important;color:#151515!important;border:1px solid #fff!important;
+}
+html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore{
+  background:#1d1d1f!important;color:#fff!important;border:1px solid #1d1d1f!important;
+}
+html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button:is(:hover,:focus-visible){background:#e9edf5!important}
+html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore:is(:hover,:focus-visible){background:#383a42!important}
+html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact,
+html body #belief .belief-cta-row>a[data-mc-contact-open],
+html body .site-footer .footer-contact a.mc-footer-reach{
+  background:transparent!important;
+  min-height:44px!important;
+  font-size:12px!important;font-weight:500!important;
+  text-decoration:underline!important;text-underline-offset:4px;
+  border-color:transparent!important;
+}
+html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact:is(:hover,:focus-visible){color:#1d1d1f!important}

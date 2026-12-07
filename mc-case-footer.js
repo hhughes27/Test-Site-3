@@ -50,7 +50,7 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
       </div>
       <nav class="mcf-nav" aria-label="Footer navigation">
         <a href="${home('#open-about')}">ABOUT US</a>
-        <a href="${home('#open-capabilities')}">CAPABILITIES</a>
+        <a href="${home('#open-capabilities')}">FAQ</a>
         <a href="#" data-mc-contact-open="1">CONTACT US</a>
         <a href="${home('#open-careers')}">CAREERS</a>
       </nav>

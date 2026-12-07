@@ -142,7 +142,7 @@
     root.classList.toggle('mc-holes-mode', m === 'black');
     root.classList.toggle('mc-dark-mode', m === 'dark');
     setVideos(m === 'night' ? SRC.night : SRC.day);
-    if (sw) sw.querySelectorAll('button').forEach((b) => {
+    if (sw) sw.querySelectorAll('button[data-mode]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.mode === (m === 'dark' ? 'dark' : 'sky')));
       if (b.dataset.mode === 'sky') { b.innerHTML = m === 'night' ? ICON.night : ICON.day; b.title = b.ariaLabel = m === 'night' ? 'Night sky (it\u2019s night where you are)' : 'Sky'; }
     });
@@ -321,10 +321,35 @@
     const globe = document.querySelector('.globe-menu-toggle');
     if (!globe) return;
     sw = document.createElement('div');
-    sw.className = 'mc-mode-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Colour mode');
+    sw.className = 'mc-mode-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Appearance');
     sw.innerHTML = MODES.map((m) => `<button type="button" data-mode="${m}" aria-label="${LABEL[m]}" title="${LABEL[m]}">${ICON[m]}</button>`).join('');
     document.body.append(sw);
-    sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; save(b.dataset.mode); apply(resolve(b.dataset.mode)); });
+    sw.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-mode]');
+      if (!b) return;
+      save(b.dataset.mode);
+      apply(resolve(b.dataset.mode));
+    });
+    const cursor = document.createElement('button');
+    cursor.type = 'button';
+    cursor.className = 'mc-cursor-toggle';
+    cursor.innerHTML = '<img src="assets/brand/mc-emblem-cursor.svg" width="22" height="24" alt="">';
+    cursor.setAttribute('aria-label', 'Emblem cursor');
+    const key = 'mc-emblem-cursor';
+    const setCursor = (enabled) => {
+      root.classList.toggle(key, enabled);
+      cursor.setAttribute('aria-pressed', String(enabled));
+      cursor.title = `Emblem cursor: ${enabled ? 'on' : 'off'}`;
+    };
+    let enabled = false;
+    try { enabled = localStorage.getItem(key) === 'on'; } catch (_) {}
+    setCursor(enabled);
+    cursor.addEventListener('click', () => {
+      enabled = !enabled;
+      setCursor(enabled);
+      try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch (_) {}
+    });
+    sw.append(cursor);
     const place = () => { const r = globe.getBoundingClientRect(); if (!r.width) return; sw.style.top = (r.bottom + 10) + 'px'; sw.style.right = (innerWidth - r.right) + 'px'; };
     place(); addEventListener('resize', place, { passive: true }); addEventListener('load', place);
     apply(resolve(read()));
