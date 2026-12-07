@@ -2275,3 +2275,35 @@ html body .site-footer .footer-living-wordmark:focus-visible{outline:2px solid #
 }
 html body #mc-panel-about .mc-about-switch-panel .mc-about-disclosure-copy{max-width:none!important}
 html body #mc-panel-about .mc-about-switch-panel .mc-about-disclosure-copy>p{max-width:68ch}
+
+/* footer: let the bump grow above the footer edge (clip sideways only) */
+html body .footer-stage .site-footer,html body .site-footer{overflow-x:clip!important;overflow-y:visible!important;position:relative;z-index:3}
+
+/* About intro: even lines, no one-word last lines */
+html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-hero>.mcp-hero-copy>p{text-wrap:balance!important}
+@media(min-width:1600px){html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-hero-copy{max-width:980px!important}}
+
+/* bento video tile (Mosaic Biosciences: Enzara film) */
+.mc-bento-tile.mc-bento-video{overflow:hidden;background:#111}
+.mc-bento-tile.mc-bento-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);display:block}
+/* Work list: one shared name size (set by mc-v44.js so the longest name fits) */
+html body #work-browser .work-list-rows .work-list-row>strong{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+html body #work-browser .work-list-rows.mc-names-fit .work-list-row>strong{font-size:var(--mc-name-size)!important}
+
+/* deep dives: client logo wall, each logo opens its case study */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mc-dd-clients{
+  display:block!important;margin:var(--dd-gap) 0 0!important;padding:22px 0 0!important;border-top:1px solid var(--dd-line)!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients ul{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;margin:0;padding:0;list-style:none;
+  border-left:1px solid var(--dd-line);border-top:1px solid var(--dd-line);
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients li{border-right:1px solid var(--dd-line);border-bottom:1px solid var(--dd-line)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients a{
+  display:grid;place-items:center;height:clamp(72px,7vw,104px);padding:14px 18px;color:var(--dd-ink);text-decoration:none;transition:background-color .22s ease;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients a:is(:hover,:focus-visible){background:rgba(29,29,31,.06)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients img{max-width:min(140px,80%);max-height:34px;width:auto;height:auto;object-fit:contain;filter:grayscale(1) brightness(.25);opacity:.85;transition:opacity .2s}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients a:hover img{opacity:1}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-wordmark{font:700 clamp(14px,1.05vw,17px)/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;text-align:center;opacity:.85}
+@media(max-width:800px){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients ul{grid-template-columns:repeat(2,minmax(0,1fr))}}

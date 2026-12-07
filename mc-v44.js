@@ -171,13 +171,17 @@
       el('path', { d: arcPath(cx, cy, r * 0.98, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2 - 0.001), class: 'mk stroke draw hot', pathLength: 1 }, svg);
       el('circle', { cx, cy, r: r * 0.56, class: 'mk fillsoft' }, svg);
     },
-    bubbles(svg, W, H, v) { // growing bubbles on hairlines
-      const n = 5, data = [0.32, 0.46, 0.62, 0.8, 1].map((k, i) => k * (0.6 + v[Math.floor(i / n * v.length)] * 0.4));
-      const col = W / n, maxR = Math.min(W * 0.3, H * 0.5);
-      data.forEach((k, i) => {
-        const x = col * i, r = Math.max(3, maxR * k);
-        el('line', { x1: x, y1: 0, x2: x, y2: H, class: 'hair' }, svg);
-        el('circle', { cx: Math.min(W - r, x + r + 4), cy: H - r, r, class: 'mk pop' + (i === n - 1 ? ' hot' : ' on'), style: `--i:${i * 3}` }, svg);
+    bubbles(svg, W, H, v) { // growing bubbles sitting on the baseline, side by side, never overlapping or clipped
+      const n = 5, k = [0.32, 0.46, 0.62, 0.8, 1].map((m, i) => m * (0.6 + v[Math.floor(i / n * v.length)] * 0.4));
+      const gap = W * 0.03, sumD = k.reduce((t, x) => t + 2 * x, 0);
+      const unit = Math.min((W - gap * (n - 1)) / sumD, (H * 0.98) / (2 * k[n - 1])); // fit width and height
+      const used = sumD * unit + gap * (n - 1);
+      let x = W - used; // right-aligned so the biggest result lands in the corner
+      k.forEach((m, i) => {
+        const r = Math.max(3, m * unit), cx = x + r;
+        el('line', { x1: cx, y1: 0, x2: cx, y2: H, class: 'hair' }, svg);
+        el('circle', { cx, cy: H - r, r, class: 'mk pop' + (i === n - 1 ? ' hot' : ' on'), style: `--i:${i * 3}` }, svg);
+        x += 2 * r + gap;
       });
     },
     waffle(svg, W, H, v, pct) { // 10 x 10, one dot per percent
@@ -812,6 +816,35 @@
           });
           results.after(phases);
         }
+        // Client logos for this discipline (each links to its case study)
+        {
+          const C = {
+            fe: ['First Editions®', 'first-editions'], mb: ['Mosaic Biosciences', 'mosaic-biosciences'], go: ['Golding', 'golding'],
+            fd: ['Family Dollar', 'family-dollar', 'assets/work/family-dollar/fd-logo.svg'], es: ['Endless Summer', 'endless-summer'],
+            mo: ['Motivity', 'motivity'], ro: ['Rosecrance', 'rosecrance', 'assets/brand/clients/rosecrance.svg'],
+            ze: ['Zebco', 'zebco', 'assets/brand/clients/zebco.svg'], sm: ['Saint Mary’s University', 'saint-marys'],
+            bh: ['BOKSER Home', 'bokser-home'], zi: ['Zinpro', 'zinpro', 'assets/brand/clients/zinpro.svg'],
+            ut: ['Utepils', 'utepils'], ps: ['PAR Systems', 'par-systems'],
+            me: ['MicroEssentials®', 'microessentials', 'assets/brand/clients/microessentials.svg'],
+            bf: ['Best & Flanagan', 'best-flanagan'], md: ['Medtronic', 'medtronic'],
+          };
+          const BY = {
+            'cap-brand': ['fe', 'fd', 'mb', 'ro', 'ze', 'zi', 'go', 'es', 'mo', 'sm', 'bh', 'ut', 'ps', 'me', 'bf', 'md'],
+            'cap-demand': ['me', 'ze', 'zi', 'ro'],
+            'cap-tech': ['bf'],
+          };
+          const keys = BY[discipline.key] || [];
+          if (keys.length) {
+            const wall = document.createElement('section');
+            wall.className = 'mc-dd-clients';
+            wall.innerHTML = '<h3 class="mc-dd-label">Clients</h3><ul>' + keys.map((k) => {
+              const [name, slug, logo] = C[k];
+              const mark = logo ? `<img src="${logo}" alt="${name}" loading="lazy">` : `<span class="mc-dd-wordmark">${name}</span>`;
+              return `<li><a href="cases/${slug}.html" title="${name}">${mark}</a></li>`;
+            }).join('') + '</ul>';
+            (body.querySelector('.mcp-phases-wrap') || results).after(wall);
+          }
+        }
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = discipline.label;
@@ -1157,4 +1190,54 @@ ready(() => {
     }
   };
   addEventListener('load', () => setTimeout(route, 120));
+})();
+
+/* bento video tiles: play only while their preview is showing */
+(() => {
+  const sync = () => {
+    document.querySelectorAll('.mc-bento-video video').forEach((v) => {
+      const on = !!v.closest('.mc-bento-preview.is-active') && !!v.closest('dialog[open]');
+      if (on) { if (v.preload === 'none') v.preload = 'auto'; if (v.paused) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  };
+  const mo = new MutationObserver(sync);
+  const start = () => {
+    document.querySelectorAll('.mc-bento-preview').forEach((p) => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
+    const wb = document.getElementById('work-browser'); if (wb) mo.observe(wb, { attributes: true, attributeFilter: ['open'] });
+    sync();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* Work list: every client name at one size, small enough that the longest name fits its row */
+(() => {
+  const fit = () => {
+    const list = document.querySelector('#work-browser .work-list-rows');
+    if (!list || !list.offsetParent) return;
+    list.classList.remove('mc-names-fit');
+    const names = [...list.querySelectorAll('.work-list-row > strong')].filter((n) => n.offsetParent);
+    if (!names.length) return;
+    const base = parseFloat(getComputedStyle(names[0]).fontSize);
+    let scale = 1;
+    names.forEach((n) => {
+      const prev = n.style.whiteSpace; n.style.whiteSpace = 'nowrap';
+      const room = n.clientWidth, need = n.scrollWidth;
+      n.style.whiteSpace = prev;
+      if (need > room && room > 0) scale = Math.min(scale, room / need);
+    });
+    list.style.setProperty('--mc-name-size', (base * scale * 0.98).toFixed(2) + 'px');
+    list.classList.add('mc-names-fit');
+  };
+  const fit2 = () => { fit(); requestAnimationFrame(() => { const l = document.querySelector('#work-browser .work-list-rows'); if (!l) return; const bad = [...l.querySelectorAll('.work-list-row > strong')].some((n) => n.offsetParent && n.scrollWidth > n.clientWidth + 1); if (bad) { const cur = parseFloat(l.style.getPropertyValue('--mc-name-size')) || 0; let worst = 1; l.querySelectorAll('.work-list-row > strong').forEach((n) => { if (n.offsetParent && n.scrollWidth > n.clientWidth) worst = Math.min(worst, n.clientWidth / n.scrollWidth); }); if (cur) l.style.setProperty('--mc-name-size', (cur * worst * 0.98).toFixed(2) + 'px'); } }); };
+  const later = () => requestAnimationFrame(() => requestAnimationFrame(fit2));
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-work-browser-open]')) setTimeout(later, 80); });
+  document.getElementById('mc-work-category')?.addEventListener('change', later);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit2, 150); }, { passive: true });
+  (document.fonts?.ready || Promise.resolve()).then(later);
+  if (location.hash === '#open-work') setTimeout(later, 400);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-work-browser-open]')) { setTimeout(later, 450); setTimeout(later, 900); } });
+  const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fit2, 60); });
+  const hook = () => { const l = document.querySelector('#work-browser .work-list-rows'); if (l) ro.observe(l); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
 })();

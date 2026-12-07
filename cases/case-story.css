@@ -286,3 +286,17 @@ html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
 .cx-stat-hero-stats .is-pending{opacity:.55}
 .cx-stat-hero-stats .is-pending span::before{content:"Placeholder · ";letter-spacing:.08em;text-transform:uppercase;font-size:.78em}
 @media (max-width:700px){.cx-stat-hero{aspect-ratio:4/5!important}.cx-stat-hero-stats{grid-template-columns:1fr;gap:18px}}
+
+/* single big stat over the photo: huge number, small tracked caption */
+.cx-stat-hero-stats.is-single{grid-template-columns:1fr;padding:clamp(24px,3.6vw,64px)}
+.cx-stat-hero-stats.is-single strong{font-size:clamp(96px,15vw,280px);line-height:.82;letter-spacing:-.06em}
+.cx-stat-hero-stats.is-single span{max-width:20ch;margin-top:clamp(12px,1.4vw,22px);font:500 clamp(11px,.85vw,14px)/1.4 var(--text,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:.14em;text-transform:uppercase}
+.cx-stat-hero::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+@media (max-width:700px){.cx-stat-hero-stats.is-single strong{font-size:clamp(84px,26vw,140px)}}
+
+/* sub-brand buttons (e.g. Mosaic Biosciences): outline pills that fill on hover */
+.cx-subs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(24px,2.6vw,36px)}
+.cx-subs-label{flex-basis:100%;font:500 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-dim)}
+.cx-sub{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid currentColor;border-radius:999px;color:var(--fg);text-decoration:none;font:500 11px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+.cx-sub:is(:hover,:focus-visible){background:var(--fg);color:var(--paper-light,#f5f5f7);border-color:var(--fg)}
+.cx-sub:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
