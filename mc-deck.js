@@ -333,7 +333,7 @@
     const cursor = document.createElement('button');
     cursor.type = 'button';
     cursor.className = 'mc-cursor-toggle';
-    cursor.innerHTML = '<img src="assets/brand/mc-emblem-cursor.svg" width="22" height="24" alt="">';
+    cursor.innerHTML = '<img src="assets/brand/mc-emblem-cursor.svg?v=2" width="22" height="24" alt="">';
     cursor.setAttribute('aria-label', 'Emblem cursor');
     const key = 'mc-emblem-cursor';
     const setCursor = (enabled) => {

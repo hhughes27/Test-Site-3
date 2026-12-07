@@ -1075,7 +1075,18 @@ html body #mc-panel-about :is(.mc-about-team,.mcp-block:has(.mcp-values))>:is(.m
 html body #mc-panel-about :is(.mc-about-team,.mcp-block:has(.mcp-values))>.mcp-block-body{
   margin-top:24px!important;
 }
-.mc-about-team .mcp-link{display:inline-flex;margin-top:28px}
+html body #mc-panel-about .mc-about-team .mcp-block-body:has(.mc-portrait-grid){
+  width:100%;justify-self:stretch;margin-top:8px!important;
+}
+#mc-panel-about .mc-about-team .mc-portrait-grid{
+  width:100%;max-width:none;grid-template-columns:repeat(6,minmax(0,1fr));
+}
+@media(max-width:1000px){
+  #mc-panel-about .mc-about-team .mc-portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  #mc-panel-about .mc-about-team .mc-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 html body #mc-panel-about .mcp-values{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -1405,11 +1416,12 @@ html body .mc-mode-switch .mc-cursor-toggle{display:none}
 @media (any-hover:hover) and (any-pointer:fine){
   html body .mc-mode-switch .mc-cursor-toggle{display:grid}
   html body .mc-mode-switch .mc-cursor-toggle[aria-pressed="true"]{
-    background:#fff!important;
+    background:#151922!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
   }
   html.mc-emblem-cursor body,
   html.mc-emblem-cursor body :is(a[href],button,summary,[role="button"],[role="tab"]){
-    cursor:url("assets/brand/mc-emblem-cursor.svg") 2 7, auto!important;
+    cursor:url("assets/brand/mc-emblem-cursor.svg?v=2") 13 2, auto!important;
   }
   html.mc-emblem-cursor body :is(textarea,input:is([type="text"],[type="email"],[type="tel"],[type="search"]),[contenteditable="true"]){
     cursor:text!important;
@@ -1440,7 +1452,15 @@ html body .site-footer .footer-contact a.mc-footer-reach{
   background:transparent!important;
   min-height:44px!important;
   font-size:12px!important;font-weight:500!important;
-  text-decoration:underline!important;text-underline-offset:4px;
+  text-decoration:none!important;text-underline-offset:4px;
   border-color:transparent!important;
 }
-html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact:is(:hover,:focus-visible){color:#1d1d1f!important}
+html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact{color:#1d1d1f!important}
+html body #belief .belief-cta-row>a[data-mc-contact-open],
+html body .site-footer .footer-contact a.mc-footer-reach{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact:is(:hover,:focus-visible),
+html body #belief .belief-cta-row>a[data-mc-contact-open]:is(:hover,:focus-visible),
+html body .site-footer .footer-contact a.mc-footer-reach:is(:hover,:focus-visible){
+  background:transparent!important;
+  text-decoration:underline!important;
+}
