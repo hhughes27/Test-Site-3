@@ -788,21 +788,47 @@
         const clients = body.querySelector('.mc-media-clients');
         const results = document.createElement('section');
         results.className = 'mc-discipline-proof';
-        if (clients) {
-          // Media: the client results are the proof. Logos sit on their own, no boxes.
-          results.classList.add('has-logos');
-          results.innerHTML = '<h3 class="mc-dd-label">Results from the work</h3><ul>' + [...clients.querySelectorAll('li > a')].map((a) => {
-            const logo = a.querySelector('.mc-media-client-mark img')?.getAttribute('src') || '';
-            const name = (a.querySelector('.mc-media-client-name')?.textContent || '').replace('↗', '').trim();
-            const value = a.querySelector('strong')?.textContent || '';
-            const outcome = a.querySelector(':scope > span:last-child')?.textContent || '';
-            return `<li><a href="${a.getAttribute('href')}"><img class="mc-dd-logo" src="${logo}" alt="${name}" loading="lazy"><strong>${value}</strong><span>${outcome}<small>${name} ↗</small></span></a></li>`;
-          }).join('') + '</ul>';
-          clients.remove();
-        } else {
-          const key = discipline.key.replace('cap-', '').replace('demand', 'media');
-          results.innerHTML = '<h3 class="mc-dd-label">Results from the work</h3><ul>' + PROOF[key].slice(0, 3).map(([value, outcome, project]) =>
-            `<li><strong>${value}</strong><span>${outcome}<small>${project}</small></span></li>`).join('') + '</ul>';
+        // Client results: every client tied to this discipline, with its headline number.
+        {
+          const C = {
+            fe: ['First Editions®', 'first-editions'], mb: ['Mosaic Biosciences', 'mosaic-biosciences'], go: ['Golding', 'golding'],
+            fd: ['Family Dollar', 'family-dollar', 'assets/work/family-dollar/fd-logo.svg'], es: ['Endless Summer', 'endless-summer'],
+            mo: ['Motivity', 'motivity'], ro: ['Rosecrance', 'rosecrance', 'assets/brand/clients/rosecrance.svg'],
+            ze: ['Zebco', 'zebco', 'assets/brand/clients/zebco.svg'], sm: ['Saint Mary’s University', 'saint-marys'],
+            bh: ['BOKSER Home', 'bokser-home'], zi: ['Zinpro', 'zinpro', 'assets/brand/clients/zinpro.svg'],
+            ut: ['Utepils', 'utepils'], ps: ['PAR Systems', 'par-systems'],
+            me: ['MicroEssentials®', 'microessentials', 'assets/brand/clients/microessentials.svg'],
+            bf: ['Best & Flanagan', 'best-flanagan'], md: ['Medtronic', 'medtronic'],
+          };
+          const STAT = {
+            me: [480, 'Lift in conversion rate'], fd: [238, 'Lift in brand consideration'],
+            ze: [198, 'Increase in clicks on social and digital'], bh: [184, 'Lift in online sales'],
+            mb: [164, 'Increase in grower inquiries'], zi: [133, 'Increase in qualified leads'],
+            go: [72, 'More innovation briefs from food brands in year one'], ro: [61, 'More admissions inquiries in six months'],
+            ut: [56, 'More taproom visits in one season'], es: [52, 'Increase in social engagement'],
+            mo: [45, 'Growth in cross-brand sales under one master brand'], ps: [41, 'Increase in requests for quote'],
+            fe: [40, 'Sales growth over two years'], sm: [27, 'Increase in first-year applications'],
+          };
+          const BY = {
+            'cap-brand': ['me', 'fd', 'ze', 'bh', 'mb', 'zi', 'go', 'ro', 'ut', 'es', 'mo', 'ps', 'fe', 'sm', 'bf', 'md'],
+            'cap-demand': ['me', 'ze', 'mb', 'zi', 'ro', 'ps'],
+            'cap-tech': ['me', 'bh', 'zi', 'ps', 'sm', 'bf'],
+          };
+          const keys = (BY[discipline.key] || []).slice().sort((x, y) => (STAT[y]?.[0] || 0) - (STAT[x]?.[0] || 0));
+          // Five headline cards keep the pop-up on one screen; every other client is a link below.
+          const statKeys = keys.filter((k) => STAT[k]);
+          const withStat = statKeys.slice(0, statKeys.length === 6 ? 6 : 5);
+          const rest = keys.filter((k) => !withStat.includes(k));
+          const cols = withStat.length;
+          results.style.setProperty('--dd-cols', cols);
+          results.classList.add('mc-dd-results');
+          const mark = (name, logo) => logo ? `<img class="mc-dd-logo" src="${logo}" alt="${name}" loading="lazy">` : `<span class="mc-dd-wordmark">${name}</span>`;
+          results.innerHTML = '<h3 class="mc-dd-label">Client results</h3><ul class="mc-dd-cards">' + withStat.map((k) => {
+            const [name, slug, logo] = C[k];
+            const [value, outcome] = STAT[k];
+            return `<li><a href="cases/${slug}.html" aria-label="${name}: ${value}% ${outcome.toLowerCase()}. View the work"><span class="mc-dd-mark">${mark(name, logo)}</span><strong>${value}%</strong><span class="mc-dd-outcome">${outcome}</span><span class="mc-dd-arrow" aria-hidden="true">↗</span></a></li>`;
+          }).join('') + '</ul>' + (rest.length ? '<p class="mc-dd-more"><span>More clients</span>' + rest.map((k) => `<a href="cases/${C[k][1]}.html">${C[k][0]} <span aria-hidden="true">↗</span></a>`).join('') + '</p>' : '');
+          clients?.remove();
         }
         hero?.after(results);
         const phases = body.querySelector('.mcp-phases-wrap');
@@ -815,35 +841,6 @@
             phase.prepend(n);
           });
           results.after(phases);
-        }
-        // Client logos for this discipline (each links to its case study)
-        {
-          const C = {
-            fe: ['First Editions®', 'first-editions'], mb: ['Mosaic Biosciences', 'mosaic-biosciences'], go: ['Golding', 'golding'],
-            fd: ['Family Dollar', 'family-dollar', 'assets/work/family-dollar/fd-logo.svg'], es: ['Endless Summer', 'endless-summer'],
-            mo: ['Motivity', 'motivity'], ro: ['Rosecrance', 'rosecrance', 'assets/brand/clients/rosecrance.svg'],
-            ze: ['Zebco', 'zebco', 'assets/brand/clients/zebco.svg'], sm: ['Saint Mary’s University', 'saint-marys'],
-            bh: ['BOKSER Home', 'bokser-home'], zi: ['Zinpro', 'zinpro', 'assets/brand/clients/zinpro.svg'],
-            ut: ['Utepils', 'utepils'], ps: ['PAR Systems', 'par-systems'],
-            me: ['MicroEssentials®', 'microessentials', 'assets/brand/clients/microessentials.svg'],
-            bf: ['Best & Flanagan', 'best-flanagan'], md: ['Medtronic', 'medtronic'],
-          };
-          const BY = {
-            'cap-brand': ['fe', 'fd', 'mb', 'ro', 'ze', 'zi', 'go', 'es', 'mo', 'sm', 'bh', 'ut', 'ps', 'me', 'bf', 'md'],
-            'cap-demand': ['me', 'ze', 'zi', 'ro'],
-            'cap-tech': ['bf'],
-          };
-          const keys = BY[discipline.key] || [];
-          if (keys.length) {
-            const wall = document.createElement('section');
-            wall.className = 'mc-dd-clients';
-            wall.innerHTML = '<h3 class="mc-dd-label">Clients</h3><ul>' + keys.map((k) => {
-              const [name, slug, logo] = C[k];
-              const mark = logo ? `<img src="${logo}" alt="${name}" loading="lazy">` : `<span class="mc-dd-wordmark">${name}</span>`;
-              return `<li><a href="cases/${slug}.html" title="${name}">${mark}</a></li>`;
-            }).join('') + '</ul>';
-            (body.querySelector('.mcp-phases-wrap') || results).after(wall);
-          }
         }
         const button = document.createElement('button');
         button.type = 'button';

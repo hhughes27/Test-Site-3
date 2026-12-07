@@ -2307,3 +2307,75 @@ html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients i
 html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients a:hover img{opacity:1}
 html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-wordmark{font:700 clamp(14px,1.05vw,17px)/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;text-align:center;opacity:.85}
 @media(max-width:800px){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-clients ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Deep dives: client results, big and up top (replaces the small logo wall) */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mc-discipline-proof.mc-dd-results{display:block!important;padding-top:clamp(28px,3vw,44px)!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results ul.mc-dd-cards{display:grid!important;grid-template-columns:repeat(var(--dd-cols,4),minmax(0,1fr))!important;gap:clamp(28px,3vw,48px) clamp(20px,2.4vw,40px)!important;margin:clamp(20px,2vw,30px) 0 0!important;padding:0!important;list-style:none}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards li{display:block!important;margin:0!important;padding:0!important;border:0!important;min-width:0}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards a{display:flex!important;flex-direction:column;height:100%;padding-top:18px;border-top:1px solid var(--dd-line,rgba(29,29,31,.16));color:var(--dd-ink,#1d1d1f);text-decoration:none}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-mark{display:flex;align-items:center;height:34px;margin:0 0 clamp(14px,1.4vw,22px)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-logo{display:block;width:auto!important;height:auto!important;max-height:30px!important;max-width:150px!important;margin:0!important;object-fit:contain;object-position:left center;filter:grayscale(1) contrast(1.2) brightness(.35)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{font:700 clamp(15px,1.15vw,18px)/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.01em;color:var(--dd-ink,#1d1d1f)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards strong{display:block;font:700 clamp(52px,5.2vw,88px)/.92 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.055em!important;color:var(--dd-ink,#1d1d1f);margin:0!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-outcome{display:block;margin-top:12px;max-width:24ch;font:400 clamp(15px,1.05vw,17px)/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:var(--dd-ink,#1d1d1f);opacity:.82;text-wrap:balance}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-go{display:inline-flex;gap:6px;margin-top:auto;padding-top:16px;font:500 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dd-ink,#1d1d1f);opacity:.6;transition:opacity .2s,gap .2s}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards a:is(:hover,:focus-visible) .mc-dd-go{opacity:1;gap:10px}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards a:is(:hover,:focus-visible){border-top-color:var(--dd-ink,#1d1d1f)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-more{margin:clamp(24px,2.4vw,36px) 0 0;font:400 15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--dd-ink,#1d1d1f);opacity:.82}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-more a{margin-left:14px;color:inherit;font-weight:700;text-decoration:none}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-more a:hover{text-decoration:underline;text-underline-offset:4px}
+html.mc-dark-mode body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-logo{filter:grayscale(1) brightness(0) invert(1)}
+@media(max-width:1100px){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results ul.mc-dd-cards{grid-template-columns:repeat(min(var(--dd-cols,4),3),minmax(0,1fr))!important}}
+@media(max-width:700px){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results ul.mc-dd-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 18px!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards strong{font-size:clamp(40px,11vw,56px)!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-logo{max-width:110px!important;max-height:24px!important}}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-go{align-self:flex-start;white-space:nowrap}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-go span{display:inline!important;margin:0!important}
+/* client cards v2: logo is the hero, number second, copy small */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards a{position:relative;padding-top:clamp(14px,1.6vh,20px)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-mark{height:clamp(44px,6vh,64px);margin:0 0 clamp(10px,1.4vh,16px)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-logo{max-height:100%!important;max-width:min(200px,88%)!important;filter:grayscale(1) contrast(1.15) brightness(.3)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{font:700 clamp(20px,1.75vw,28px)/1.02 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.03em;max-width:12ch;text-wrap:balance}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards strong{font:700 clamp(30px,2.5vw,42px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.04em!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-outcome{margin-top:6px;font-size:13px!important;line-height:1.35!important;opacity:.72;max-width:26ch}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-arrow{position:absolute;top:clamp(14px,1.6vh,20px);right:0;font:400 15px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;opacity:.4;transition:opacity .2s,transform .2s}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards a:is(:hover,:focus-visible) .mc-dd-arrow{opacity:1;transform:translate(2px,-2px)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results ul.mc-dd-cards{margin-top:clamp(12px,1.6vh,20px)!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-more{margin-top:clamp(12px,1.8vh,22px);font-size:13px;line-height:1.7}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-more>span{margin-right:4px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:11px;opacity:.6}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-more a{margin-left:12px;white-space:nowrap}
+/* Deep dives fit one screen on desktop: tighter rhythm, scaled to viewport height */
+@media (min-width:1101px){
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body{gap:clamp(14px,2.4vh,34px)!important;padding-bottom:clamp(14px,2.4vh,32px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body>*{margin-top:0!important;margin-bottom:0!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-hero{padding-top:clamp(6px,1.2vh,20px)!important;align-items:center!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-hero .mcp-title{font-size:clamp(44px,min(7.4vh,4.6vw),96px)!important;line-height:.9!important;max-width:none!important;text-wrap:balance}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-hero .mcp-lead{font-size:clamp(15px,1.9vh,18px)!important;line-height:1.45!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mc-discipline-proof.mc-dd-results{padding-top:clamp(12px,2vh,26px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phases-wrap{padding-top:clamp(12px,2vh,26px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phases-wrap .mcp-block-head{margin:0 0 clamp(8px,1.6vh,20px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phase{gap:clamp(4px,.8vh,10px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phase .mc-dd-num{margin:0!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phase h4{margin:0!important;font-size:clamp(17px,2.1vh,22px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phase h4 br{display:none}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phase p{font-size:clamp(13px,1.6vh,15px)!important;line-height:1.45!important;margin:0!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-cta{padding-top:clamp(10px,1.8vh,24px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-cta .mcp-cta-title{font-size:clamp(22px,3vh,34px)!important}
+}
+@media (min-width:1101px){
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body :is(.mc-dd-label,.mcp-block-head h3){font-size:clamp(20px,2.7vh,30px)!important;line-height:1.1!important;margin:0!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phase :is(h4,p){max-width:none!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-phases{column-gap:clamp(24px,3vw,56px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-dd-results .mc-dd-mark{height:clamp(38px,5vh,64px)!important;margin-bottom:clamp(6px,1vh,14px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-dd-results .mc-dd-cards a{padding-top:clamp(10px,1.4vh,18px)!important}
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-cards a{text-align:left!important;align-items:flex-start}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-mark{justify-content:flex-start;width:100%;padding-right:20px;box-sizing:border-box}
+@media (min-width:1101px){
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body{gap:clamp(12px,2vh,32px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-hero .mcp-title{font-size:clamp(40px,min(6.8vh,4.4vw),96px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-cta{row-gap:8px!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel.mc-pop[data-mcp] .mc-discipline-body .mcp-cta p{font-size:clamp(13px,1.6vh,16px)!important;margin:0!important}
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{text-align:left!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{white-space:nowrap;max-width:none!important;font-size:clamp(17px,1.45vw,26px)!important}
