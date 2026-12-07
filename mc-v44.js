@@ -1113,3 +1113,48 @@ ready(() => {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Footer wordmark: always clickable, always takes you back to the very top of the landing page. */
+(() => {
+  const toTop = () => {
+    document.querySelectorAll('dialog[open]').forEach((d) => { try { d.close(); } catch (_) {} });
+    const secret = document.getElementById('mc-footer-secret');
+    if (secret && !secret.hidden) { secret.hidden = true; document.getElementById('mc-footer-easter-trigger')?.setAttribute('aria-expanded', 'false'); }
+    document.body.classList.remove('menu-open', 'work-browser-open', 'mc-pop-open', 'mc-v32-modal-open');
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (window.mcLenis && typeof window.mcLenis.scrollTo === 'function') window.mcLenis.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const start = () => {
+    document.querySelectorAll('.site-footer .footer-living-wordmark').forEach((w) => {
+      w.setAttribute('role', 'link');
+      w.setAttribute('tabindex', '0');
+      w.setAttribute('aria-label', 'Modern Climate: back to the top');
+      w.classList.add('mc-to-top');
+    });
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.site-footer .footer-living-wordmark')) return;
+    e.preventDefault(); e.stopPropagation(); toTop();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('.site-footer .footer-living-wordmark')) { e.preventDefault(); toTop(); }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* Deep links from other pages (case pages, careers/404 menu): index.html#open-work, #open-about, #open-capabilities … */
+(() => {
+  const route = () => {
+    const h = location.hash.replace('#', '');
+    if (!h) return;
+    if (h === 'open-work') { document.querySelector('[data-work-browser-open]')?.click(); return; }
+    const m = h.match(/^open-([a-z-]+)$/);
+    if (m) {
+      const trigger = document.createElement('a');
+      trigger.dataset.mcPanel = m[1]; trigger.href = '#'; trigger.hidden = true;
+      document.body.append(trigger); trigger.click(); trigger.remove();
+    }
+  };
+  addEventListener('load', () => setTimeout(route, 120));
+})();

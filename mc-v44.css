@@ -1686,22 +1686,8 @@ html body.mc-static-header #global-menu .mc-mobile-nav-link{display:none!importa
   }
 }
 
-/* Cursor preference lives next to the light and dark controls. */
-html body .mc-mode-switch .mc-cursor-toggle{display:none}
-@media (any-hover:hover) and (any-pointer:fine){
-  html body .mc-mode-switch .mc-cursor-toggle{display:grid}
-  html body .mc-mode-switch .mc-cursor-toggle[aria-pressed="true"]{
-    background:#151922!important;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
-  }
-  html.mc-emblem-cursor body,
-  html.mc-emblem-cursor body :is(a[href],button,summary,[role="button"],[role="tab"]){
-    cursor:url("assets/brand/mc-emblem-cursor.svg?v=4") 6 5, auto!important;
-  }
-  html.mc-emblem-cursor body :is(textarea,input:is([type="text"],[type="email"],[type="tel"],[type="search"]),[contenteditable="true"]){
-    cursor:text!important;
-  }
-}
+/* Custom emblem cursor removed. */
+html body .mc-mode-switch .mc-cursor-toggle{display:none!important}
 
 /* Filled, wider primary actions and lighter contact links. */
 html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button,
@@ -2240,3 +2226,52 @@ html.mc-dark-mode body .mc-side-copy .mc-side-lead{color:#f4f3ef!important}
   html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{white-space:normal}
 }
 html body #mc-panel-about .mc-about-switch-panel .mc-about-disclosure-copy:has(.mcp-values,.mc-about-principles){max-width:none}
+/* footer wordmark is a back-to-top link */
+html body .site-footer .footer-living-wordmark{cursor:pointer!important;pointer-events:auto!important;position:relative;z-index:4}
+html body .site-footer .footer-living-wordmark *{pointer-events:none}
+html body .site-footer .footer-living-wordmark:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:6px}
+
+/* About hero copy: one wide column (no lone paragraph off to the side) */
+@media(min-width:1101px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body>.mcp-hero{grid-template-columns:minmax(0,max-content) minmax(min(46%,1120px),1fr)!important;column-gap:clamp(32px,3vw,72px)!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-hero-copy{column-count:1!important;max-width:1120px!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-hero>.mcp-hero-copy>p{margin:0 0 .55em!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-hero>.mcp-hero-copy>p:last-child{margin-bottom:0!important}
+}
+@media(min-width:1101px) and (max-width:1599px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-hero-copy{column-count:1!important;max-width:none!important}
+}
+
+/* About topics: obvious selection */
+@media(min-width:1101px){
+  .mc-about-switch-list>button{position:relative;padding-left:18px!important;border-radius:0;transition:color .25s ease,background-color .25s ease,padding-left .25s ease!important}
+  .mc-about-switch-list>button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#1d1d1f;transform:scaleY(0);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+  .mc-about-switch-list>button::after{content:"→";margin-left:auto;padding-left:16px;font:400 20px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;opacity:0;transform:translateX(-8px);transition:opacity .25s ease,transform .25s ease}
+  .mc-about-switch-list>button[aria-selected="true"]{background:rgba(29,29,31,.06);color:#1d1d1f;padding-left:24px!important}
+  .mc-about-switch-list>button[aria-selected="true"]::before{transform:scaleY(1)}
+  .mc-about-switch-list>button[aria-selected="true"]::after{opacity:1;transform:none}
+  @media(hover:hover){.mc-about-switch-list>button:not([aria-selected="true"]):hover{background:rgba(29,29,31,.03)}.mc-about-switch-list>button:not([aria-selected="true"]):hover::after{opacity:.4;transform:none}}
+  .mc-about-switch-stage{padding:18px 0 0 clamp(16px,1.6vw,28px);border-left:3px solid #1d1d1f}
+}
+@media(min-width:1600px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body>.mcp-hero{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{white-space:normal!important;text-wrap:balance}
+}
+
+/* About topics at mid widths: no overflow, titles wrap, panel content reflows */
+@media(min-width:1101px){
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-switch{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}
+  .mc-about-switch-list,.mc-about-switch-stage,.mc-about-switch-panel{min-width:0}
+  .mc-about-switch-list>button{white-space:normal!important;min-width:0;text-wrap:balance;align-items:center}
+  .mc-about-switch-list>button>span:last-child{overflow:visible;text-overflow:clip}
+}
+@media(min-width:1101px) and (max-width:1599px){
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-switch{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important;column-gap:clamp(28px,3vw,56px)!important}
+  .mc-about-switch-list>button{font-size:clamp(16px,1.35vw,19px)!important}
+  html body #mc-panel-about .mc-about-switch-panel .mcp-values{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #mc-panel-about .mc-about-switch-panel .mc-about-principles{grid-template-columns:minmax(0,1fr)!important}
+  html body #mc-panel-about .mc-about-switch-panel .mc-about-principles .mcp-card-title{font-size:17px!important}
+  #mc-panel-about .mc-about-switch-panel .mc-about-principles .mcp-outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html body #mc-panel-about .mc-about-switch-panel .mc-about-disclosure-copy{max-width:none!important}
+html body #mc-panel-about .mc-about-switch-panel .mc-about-disclosure-copy>p{max-width:68ch}

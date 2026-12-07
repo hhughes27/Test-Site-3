@@ -322,26 +322,9 @@
       save(b.dataset.mode);
       apply(resolve(b.dataset.mode));
     });
-    const cursor = document.createElement('button');
-    cursor.type = 'button';
-    cursor.className = 'mc-cursor-toggle';
-    cursor.innerHTML = '<img src="assets/brand/mc-emblem-cursor.svg?v=4" width="24" height="22" alt="">';
-    cursor.setAttribute('aria-label', 'Emblem cursor');
-    const key = 'mc-emblem-cursor';
-    const setCursor = (enabled) => {
-      root.classList.toggle(key, enabled);
-      cursor.setAttribute('aria-pressed', String(enabled));
-      cursor.title = `Emblem cursor: ${enabled ? 'on' : 'off'}`;
-    };
-    let enabled = false;
-    try { enabled = localStorage.getItem(key) === 'on'; } catch (_) {}
-    setCursor(enabled);
-    cursor.addEventListener('click', () => {
-      enabled = !enabled;
-      setCursor(enabled);
-      try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch (_) {}
-    });
-    sw.append(cursor);
+    // custom emblem cursor removed; clear any saved preference so nobody stays stuck on it
+    root.classList.remove('mc-emblem-cursor');
+    try { localStorage.removeItem('mc-emblem-cursor'); } catch (_) {}
     const place = () => { const r = globe.getBoundingClientRect(); if (!r.width) return; sw.style.top = (r.bottom + 10) + 'px'; sw.style.right = (innerWidth - r.right) + 'px'; };
     place(); addEventListener('resize', place, { passive: true }); addEventListener('load', place);
     apply(resolve(read()));

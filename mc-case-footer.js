@@ -27,7 +27,7 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
 .mcf-nav a:hover,.mcf-social a:hover{opacity:.7}
 .mcf-social{display:flex;flex-direction:column;gap:18px}
 .mcf-social svg{width:15px;height:15px;fill:#fff}
-.mcf-word{display:flex;justify-content:center;margin-top:clamp(24px,4vh,48px)}
+.mcf-word{cursor:pointer;text-decoration:none;display:flex;justify-content:center;margin-top:clamp(24px,4vh,48px)}
 .mcf-word video,.mcf-word img{width:75.5vw;max-width:none;height:auto;display:block}
 @media (max-width:800px){.mcf-util{grid-template-columns:1fr 1fr}.mcf-social{flex-direction:row}.mcf-word video,.mcf-word img{width:92vw}}
 `;
@@ -60,9 +60,9 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
         <a aria-label="Modern Climate on LinkedIn" href="https://es.linkedin.com/company/modern-climate" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M9.253 6.667a2.667 2.667 0 1 1-5.333 0 2.667 2.667 0 0 1 5.333 0ZM9.333 11.307H4V28h5.333V11.307ZM17.76 11.307h-5.307V28h5.253v-8.76c0-4.88 6.36-5.333 6.36 0V28h5.267V17.427c0-8.227-9.413-7.92-11.627-3.88l.053-2.24Z"/></svg></a>
       </div>
     </div>
-    <div class="mcf-word" role="img" aria-label="Modern Climate">
+    <a class="mcf-word" href="${home('#top')}" aria-label="Modern Climate: back to the homepage">
       <video aria-hidden="true" muted playsinline loop preload="none" disablepictureinpicture width="1920" height="280" poster="${base}mc-wordmark-fri13-v43.png?v=mc-v43-interactive-3d"><source data-src="${base}mc-wordmark-fri13-v43.webm?v=mc-v43-interactive-3d" type="video/webm"><source data-src="${base}mc-wordmark-fri13-v43.mp4?v=mc-v43-interactive-3d" type="video/mp4"></video>
-    </div>
+    </a>
   </footer>
 </div>`;
   layout.after(sec);
