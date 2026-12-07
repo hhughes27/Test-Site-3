@@ -1,7 +1,12 @@
 /* Decorative labels are omitted across the site. */
 @layer editorial {
   html body :is(.eyebrow,.section-label,.pg-eyebrow,.mcp-eyebrow,.mc-panel-eyebrow,.clarity-kicker,
-    .hero-kicker,.mc-clarity-open-kicker,.discipline-index,.mc-cap-brief-head,.cx-num,.cx-label){
+    .hero-kicker,.hero-number,.mc-clarity-open-kicker,.discipline-index,.mc-cap-brief-head,.cx-num,.cx-label,.mcp-num){
     display:none!important;
   }
+}
+
+.agency-about .page-hero h1{
+  font:400 clamp(48px,8vw,122px)/.94 "fabiola-capitals","Fabiola Capitals","Helvetica Neue",Helvetica,Arial,sans-serif;
+  text-transform:uppercase;
 }

@@ -659,24 +659,13 @@
       for (const discipline of disciplines) {
         const phases = discipline.body.querySelector('.mcp-phases-wrap');
         if (phases) {
-          const layout = document.createElement('div');
-          layout.className = 'mc-discipline-results';
           const results = document.createElement('section');
           results.className = 'mc-discipline-proof';
           const key = discipline.key.replace('cap-', '').replace('demand', 'media');
           const proof = PROOF[key].slice(0, 2);
-          results.innerHTML = '<h3>Results from the work</h3>' + proof.map(([value, outcome, project]) =>
-            `<p><strong>${value}</strong><span>${outcome}<small>${project}</small></span></p>`).join('');
-          for (const phase of phases.querySelectorAll('.mcp-phase')) {
-            const disclosure = document.createElement('details');
-            disclosure.name = `mc-phase-${discipline.key}`;
-            const summary = document.createElement('summary');
-            summary.textContent = phase.querySelector('h4').textContent;
-            disclosure.append(summary, ...phase.querySelectorAll('p,ul'));
-            phase.replaceWith(disclosure);
-          }
-          phases.before(layout);
-          layout.append(results, phases);
+          results.innerHTML = '<h3>Results from the work</h3><ul>' + proof.map(([value, outcome, project]) =>
+            `<li><strong>${value}</strong><span>${outcome}<small>${project}</small></span></li>`).join('') + '</ul>';
+          discipline.body.querySelector('.mcp-hero').after(results);
         }
         const button = document.createElement('button');
         button.type = 'button';

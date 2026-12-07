@@ -17,11 +17,12 @@ body.mc-page{
 .pg-h3{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:.95}
 .mc-capabilities-page main :is(h1,h2,h3){
   font-family:var(--mc-hero-font)!important;
-  font-size:clamp(23px,2.2vw,34px)!important;
   font-weight:400!important;
   line-height:1.08!important;
   max-width:none!important;
 }
+.mc-capabilities-page main :is(h1,h2){font-size:clamp(40px,6vw,96px)!important}
+.mc-capabilities-page main h3{font-size:clamp(28px,3.2vw,48px)!important}
 .mc-capabilities-page .pg-made-to-move{white-space:nowrap}
 .mc-capabilities-page .pg-faq,
 .mc-capabilities-page .pg-faq details{border-color:#b9bac2!important}

@@ -32,7 +32,6 @@
 
   // 2. Section headlines: one font, one line, one size - the size the longest one needs to fit on a line.
   const SECTION = ['#discipline-title', '#momentum-title', '#growth-title', '#clarity-title', '#work-title', '#clear-air-title'];
-  const CARD = '#capabilities .discipline-panel .discipline-copy h3';
   const prep = (el) => { el.setAttribute('data-mc-fit', ''); for (const [k, v] of [['display', 'block'], ['width', '100%'], ['max-width', 'none'], ['white-space', 'nowrap'], ['font-size', '200px']]) el.style.setProperty(k, v, 'important'); };
   const fitHeads = () => {
     const wh = document.querySelector('.work .work-head');
@@ -61,14 +60,7 @@
     }
     for (const el of heads) el.style.setProperty('font-size', size + 'px', 'important');
     root.style.setProperty('--mc-head-size', size + 'px');
-    document.querySelectorAll(CARD).forEach((el) => {
-      if (!el.offsetParent) return;             // inactive tabs are sized when they open
-      prep(el);
-      const w = el.clientWidth, sw = rangeWidth(el);
-      if (w && sw) el.style.setProperty('font-size', Math.min(92, 200 * w / sw * .985) + 'px', 'important');
-    });
   };
-  document.addEventListener('click', (e) => { if (e.target.closest('.discipline-tab')) setTimeout(fitHeads, 60); });
 
   // 3. The sky frame's top edge: a fixed strip with rounded inner corners; its shape only changes on resize.
   const topStrip = document.querySelector('.mc-sky-top');
@@ -333,7 +325,7 @@
     const cursor = document.createElement('button');
     cursor.type = 'button';
     cursor.className = 'mc-cursor-toggle';
-    cursor.innerHTML = '<img src="assets/brand/mc-emblem-cursor.svg?v=3" width="23" height="24" alt="">';
+    cursor.innerHTML = '<img src="assets/brand/mc-emblem-cursor.svg?v=4" width="24" height="22" alt="">';
     cursor.setAttribute('aria-label', 'Emblem cursor');
     const key = 'mc-emblem-cursor';
     const setCursor = (enabled) => {
