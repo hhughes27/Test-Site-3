@@ -2174,3 +2174,69 @@ html.mc-dark-mode body .mc-side-copy .mc-side-lead{color:#f4f3ef!important}
 :is(p,li,dd,figcaption,.mc-side-copy p,.mcp-lead,.mc-capability-teaser){text-wrap:pretty;hyphens:manual}
 /* measuring pass: open instantly so the reserved height is exact */
 .mc-cap-preview-list.is-measuring details::details-content{transition:none!important}
+
+/* About hero: copy runs wider and shorter so it sits within the headline's height */
+@media(min-width:1101px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body>.mcp-hero{
+    display:grid!important;grid-template-columns:minmax(0,max-content) minmax(min(40%,880px),1fr)!important;column-gap:clamp(40px,4vw,96px)!important;align-items:center!important;
+  }
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{white-space:nowrap;font-size:clamp(64px,8.2cqw,220px)!important;grid-column:1!important;grid-row:1!important;align-self:center!important;margin:0!important;transform:none!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-hero-copy{
+    grid-column:2!important;grid-row:1!important;align-self:center!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;
+    column-count:2;column-gap:clamp(24px,2.4vw,48px);
+  }
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-hero>.mcp-hero-copy>p{
+    margin:0 0 .7em!important;break-inside:avoid;max-width:none!important;
+    font:400 clamp(14px,.85vw,16px)/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  }
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-hero>.mcp-hero-copy>p:first-child{font-weight:700!important}
+}
+@media(min-width:1101px) and (max-width:1599px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body>.mcp-hero{grid-template-columns:minmax(0,1fr)!important;row-gap:24px}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-hero-copy{grid-column:1!important;grid-row:2!important;column-count:3}
+}
+
+/* ---------- About topics: list on the left, copy on the right (desktop); dropdowns on phones ---------- */
+.mc-about-switch{display:none}
+@media(min-width:1101px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mc-about-details{display:block!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mc-about-details>details{display:none!important}
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mc-about-switch{
+    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,120px);align-items:start;
+  }
+  .mc-about-switch-list{display:grid;border-top:1px solid rgba(29,29,31,.2)}
+  .mc-about-switch-list>button{
+    display:flex;align-items:baseline;gap:16px;width:100%;min-height:58px;margin:0;padding:16px 4px;border:0;border-bottom:1px solid rgba(29,29,31,.2);
+    background:none;text-align:left;cursor:pointer;color:rgba(29,29,31,.45);
+    font:700 clamp(17px,1.25vw,22px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;
+    transition:color .25s ease;
+  }
+  .mc-about-switch-list>button>span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .mc-about-switch-num{flex:none;font:500 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;color:rgba(29,29,31,.45)}
+  .mc-about-switch-list>button[aria-selected="true"],.mc-about-switch-list>button:hover{color:#1d1d1f}
+  .mc-about-switch-list>button[aria-selected="true"] .mc-about-switch-num{color:#1d1d1f}
+  .mc-about-switch-list>button:focus-visible{outline:2px solid #1d1d1f;outline-offset:-2px;border-radius:4px}
+  .mc-about-switch-stage{display:grid;padding-top:18px}
+  .mc-about-switch-panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+  .mc-about-switch-panel.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+  .mc-about-switch-panel .mc-about-disclosure-copy{padding:0!important;max-width:68ch;font:400 clamp(15px,1vw,17px)/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#2a2a2d}
+  .mc-about-switch-panel .mc-about-disclosure-copy>p{margin:0 0 12px}
+  html body #mc-panel-about .mc-about-switch-panel .mcp-values{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 24px!important}
+  html body #mc-panel-about .mc-about-switch-panel .mcp-value{padding:12px 0!important;border-top:1px solid rgba(29,29,31,.12)}
+  html body #mc-panel-about .mc-about-switch-panel .mcp-value h4{margin:0 0 4px!important;font-size:16px!important}
+  html body #mc-panel-about .mc-about-switch-panel .mcp-value p{margin:0;font-size:14px;line-height:1.45}
+  #mc-panel-about .mc-about-switch-panel .mc-about-principles{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  #mc-panel-about .mc-about-switch-panel .mc-about-principles>article{padding-top:12px!important;border-top:1px solid rgba(29,29,31,.12)!important}
+  #mc-panel-about .mc-about-switch-panel .mc-about-principles p{font-size:14px;line-height:1.5}
+  #mc-panel-about .mc-about-switch-panel .mc-about-principles .mcp-outcomes{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.mc-about-switch-panel{transition:none!important;transform:none!important}}
+/* dropdowns (phones): no black focus box or filled-circle pop */
+#mc-panel-about .mc-about-disclosure>summary:focus{outline:0}
+#mc-panel-about .mc-about-disclosure>summary:focus-visible{outline:2px solid rgba(29,29,31,.5);outline-offset:2px}
+#mc-panel-about .mc-about-disclosure[open]>summary::after{background:transparent!important;color:#1d1d1f!important;border-color:rgba(29,29,31,.35)!important}
+
+@media(min-width:1101px) and (max-width:1599px){
+  html body dialog#mc-panel-about.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{white-space:normal}
+}
+html body #mc-panel-about .mc-about-switch-panel .mc-about-disclosure-copy:has(.mcp-values,.mc-about-principles){max-width:none}

@@ -1051,3 +1051,65 @@ ready(() => {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* About: the four topics become a list on the left; the chosen one's copy shows on the right (desktop).
+   Phones keep the dropdowns. */
+(() => {
+  const start = () => {
+    const box = document.querySelector('#mc-panel-about .mc-about-details');
+    if (!box || box.querySelector('.mc-about-switch')) return;
+    const items = [...box.querySelectorAll(':scope > details.mc-about-disclosure')];
+    if (!items.length) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'mc-about-switch';
+    const list = document.createElement('div');
+    list.className = 'mc-about-switch-list';
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', 'About Modern Climate');
+    const stage = document.createElement('div');
+    stage.className = 'mc-about-switch-stage';
+    const tabs = items.map((d, i) => {
+      const id = d.id || `mc-about-topic-${i}`;
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.id = `${id}-tab`;
+      tab.setAttribute('aria-controls', `${id}-panel`);
+      tab.innerHTML = `<span class="mc-about-switch-num">${String(i + 1).padStart(2, '0')}</span><span>${d.querySelector('summary').textContent.trim()}</span>`;
+      const panel = document.createElement('div');
+      panel.className = 'mc-about-switch-panel';
+      panel.id = `${id}-panel`;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      const copy = d.querySelector('.mc-about-disclosure-copy').cloneNode(true);
+      panel.append(copy);
+      list.append(tab); stage.append(panel);
+      return { tab, panel };
+    });
+    const select = (n, focus) => {
+      tabs.forEach(({ tab, panel }, i) => {
+        const on = i === n;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panel.classList.toggle('is-active', on);
+        panel.toggleAttribute('inert', !on);
+      });
+      if (focus) tabs[n].tab.focus();
+    };
+    tabs.forEach(({ tab }, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
+        e.preventDefault();
+        const cur = tabs.findIndex((t) => t.tab === tab);
+        const n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (cur + (k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        select(n, true);
+      });
+    });
+    wrap.append(list, stage);
+    box.append(wrap);
+    select(0);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
