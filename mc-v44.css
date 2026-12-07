@@ -1766,3 +1766,89 @@ html body .site-footer .footer-contact a.mc-footer-reach:is(:hover,:focus-visibl
   html body #belief .belief-cta-row>a[data-mc-contact-open],
   html body .site-footer .footer-contact a.mc-footer-reach{transition:none!important}
 }
+
+/* ---------- Dec 7: mobile hero, footer button, About dropdowns ---------- */
+/* Hero on phones: "Built to change." stacked over "Made to last.", sized by mc-v44.js */
+#top .mc-hero-lockup h1.is-stacked{white-space:pre-line!important;line-height:.95!important}
+@media(max-width:800px){
+  #top .mc-hero-lockup h1.is-stacked + .mc-hero-wordmark{margin-top:-.25em}
+}
+
+/* Footer "Reach out." back to a rounded outline that fills on hover */
+html body .site-footer .footer-contact a.mc-footer-reach{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:44px!important;padding:0 22px!important;
+  border:1px solid rgba(255,255,255,.8)!important;border-radius:999px!important;
+  background:transparent none!important;background-size:auto!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease!important;
+}
+html body .site-footer .footer-contact a.mc-footer-reach:is(:hover,:focus-visible){
+  background:#fff none!important;border-color:#fff!important;
+  color:#0b0b0a!important;-webkit-text-fill-color:#0b0b0a!important;
+}
+@media(prefers-reduced-motion:reduce){html body .site-footer .footer-contact a.mc-footer-reach{transition:none!important}}
+
+/* About: team on the left, the rest folded into dropdowns on the right */
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mcp-body{display:block!important}
+#mc-panel-about .mc-about-row{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,72px);
+  align-items:start;border-top:1px solid var(--gridline,rgba(0,0,0,.12));
+}
+html body dialog#mc-panel-about[data-mcp] .mc-about-row>.mc-about-team{border-top:0!important;margin:0!important}
+#mc-panel-about .mc-about-details{
+  align-self:start;margin:0;padding:clamp(16px,2vw,28px) var(--in,16px);
+  border-top:0;
+}
+#mc-panel-about .mc-about-disclosure{border-bottom:1px solid rgba(29,29,31,.22)}
+#mc-panel-about .mc-about-disclosure:first-child{border-top:1px solid rgba(29,29,31,.22)}
+#mc-panel-about .mc-about-disclosure>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;
+  min-height:56px;padding:14px 4px;color:#1d1d1f;
+  font:700 clamp(17px,1.35vw,22px)/1.2 Helvetica,Arial,sans-serif;letter-spacing:-.01em;
+  transition:color .2s ease;
+}
+#mc-panel-about .mc-about-disclosure>summary::-webkit-details-marker{display:none}
+#mc-panel-about .mc-about-disclosure>summary::after{
+  content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(29,29,31,.35);
+  border-radius:999px;font:400 18px/1 Helvetica,Arial,sans-serif;transition:transform .25s ease,background-color .2s ease,color .2s ease;
+}
+#mc-panel-about .mc-about-disclosure[open]>summary::after{transform:rotate(45deg);background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+@media(hover:hover){#mc-panel-about .mc-about-disclosure>summary:hover::after{background:#1d1d1f;color:#fff;border-color:#1d1d1f}}
+#mc-panel-about .mc-about-disclosure>summary:focus-visible{outline:2px solid #1d1d1f;outline-offset:2px;border-radius:4px}
+#mc-panel-about .mc-about-disclosure-copy{padding:0 4px 22px;max-width:62ch;color:#2a2a2d;font:400 15px/1.55 Helvetica,Arial,sans-serif}
+#mc-panel-about .mc-about-disclosure-copy>p{margin:0 0 12px}
+#mc-panel-about .mc-about-disclosure-copy>p:last-child{margin-bottom:0}
+#mc-panel-about .mc-about-disclosure-copy .mcp-link{margin-top:6px}
+#mc-panel-about .mc-about-disclosure[open] .mc-about-disclosure-copy{animation:mcAboutOpen .28s ease both}
+@keyframes mcAboutOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html body #mc-panel-about .mc-about-disclosure .mcp-values{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 18px!important;margin:0!important;
+}
+html body #mc-panel-about .mc-about-disclosure .mcp-value{min-height:0!important;padding:10px 0!important;border-top:1px solid rgba(29,29,31,.12)}
+html body #mc-panel-about .mc-about-disclosure .mcp-value h4{margin:0 0 4px!important;font-size:15px!important}
+html body #mc-panel-about .mc-about-disclosure .mcp-value p{margin:0;font-size:13.5px;line-height:1.4}
+#mc-panel-about .mc-about-principles{display:grid;gap:18px}
+#mc-panel-about .mc-about-principles>article{padding-top:14px;border-top:1px solid rgba(29,29,31,.12)}
+#mc-panel-about .mc-about-principles>article:first-child{padding-top:0;border-top:0}
+html body #mc-panel-about .mc-about-principles .mcp-card-title{margin:0 0 6px!important;font-size:16px!important;line-height:1.25!important}
+#mc-panel-about .mc-about-principles p{margin:0}
+#mc-panel-about .mc-about-principles .mcp-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:12px 0 0;padding:0;list-style:none}
+#mc-panel-about .mc-about-principles .mcp-outcomes b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media(min-width:1100px){
+  #mc-panel-about .mc-about-row{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  #mc-panel-about .mc-about-row .mc-about-team .mc-portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #mc-panel-about .mc-about-details{padding-top:clamp(28px,3vw,48px)}
+}
+@media(min-width:1900px){
+  #mc-panel-about .mc-about-row .mc-about-team .mc-portrait-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  #mc-panel-about .mc-about-row{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+}
+@media(max-width:800px){
+  #mc-panel-about .mc-about-row{border-top:0;gap:0}
+  html body #mc-panel-about .mc-about-disclosure .mcp-values,
+  #mc-panel-about .mc-about-principles .mcp-outcomes{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #mc-panel-about .mc-about-disclosure>summary::after,#mc-panel-about .mc-about-disclosure[open] .mc-about-disclosure-copy{transition:none;animation:none}
+}

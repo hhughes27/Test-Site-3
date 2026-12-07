@@ -246,13 +246,16 @@ void main(){
         joinP = ease(anim.p);
         const R = +ca.getAttribute('r'), mid = (ax + bx) / 2;
         const mobile = innerWidth <= 800;
-        const half = mobile ? W * (.23 - .15 * joinP) : R * (0.95 + (0.297 - 0.95) * joinP);
+        const half = mobile ? W * (.27 - .19 * joinP) : R * (0.95 + (0.297 - 0.95) * joinP);
         const center = mobile ? W / 2 : mid;
         ax = center - half; bx = center + half; by = ay;
       }
       if (ar > 0) {
         const dist = Math.hypot(bx - ax, by - ay);
-        const k = Math.min(1, Math.max(0, (ar + br - dist) / (ar * 0.9)));
+        let k = Math.min(1, Math.max(0, (ar + br - dist) / (ar * 0.9)));
+        // Phones: the banks start too close together for the overlap test, so the sun and the button
+        // showed before you scrolled. Tie the light to the scroll progress instead.
+        if (!isDark && innerWidth <= 800) k = Math.min(k, Math.max(0, (joinP - .45) / .5));
         gl.uniform2f(uRes, W, H); gl.uniform1f(uDpr, dpr);
         gl.uniform1f(uT, reduce ? 0 : now / 1000);
         gl.uniform1f(uK, k * k * (3 - 2 * k));

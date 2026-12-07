@@ -26,12 +26,35 @@
     const KEY = 'mc-hero-line', ORIGINAL = h.textContent.trim();
     const read = () => { try { return localStorage.getItem(KEY) || ''; } catch (_) { return ''; } };
     const write = (v) => { try { v && v !== ORIGINAL ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (_) {} };
+    // Phones: each sentence gets its own line ("Built to change." over "Made to last."), sized so the
+    // longest line fills the width. Desktop keeps the single line.
+    const phone = matchMedia('(max-width: 800px)');
+    const stack = () => {
+      const flat = h.textContent.replace(/\s+/g, ' ').trim();
+      const want = phone.matches && document.activeElement !== h ? flat.replace(/([.!?])\s+(?=\S)/g, '$1\n') : flat;
+      if (h.textContent !== want) h.textContent = want;
+      h.classList.toggle('is-stacked', want.includes('\n'));
+    };
     const fit = () => {
+      stack();
       h.style.fontSize = '';
       const room = h.parentElement.clientWidth - 32;
+      if (h.classList.contains('is-stacked')) {
+        // measure the widest line at a known size, then scale to fill the room
+        h.style.fontSize = '100px';
+        const probe = document.createElement('span');
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit;text-transform:inherit';
+        h.append(probe);
+        let widest = 0;
+        for (const line of h.firstChild.textContent.split('\n')) { probe.textContent = line; widest = Math.max(widest, probe.getBoundingClientRect().width); }
+        probe.remove();
+        if (widest > 0 && room > 0) h.style.fontSize = Math.min(100 * room / widest, 96).toFixed(1) + 'px';
+        return;
+      }
       const w = h.scrollWidth;
       if (w > room && room > 0) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / w).toFixed(1) + 'px';
     };
+    phone.addEventListener?.('change', fit);
     const fromUrl = new URLSearchParams(location.search).get('line');
     const start = (fromUrl || read() || ORIGINAL).trim();
     if (fromUrl) write(fromUrl.trim());
@@ -41,7 +64,7 @@
     h.spellcheck = false;
     h.setAttribute('autocorrect', 'off'); h.setAttribute('autocapitalize', 'off'); h.setAttribute('translate', 'no');
     let before = start;
-    h.addEventListener('focus', () => { before = h.textContent; });
+    h.addEventListener('focus', () => { stack(); before = h.textContent; });
     h.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); h.blur(); }
       if (e.key === 'Escape') { h.textContent = before; fit(); h.blur(); }
@@ -669,8 +692,7 @@
     const panelSections = {
       about: [
         ['Overview', '.mcp-hero'], ['People', '.mc-about-team'],
-        ['Values', '.mc-about-editorial'],
-        ['Approach', ':scope > .mc-about-split, .mc-about-operate, .mcp-cta'],
+        ['Approach', '.mc-about-details, .mcp-cta'],
       ],
       'how-we-work': [
         ['Overview', '.mcp-hero'], ['Momentum', '.mcp-hero + .mcp-block'],
