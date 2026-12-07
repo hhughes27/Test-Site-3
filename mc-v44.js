@@ -567,7 +567,7 @@
       controls.append(button);
       return button;
     });
-    let position = 0, animation = 0, active = -1, total = 0;
+    let position = 0, animation = 0, active = -1, total = 0, dragging = false;
     function draw(value) {
       if (!total) total = guide.getTotalLength();
       position = value;
@@ -594,10 +594,32 @@
       animation = requestAnimationFrame(tick);
     }
     wrap.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
+      if (event.pointerType !== 'mouse' || dragging) return;
       const rect = wrap.getBoundingClientRect();
       const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
       select(x < 1 / 3 ? 0 : x < 2 / 3 ? 1 : 2, x);
+    });
+    // Scrub along the curve: scroll wheel / trackpad over the chart, drag (mouse or touch), or arrow keys.
+    const stageAt = (x) => (x < 1 / 3 ? 0 : x < 2 / 3 ? 1 : 2);
+    const scrubTo = (x) => { x = Math.max(0, Math.min(1, x)); cancelAnimationFrame(animation); select(stageAt(x), x); cancelAnimationFrame(animation); draw(x); };
+    wrap.addEventListener('wheel', (event) => {
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      const next = position + delta / 900;
+      if ((next <= 0 && position <= 0) || (next >= 1 && position >= 1)) return; // let the page scroll at the ends
+      event.preventDefault();
+      scrubTo(next);
+    }, { passive: false });
+    const fromEvent = (event) => { const rect = wrap.getBoundingClientRect(); return (event.clientX - rect.left) / rect.width; };
+    wrap.addEventListener('pointerdown', (event) => { dragging = true; wrap.setPointerCapture?.(event.pointerId); scrubTo(fromEvent(event)); });
+    wrap.addEventListener('pointermove', (event) => { if (dragging) scrubTo(fromEvent(event)); });
+    const stop = () => { dragging = false; };
+    wrap.addEventListener('pointerup', stop); wrap.addEventListener('pointercancel', stop);
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'slider');
+    wrap.setAttribute('aria-label', 'Brand momentum curve');
+    wrap.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowUp') { event.preventDefault(); scrubTo(position + .05); }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') { event.preventDefault(); scrubTo(position - .05); }
     });
     dot.style.left = (45 / W * 100) + '%';
     dot.style.top = (606 / H * 100) + '%';
@@ -607,7 +629,10 @@
     observer.observe(wrap);
     const chart = document.createElement('div');
     chart.className = 'mc-interactive-curve';
-    chart.append(wrap, controls, detail);
+    const hint = document.createElement('span');
+    hint.className = 'mc-curve-hint';
+    hint.textContent = 'Scroll or drag along the curve';
+    chart.append(wrap, controls, detail, hint);
     return chart;
   };
 
@@ -742,7 +767,7 @@
     const shared = document.getElementById('mc-panel-cap-demand');
     const shell = shared?.querySelector('.mc-content-shell');
     const disciplines = [
-      ['cap-demand', 'Media & Demand'], ['cap-brand', 'Brand'], ['cap-tech', 'UX & Technology'],
+      ['cap-demand', 'Media & Demand'], ['cap-brand', 'Brand'], ['cap-tech', 'Technology'],
     ].map(([key, label]) => ({ key, label, body: document.querySelector(`#mc-panel-${key} .mcp-body`) }));
     if (shell && disciplines.every(({ body }) => body)) {
       const nav = document.createElement('nav');
@@ -750,21 +775,42 @@
       nav.setAttribute('aria-label', 'Explore capabilities');
       shell.querySelector('.mc-content-panel-head').prepend(nav);
       for (const discipline of disciplines) {
-        const approach = discipline.body.querySelector('.mcp-hero + .mcp-block');
-        if (approach) {
-          const results = document.createElement('section');
-          results.className = 'mc-discipline-proof';
+        // Clean reading order: hero -> results -> how we work -> CTA.
+        // The long approach essay is folded away (kept in the HTML for SEO / later use).
+        const body = discipline.body;
+        const hero = body.querySelector('.mcp-hero');
+        const approach = body.querySelector('.mcp-hero + .mcp-block');
+        if (approach) approach.classList.add('mc-discipline-approach');
+        const clients = body.querySelector('.mc-media-clients');
+        const results = document.createElement('section');
+        results.className = 'mc-discipline-proof';
+        if (clients) {
+          // Media: the client results are the proof. Logos sit on their own, no boxes.
+          results.classList.add('has-logos');
+          results.innerHTML = '<h3 class="mc-dd-label">Results from the work</h3><ul>' + [...clients.querySelectorAll('li > a')].map((a) => {
+            const logo = a.querySelector('.mc-media-client-mark img')?.getAttribute('src') || '';
+            const name = (a.querySelector('.mc-media-client-name')?.textContent || '').replace('↗', '').trim();
+            const value = a.querySelector('strong')?.textContent || '';
+            const outcome = a.querySelector(':scope > span:last-child')?.textContent || '';
+            return `<li><a href="${a.getAttribute('href')}"><img class="mc-dd-logo" src="${logo}" alt="${name}" loading="lazy"><strong>${value}</strong><span>${outcome}<small>${name} ↗</small></span></a></li>`;
+          }).join('') + '</ul>';
+          clients.remove();
+        } else {
           const key = discipline.key.replace('cap-', '').replace('demand', 'media');
-          const proof = PROOF[key].slice(0, 2);
-          results.innerHTML = '<h3>Results from the work</h3><ul>' + proof.map(([value, outcome, project]) =>
+          results.innerHTML = '<h3 class="mc-dd-label">Results from the work</h3><ul>' + PROOF[key].slice(0, 3).map(([value, outcome, project]) =>
             `<li><strong>${value}</strong><span>${outcome}<small>${project}</small></span></li>`).join('') + '</ul>';
-          const overview = document.createElement('div');
-          overview.className = 'mc-discipline-overview';
-          approach.before(overview);
-          overview.append(results);
-          const clients = discipline.body.querySelector('.mc-media-clients');
-          if (clients) overview.append(clients);
-          overview.append(approach);
+        }
+        hero?.after(results);
+        const phases = body.querySelector('.mcp-phases-wrap');
+        if (phases) {
+          phases.querySelector('.mcp-block-head h3')?.classList.add('mc-dd-label');
+          phases.querySelectorAll('.mcp-phase').forEach((phase, i) => {
+            const n = document.createElement('span');
+            n.className = 'mc-dd-num';
+            n.textContent = String(i + 1).padStart(2, '0');
+            phase.prepend(n);
+          });
+          results.after(phases);
         }
         const button = document.createElement('button');
         button.type = 'button';
@@ -775,9 +821,8 @@
         nav.append(button);
         shell.append(discipline.body);
         discipline.sectionNav = addMobileSections(shared, discipline.body, discipline.key, [
-          ['Overview', '.mcp-hero'], ['Results', '.mc-discipline-proof, .mc-media-clients'],
-          ['Approach', '.mc-discipline-overview > .mcp-block'],
-          ['Services', '.mcp-phases-wrap, .mcp-cta'],
+          ['Overview', '.mcp-hero'], ['Results', '.mc-discipline-proof'],
+          ['How we work', '.mcp-phases-wrap, .mcp-cta'],
         ]);
       }
       shared.selectCapability = (key) => {
@@ -977,4 +1022,32 @@ ready(() => {
   new MutationObserver(fix).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   setTimeout(fix, 300); fix();
 });
+})();
+
+/* Homepage capability dropdowns: reserve the open height up front so opening one never moves the page. */
+(() => {
+  const reserve = () => {
+    document.querySelectorAll('.mc-cap-preview-list').forEach((list) => {
+      if (!list.offsetParent) return;
+      const items = [...list.querySelectorAll('details')];
+      const was = items.map((d) => d.open);
+      list.style.minHeight = '';
+      let max = list.getBoundingClientRect().height;
+      list.classList.add('is-measuring');
+      items.forEach((d, i) => {
+        items.forEach((o, j) => { o.open = i === j; });
+        max = Math.max(max, list.getBoundingClientRect().height);
+      });
+      items.forEach((d, i) => { d.open = was[i]; });
+      list.classList.remove('is-measuring');
+      list.style.minHeight = Math.ceil(max) + 'px';
+    });
+  };
+  const start = () => {
+    reserve();
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(reserve, 150); }, { passive: true });
+    document.querySelectorAll('#capabilities .discipline-tab').forEach((b) => b.addEventListener('click', () => setTimeout(reserve, 60)));
+    (document.fonts?.ready || Promise.resolve()).then(reserve);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -221,11 +221,11 @@ html:has(.cx-sheet[open]){overflow:hidden}
 
 /* ---------- dark mode (button under the globe, shared with every page) ---------- */
 body.cx{transition:background-color .5s,color .5s}
-html.mc-dark{--ink:#e2e6e3;--paper-light:#000;--tile:#1a1a1a;--tile-2:#222;--fg:#e2e6e3;--fg-dim:hsla(135,7%,89%,.5);--line:hsla(135,7%,89%,.14)}
+html.mc-dark{--ink:#e2e6e3;--paper-light:#000;--tile:#1a1a1a;--tile-2:#222;--fg:#e2e6e3;--fg-dim:hsla(135,7%,89%,.7);--line:hsla(135,7%,89%,.14)}
 html.mc-dark .cx-bar,html.mc-dark .cx-chips{background:rgba(0,0,0,.82)}
 html.mc-dark .cx-ph{background:var(--tile) repeating-linear-gradient(135deg,transparent 0 13px,rgba(255,255,255,.04) 13px 14px)}
 html.mc-dark .cx-ph>span{background:rgba(0,0,0,.78)}
-html.mc-dark .cx-text p,html.mc-dark .cx-text li,html.mc-dark .cx-story p,html.mc-dark .cx-story li{color:hsla(135,7%,89%,.82)}
+html.mc-dark .cx-text p,html.mc-dark .cx-text li,html.mc-dark .cx-story p,html.mc-dark .cx-story li{color:hsla(135,7%,89%,.94)}
 html.mc-dark .cx-wire{background:#1a1a1a}
 html.mc-dark .cx-menu nav{background:rgba(40,40,40,.92)}
 html.mc-dark .cx-sheet::backdrop{background:rgba(0,0,0,.6)}
@@ -275,3 +275,14 @@ html.mc-dark .cx-menu nav{background:rgba(0,0,0,.82);border-color:var(--ink)}
 /* Let's connect: sized to its text, centred in the left panel */
 .cx-side-foot{display:flex;justify-content:center}
 .cx-side-foot .cx-btn{width:auto}
+
+/* ---------- stat hero: the campus photo with the results laid over it ---------- */
+.cx-stat-hero{display:block;isolation:isolate}
+.cx-stat-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cx-stat-hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 30%,rgba(0,0,0,.72) 100%)}
+.cx-stat-hero-stats{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,56px);padding:clamp(20px,3.4vw,56px);color:#fff}
+.cx-stat-hero-stats strong{display:block;font:700 clamp(64px,9vw,168px)/.86 var(--text,"Helvetica Neue",Helvetica,Arial,sans-serif);letter-spacing:-.055em}
+.cx-stat-hero-stats span{display:block;max-width:24ch;margin-top:clamp(8px,1vw,14px);font:400 clamp(14px,1.15vw,18px)/1.35 var(--text,"Helvetica Neue",Helvetica,Arial,sans-serif);color:rgba(255,255,255,.92);text-wrap:pretty}
+.cx-stat-hero-stats .is-pending{opacity:.55}
+.cx-stat-hero-stats .is-pending span::before{content:"Placeholder · ";letter-spacing:.08em;text-transform:uppercase;font-size:.78em}
+@media (max-width:700px){.cx-stat-hero{aspect-ratio:4/5!important}.cx-stat-hero-stats{grid-template-columns:1fr;gap:18px}}

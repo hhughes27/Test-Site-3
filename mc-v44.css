@@ -1852,3 +1852,325 @@ html body #mc-panel-about .mc-about-principles .mcp-card-title{margin:0 0 6px!im
 @media(prefers-reduced-motion:reduce){
   #mc-panel-about .mc-about-disclosure>summary::after,#mc-panel-about .mc-about-disclosure[open] .mc-about-disclosure-copy{transition:none;animation:none}
 }
+
+/* ---------- Dec 7b: subheads in Helvetica Bold across every popup ---------- */
+html body dialog.mc-content-panel[data-mcp]:is(.mc-pop,[open],#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand,#mc-panel-careers,#mc-panel-capabilities) .mcp-body
+  :is(.mcp-h3,.mcp-tab-title,.mcp-cta-title,.mcp-end-title,.mc-discipline-proof h3,.mcp-phase h4,.mcp-card-title,.mcp-value h4,.mcp-mode h4){
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  font-weight:700!important;
+  text-transform:none!important;
+  letter-spacing:-.015em!important;
+  line-height:1.12!important;
+}
+html body dialog.mc-content-panel[data-mcp]:is(.mc-pop,[open],#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand,#mc-panel-careers) .mcp-body :is(.mcp-h3,.mcp-cta-title,.mcp-end-title){
+  font-size:clamp(24px,2vw,34px)!important;
+}
+html body dialog.mc-content-panel[data-mcp]:is(.mc-pop,[open],#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand,#mc-panel-careers) .mcp-body :is(.mcp-phase h4,.mcp-card-title){
+  font-size:clamp(19px,1.45vw,24px)!important;
+}
+
+/* ---------- Dec 7b: capability deep dives (Media & Demand / Brand / Technology) ---------- */
+/* One clear read: headline + lead -> results -> how we work (01 02 03) -> CTA */
+#mc-panel-cap-demand{--dd-ink:#1d1d1f;--dd-mute:rgba(29,29,31,.58);--dd-line:rgba(29,29,31,.16);--dd-gap:clamp(40px,4.5vw,88px)}
+
+/* nav: mirrors the homepage discipline switch, dark on the light panel */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav{
+  display:inline-flex!important;align-items:center;gap:2px;width:auto!important;flex:0 0 auto!important;
+  height:42px;padding:0 4px!important;border:1px solid rgba(29,29,31,.4)!important;border-radius:999px;background:transparent;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button{
+  min-height:34px!important;height:34px;padding:0 16px!important;border:0!important;border-radius:999px;outline:0;
+  background:transparent!important;color:var(--dd-ink)!important;box-shadow:none!important;
+  font:500 11.5px/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;
+  transition:background-color .22s ease,color .22s ease;
+}
+@media(hover:hover){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button:not([aria-pressed="true"]):hover{background:rgba(29,29,31,.08)!important}}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button[aria-pressed="true"]{background:var(--dd-ink)!important;color:#fff!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button:focus-visible{outline:2px solid var(--dd-ink);outline-offset:2px}
+
+/* body: a single vertical flow, no side-by-side columns fighting each other */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body:not([hidden]){
+  display:block!important;color:var(--dd-ink);padding-bottom:clamp(28px,3vw,56px)!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body>*{grid-area:auto!important;margin-inline:0!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body :is(.mc-discipline-approach,.mc-discipline-overview,.mc-media-clients){display:none!important}
+
+/* hero */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero{
+  display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,4vw,96px);align-items:end;
+  padding:clamp(16px,2vw,32px) 0 0!important;border:0!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero>.mcp-title{
+  margin:0!important;font-size:clamp(52px,6vw,118px)!important;line-height:.88!important;text-wrap:balance;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero-copy{margin:0!important;padding:0!important;max-width:44ch}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero-copy>p:not(:first-child){display:none!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero-copy>p:first-child{
+  margin:0!important;font:400 clamp(17px,1.3vw,21px)/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:var(--dd-ink)!important;
+}
+
+/* section labels */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mc-dd-label{
+  margin:0 0 clamp(20px,2vw,32px)!important;font:700 15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;
+  letter-spacing:0!important;text-transform:none!important;color:var(--dd-ink)!important;
+}
+
+/* results */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mc-discipline-proof{
+  display:block!important;margin:var(--dd-gap) 0 0!important;padding:22px 0 0!important;border:0!important;border-top:1px solid var(--dd-line)!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof ul{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(20px,3vw,56px)!important;
+  margin:0!important;padding:0!important;list-style:none;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof.has-logos ul{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof li{display:block!important;margin:0;padding:0;border:0}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof li>a{display:block;color:inherit;text-decoration:none}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof .mc-dd-logo{
+  display:block;height:30px;width:auto;max-width:150px;object-fit:contain;object-position:left center;margin:0 0 18px;
+  filter:grayscale(1) brightness(.25);opacity:.9;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof strong{
+  display:block;font:700 clamp(52px,5.2vw,96px)/.95 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.055em!important;color:var(--dd-ink);
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof li span{
+  display:block;margin-top:12px;max-width:26ch;font:400 15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--dd-ink);
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof small{
+  display:block;margin-top:4px;white-space:normal;font:400 13px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--dd-mute);
+}
+@media(hover:hover){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof li>a:hover small{color:var(--dd-ink);text-decoration:underline;text-underline-offset:3px}}
+
+/* how we work: 01 02 03 */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phases-wrap{
+  display:block!important;margin:var(--dd-gap) 0 0!important;padding:22px 0 0!important;
+  border:0!important;border-top:1px solid var(--dd-line)!important;background:transparent!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phases-wrap>.mcp-block-head{display:block!important;padding:0!important;margin:0!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phases{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(20px,3vw,56px)!important;margin:0!important;padding:0!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phase{
+  min-height:0!important;margin:0!important;padding:0!important;border:0!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mc-dd-num{
+  display:block;margin:0 0 14px;font:500 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.04em;color:var(--dd-mute);
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phase h4{
+  margin:0 0 10px!important;font-size:clamp(20px,1.6vw,26px)!important;max-width:18ch!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phase p{
+  margin:0!important;max-width:40ch;font:400 16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:#3a3a3e;
+}
+
+/* CTA */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,36ch) auto;align-items:center;column-gap:clamp(24px,3vw,56px);
+  margin:var(--dd-gap) 0 0!important;padding:26px 0 0!important;border:0!important;border-top:1px solid var(--dd-line)!important;background:transparent!important;
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta>*{grid-column:auto!important;grid-row:auto!important;margin:0!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta>p{font:400 15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:#3a3a3e;max-width:36ch}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta>.mcp-btn{justify-self:end;white-space:nowrap}
+
+@media(max-width:1100px){
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof.has-logos ul{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta>p{grid-column:1!important;grid-row:2!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta>.mcp-btn{grid-column:2!important;grid-row:1/3!important}
+}
+@media(max-width:800px){
+  #mc-panel-cap-demand{--dd-gap:36px}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav{display:grid!important;grid-template-columns:repeat(3,auto);width:100%!important;height:auto;padding:3px!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button{height:auto;min-height:40px!important;padding:0 8px!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero>.mcp-title{font-size:clamp(44px,13vw,64px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof ul{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof.has-logos ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 18px!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof strong{font-size:clamp(44px,12vw,60px)!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof .mc-dd-logo{height:24px;max-width:120px;margin-bottom:12px}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phases{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta{display:flex!important;flex-direction:column;align-items:flex-start;gap:14px}
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta>.mcp-btn{justify-self:auto}
+}
+
+/* ---------- Dec 7c: panels fill the window, CTA anchored at the bottom ---------- */
+@media(min-width:1101px){
+  html body dialog.mc-content-panel[data-mcp]:is(#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand) .mc-content-shell{display:flex!important;flex-direction:column!important}
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-content-shell>.mcp-body,
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-content-shell>.mc-discipline-body:not([hidden]){flex:1 0 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-content-shell>.mcp-body>*,
+  html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-content-shell>.mc-discipline-body>*{align-self:stretch!important;width:auto!important;max-width:none!important;flex:none}
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-content-shell>.mcp-body>.mc-pop-grid{display:none!important}
+  html body dialog.mc-content-panel[data-mcp]:is(#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand) .mcp-body>.mcp-cta{margin-top:auto!important}
+}
+
+/* deep dives: nav label on the dark pill, tighter rhythm so it fits */
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button[aria-pressed="true"]{-webkit-text-fill-color:#fff!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-nav button:not([aria-pressed="true"]){-webkit-text-fill-color:var(--dd-ink)!important}
+#mc-panel-cap-demand{--dd-gap:clamp(36px,5vh,72px)}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-hero>.mcp-title{font-size:clamp(52px,5.2vw,112px)!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-cta{margin-bottom:0!important;padding-top:28px!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body>.mcp-cta{margin-top:max(var(--dd-gap),auto)}
+
+/* ---------- About: team, then the dropdowns full width (2 x 2), CTA grounded at the bottom ---------- */
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mcp-body{gap:0}
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-row{
+  display:block!important;border-top:1px solid rgba(29,29,31,.16);margin-top:clamp(32px,4vh,64px)!important;padding-top:clamp(24px,3vh,40px);
+}
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-row>.mc-about-team{padding:0!important}
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-details{
+  margin-top:clamp(40px,5.5vh,88px)!important;padding:0 var(--in,16px)!important;
+}
+@media(min-width:1101px){
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-details{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,96px);align-items:start;
+  }
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-disclosure:nth-child(2){border-top:1px solid rgba(29,29,31,.22)}
+  html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-disclosure-copy{max-width:72ch}
+}
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mcp-body>.mcp-cta{
+  margin-top:clamp(48px,7vh,120px);padding-top:clamp(24px,3vh,40px)!important;border-top:1px solid rgba(29,29,31,.16)!important;
+}
+
+/* ---------- How we work: title one line, numbers up top on the right, curve on the left ---------- */
+@media(min-width:1101px){
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body{
+    display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+    grid-template-rows:auto 1fr auto;column-gap:clamp(40px,5vw,110px);row-gap:clamp(32px,5vh,72px);
+    flex:1 0 auto!important;width:100%;box-sizing:border-box;
+  }
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mc-pop-grid{display:none!important}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mcp-hero{grid-column:1;grid-row:1;display:block!important;padding:clamp(8px,1.5vh,24px) 0 0!important;border:0!important;margin:0!important}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mc-hww-momentum{grid-column:1;grid-row:2;align-self:end}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mc-hww-growth{grid-column:2;grid-row:1/3;align-self:start}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mcp-cta{grid-column:1/-1;grid-row:3;margin-top:0!important}
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-hero>.mcp-title{
+  margin:0!important;white-space:nowrap;font-size:clamp(56px,5.6vw,124px)!important;line-height:.9!important;
+}
+@media(max-width:1100px){html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-hero>.mcp-title{white-space:normal;font-size:clamp(44px,10vw,88px)!important}}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-hero>.mcp-hero-copy{margin:clamp(18px,2.4vh,32px) 0 0!important;padding:0!important;max-width:52ch}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-hero>.mcp-hero-copy>p{margin:0!important;font:400 clamp(17px,1.2vw,21px)/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif!important}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] :is(.mc-hww-momentum,.mc-hww-growth){
+  margin:0!important;padding:0!important;border:0!important;background:transparent!important;display:block!important;
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] :is(.mc-hww-momentum,.mc-hww-growth)>:is(.mcp-block-head,.mcp-block-body){padding:0!important;margin:0!important;display:block!important;grid-column:auto!important}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] :is(.mc-hww-momentum,.mc-hww-growth) .mcp-block-body>p{
+  margin:10px 0 0!important;max-width:60ch;font:400 15.5px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:#3a3a3e;
+}
+/* curve */
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-interactive-curve{margin-top:clamp(16px,2.4vh,28px)}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-interactive-curve .mc-curve{
+  height:clamp(150px,20vh,240px)!important;margin:0 0 14px!important;cursor:ew-resize;touch-action:pan-y;outline:0;color:#1d1d1f;
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-interactive-curve .mc-curve:focus-visible{outline:2px solid #1d1d1f;outline-offset:6px}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-curve-controls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;border-top:1px solid rgba(29,29,31,.16)}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-curve-controls button{
+  justify-self:start;min-height:40px;padding:10px 0 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+  font:700 15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:rgba(29,29,31,.45)!important;-webkit-text-fill-color:currentColor;cursor:pointer;
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-curve-controls button[aria-pressed="true"]{color:#1d1d1f!important;box-shadow:inset 0 3px 0 var(--stage-color,#e7f000)!important}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-curve-detail{margin:6px 0 0!important;font:400 15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#3a3a3e}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-curve-hint{display:block;margin-top:6px;font:500 11px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(29,29,31,.45)}
+/* growth: a compact 2 x 2 card of numbers */
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth{
+  padding:clamp(22px,2.4vw,40px)!important;border-radius:16px!important;background:rgba(29,29,31,.045)!important;
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth .mcp-stats{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(22px,3vh,40px) clamp(18px,2vw,36px)!important;margin:clamp(22px,3vh,36px) 0 0!important;padding:0!important;
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth .mcp-stat{min-height:0!important;margin:0!important;padding:14px 0 0!important;border:0!important;border-top:1px solid rgba(29,29,31,.16)!important;background:none!important}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth .mcp-stat strong{
+  display:block;font:700 clamp(44px,3.6vw,76px)/.95 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.05em!important;color:#1d1d1f;
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth .mcp-stat p{margin:10px 0 0!important;font:400 14.5px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:#1d1d1f}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth .mcp-stat span{display:block;margin-top:4px;font:400 12.5px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:rgba(29,29,31,.55)}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mcp-cta{
+  padding-top:clamp(22px,3vh,36px)!important;border-top:1px solid rgba(29,29,31,.16)!important;
+}
+@media(max-width:1100px){
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>:is(.mc-hww-momentum,.mc-hww-growth,.mcp-cta){margin-top:40px!important}
+}
+
+/* ---------- Mobile clouds: words bigger and above the cloud tops ---------- */
+@media(max-width:800px){
+  html body #clarity .mc-cloud-bank:is(.is-a,.is-b) .mc-bank-label{top:14%!important}
+  html body #clarity .mc-bank-label .w{font-size:clamp(22px,6.4vw,30px)!important;line-height:1.02!important;text-shadow:0 2px 18px rgba(8,30,90,.45)!important}
+  html body #clarity .mc-bank-label .veil{display:none!important}
+}
+/* Dec 7c fixes: guaranteed space above the grounded CTAs; How we work title gets its own full-width row */
+html body dialog#mc-panel-about.mc-content-panel[data-mcp] .mc-about-details{margin-bottom:clamp(56px,8vh,128px)!important}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-body .mcp-phases-wrap{margin-bottom:var(--dd-gap)!important}
+@media(min-width:1101px){
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mcp-hero{grid-column:1/-1!important;grid-row:1!important}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mc-hww-momentum{grid-row:2!important;align-self:start}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mc-hww-growth{grid-row:2!important;align-self:start}
+}
+html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] :is(.mc-hww-momentum,.mc-hww-growth) .mcp-block-body>p{padding:0!important;text-indent:0!important}
+@media(min-width:1101px){
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-body>.mcp-hero{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,5vw,110px);align-items:end}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mcp-hero>.mcp-hero-copy{margin:0!important;justify-self:end;max-width:46ch}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-interactive-curve .mc-curve{height:clamp(140px,17vh,220px)!important}
+  html body dialog#mc-panel-how-we-work.mc-content-panel[data-mcp] .mc-hww-growth .mcp-stat strong{font-size:clamp(40px,3vw,64px)!important}
+}
+html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-discipline-proof .mc-dd-logo{height:38px;max-width:170px}
+
+/* ---------- Dec 7d: mobile work cards stay 16:9 (they were being squashed to a sliver) ---------- */
+@media(max-width:800px){
+  html body #work-browser .work-grid-view:not([hidden]){grid-auto-rows:max-content!important;align-content:start!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+  html body #work-browser .work-grid-view:not([hidden])>.work-grid-card:nth-child(n){flex:none!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
+  html body #work-browser .work-grid-card>span b{line-height:1.05}
+}
+
+/* ---------- "View the work": same outline-then-fill button as everywhere else ---------- */
+html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button{
+  background:transparent!important;color:#f4f3ef!important;-webkit-text-fill-color:#f4f3ef!important;
+  border:1px solid rgba(244,243,239,.8)!important;border-radius:999px!important;
+  font:500 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;
+  min-height:44px!important;padding:0 22px!important;box-shadow:none!important;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease!important;
+}
+html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button:is(:hover,:focus-visible){
+  background:#fff!important;border-color:#fff!important;color:#0b0b0a!important;-webkit-text-fill-color:#0b0b0a!important;
+}
+
+/* ---------- dark ("black") version: body copy a little brighter ---------- */
+html.mc-dark-mode body :is(.work-head-side p,.mc-side-copy p,.discipline-deck,.momentum-heading p,.growth-deck,.clarity-copy p,.project-copy p,.mc-capability-teaser,#belief .belief-copy p){
+  color:rgba(244,243,239,.88)!important;opacity:1!important;
+}
+html.mc-dark-mode body .mc-side-copy p :is(span,strong){color:inherit}
+html.mc-dark-mode body .mc-side-copy .mc-side-lead{color:#f4f3ef!important}
+
+/* ---------- homepage capability dropdowns: smooth open, no jump, no colour pop ---------- */
+.mc-cap-preview-list{min-height:var(--mc-cap-open-h,auto)}
+.mc-cap-preview-list details,
+.mc-cap-preview-list details[open],
+.mc-cap-preview-list details:has(summary:focus-visible){background:transparent!important}
+@media(hover:hover){.mc-cap-preview-list details:has(summary:hover){background:transparent!important}.mc-cap-preview-list summary:hover::after{opacity:1}}
+.mc-cap-preview-list summary{transition:color .2s ease}
+.mc-cap-preview-list summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.mc-cap-preview-list summary::after{transition:transform .3s cubic-bezier(.2,.7,.2,1)!important}
+.mc-cap-preview-list details>p{transition:opacity .3s ease .05s}
+.mc-cap-preview-list details:not([open])>p{opacity:0}
+@supports selector(::details-content){
+  .mc-cap-preview-list details{interpolate-size:allow-keywords}
+  .mc-cap-preview-list details::details-content{block-size:0;overflow:clip;transition:block-size .34s cubic-bezier(.2,.7,.2,1),content-visibility .34s allow-discrete}
+  .mc-cap-preview-list details[open]::details-content{block-size:auto}
+  #mc-panel-about .mc-about-disclosure{interpolate-size:allow-keywords}
+  #mc-panel-about .mc-about-disclosure::details-content{block-size:0;overflow:clip;transition:block-size .36s cubic-bezier(.2,.7,.2,1),content-visibility .36s allow-discrete}
+  #mc-panel-about .mc-about-disclosure[open]::details-content{block-size:auto}
+  #mc-panel-about .mc-about-disclosure[open] .mc-about-disclosure-copy{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mc-cap-preview-list details::details-content,#mc-panel-about .mc-about-disclosure::details-content{transition:none!important}
+}
+/* the list sits at the top of its column, so opening one grows downward into reserved space instead of shoving everything */
+@media(min-width:901px){
+  html body #capabilities .discipline-panel .mc-cap-brief{align-self:start!important}
+}
+
+/* ---------- line breaks: no orphans, no split hyphenated words ---------- */
+:is(h1,h2,h3,h4,.mcp-title,.mcp-cta-title,summary,.project-copy h3,.discipline-copy h3){text-wrap:balance}
+:is(p,li,dd,figcaption,.mc-side-copy p,.mcp-lead,.mc-capability-teaser){text-wrap:pretty;hyphens:manual}
+/* measuring pass: open instantly so the reserved height is exact */
+.mc-cap-preview-list.is-measuring details::details-content{transition:none!important}

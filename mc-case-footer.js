@@ -52,7 +52,7 @@ html.mc-dark .mcf-sky video{filter:blur(24px) saturate(1.3) brightness(.62) cont
         <a href="${home('#open-about')}">ABOUT US</a>
         <a href="${home('#open-capabilities')}">FAQ</a>
         <a href="#" data-mc-contact-open="1">CONTACT US</a>
-        <a href="${home('#open-careers')}">CAREERS</a>
+        <a href="${home('').replace(/index\.html$/,'')}careers.html">CAREERS</a>
       </nav>
       <div class="mcf-social">
         <a aria-label="Modern Climate on Facebook" href="https://www.facebook.com/modernclimate/" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M18.666 18h3.333l1.333-5.333h-4.667V10c0-1.373 0-2.667 2.667-2.667h2v-4.48a30 30 0 0 0-3.809-.187c-3.62 0-6.191 2.209-6.191 6.267v3.733h-4v5.333h4v11.333h5.333V18Z"/></svg></a>

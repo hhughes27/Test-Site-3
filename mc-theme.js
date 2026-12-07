@@ -21,7 +21,7 @@
   const menuNav = document.querySelector('#cx-menu nav');
   if (menuNav) {
     const rootPath = (document.querySelector('script[src*="mc-theme.js"]')?.getAttribute('src') || '').replace(/mc-theme\.js.*$/, '');
-    menuNav.innerHTML = `<a href="${rootPath}index.html#open-work">Work</a><a href="${rootPath}index.html#open-careers">Careers</a><a data-mc-contact-open="1" href="#mc-contact-dialog">Contact</a>`;
+    menuNav.innerHTML = `<a href="${rootPath}index.html#open-work">Work</a><a href="${rootPath}careers.html">Careers</a><a data-mc-contact-open="1" href="#mc-contact-dialog">Contact</a>`;
   }
   if (!isCase()) return;
 
