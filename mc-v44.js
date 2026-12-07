@@ -669,6 +669,7 @@
             `<p><strong>${value}</strong><span>${outcome}<small>${project}</small></span></p>`).join('');
           for (const phase of phases.querySelectorAll('.mcp-phase')) {
             const disclosure = document.createElement('details');
+            disclosure.name = `mc-phase-${discipline.key}`;
             const summary = document.createElement('summary');
             summary.textContent = phase.querySelector('h4').textContent;
             disclosure.append(summary, ...phase.querySelectorAll('p,ul'));

@@ -1,0 +1,7 @@
+/* Decorative labels are omitted across the site. */
+@layer editorial {
+  html body :is(.eyebrow,.section-label,.pg-eyebrow,.mcp-eyebrow,.mc-panel-eyebrow,.clarity-kicker,
+    .hero-kicker,.mc-clarity-open-kicker,.discipline-index,.mc-cap-brief-head,.cx-num,.cx-label){
+    display:none!important;
+  }
+}

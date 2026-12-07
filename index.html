@@ -14,7 +14,7 @@
 <style>@media(max-width:800px){body.mc-static-header .global-menu nav a:last-child{grid-column:auto!important}}</style>
 
 
-</head>
+<link rel="stylesheet" href="mc-editorial.css?v=1"></head>
 <body class="mc-static-header">
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute;width:0;height:0" width="0"><filter color-interpolation-filters="sRGB" id="mc-luma-alpha"><feColorMatrix type="luminanceToAlpha"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></svg>
 <svg aria-hidden="true" class="ink-filter-defs" focusable="false">
@@ -419,16 +419,16 @@
 <link href="mc-system.css?v=13" rel="stylesheet"/>
 <link href="mc-deck.css?v=38" rel="stylesheet"/>
 <script defer src="mc-system.js?v=3"></script>
-<script defer src="mc-deck.js?v=50"></script>
+<script defer src="mc-deck.js?v=51"></script>
 <link rel="stylesheet" href="mc-motion-fixes-v43.css?v=mc-v43-interactive-3d">
 <script defer src="mc-motion-fixes-v43.js?v=mc-v43-interactive-3d"></script>
 <link rel="stylesheet" href="mc-panels.css?v=3">
 <link rel="stylesheet" href="mc-graphics.css?v=6">
 <link rel="stylesheet" href="mc-hero-layout.css?v=23">
-<link rel="stylesheet" href="mc-v44.css?v=152">
+<link rel="stylesheet" href="mc-v44.css?v=153">
 <link rel="stylesheet" href="mc-team.css?v=2">
 <script defer src="mc-clouds.js?v=31"></script>
-<script defer src="mc-v44.js?v=61"></script>
+<script defer src="mc-v44.js?v=62"></script>
 <script>
 (()=>{const sky=document.getElementById('clear-air');const root=document.documentElement;if(!sky)return;
 const tick=()=>{const t=sky.getBoundingClientRect().top;const o=t<innerHeight*0.55;document.body.classList.toggle('mc-frame-open',o);document.documentElement.classList.toggle('mc-frame-open',o);document.querySelectorAll('.mc-sky-side-frame,.mc-sky-top').forEach(el=>{el.style.transition='opacity .35s ease';el.style.opacity=(o||root.classList.contains('mc-sky-mode'))?'0':''});const mn=document.querySelector('body > main');if(mn){mn.style.setProperty('clip-path',o?'none':'',o?'important':'');mn.style.setProperty('-webkit-clip-path',o?'none':'',o?'important':'')}};

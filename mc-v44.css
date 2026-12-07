@@ -947,9 +947,6 @@ html body dialog.mc-content-panel[data-mcp].mc-pop .mcp-body :is(.mcp-block,.mcp
 }
 html body #mc-panel-capabilities .mc-cap-layout :is(h2,h3){
   margin:0 0 16px;
-  font:700 clamp(23px,2.2vw,34px)/1.08 Helvetica,Arial,sans-serif!important;
-  text-transform:none!important;
-  letter-spacing:-.035em!important;
 }
 #mc-panel-capabilities .mc-cap-faq-grid{
   display:grid;
@@ -1016,11 +1013,6 @@ html body #mc-panel-about .mc-about-values .mcp-value{min-height:0!important;pad
 html body #mc-panel-about .mc-about-values .mcp-value h4{margin:0 0 4px;font-size:15px!important}
 .mc-about-values .mcp-num{display:none}
 .mc-about-values .mcp-value p{margin:0;font-size:13px;line-height:1.35}
-html body #mc-panel-about .mcp-body :is(.mcp-title,.mcp-h3,.mcp-cta-title,#mc-about-values-title){
-  font:700 clamp(25px,3vw,42px)/1.04 Helvetica,Arial,sans-serif!important;
-  letter-spacing:-.04em!important;
-  text-transform:none!important;
-}
 @media(max-width:900px){
   .mc-about-editorial{grid-template-columns:minmax(0,1fr)}
   .mc-about-values{max-width:38rem}
@@ -1160,7 +1152,7 @@ html body dialog[data-mcp].mc-pop .mc-discipline-body .mcp-phases{padding-inline
 html body dialog.mc-content-panel.mc-pop[data-mcp] .mcp-body
   :is(.mcp-title,.mcp-h3,.mcp-tab-title,.mcp-cta-title,.mcp-end-title,#mc-about-values-title,#mc-cap-title,#mc-cap-faq-title,.mc-discipline-proof h3,.mcp-phase h4){
   font-family:var(--display)!important;
-  font-size:clamp(23px,2.2vw,34px)!important;
+  font-size:clamp(32px,3.5vw,56px)!important;
   font-weight:400!important;
   line-height:1.08!important;
   letter-spacing:0!important;
@@ -1168,8 +1160,9 @@ html body dialog.mc-content-panel.mc-pop[data-mcp] .mcp-body
   max-width:none!important;
 }
 /* About leads with the same large display type and paired copy as the homepage. */
-html body #mc-panel-about.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{
+html body dialog:is(#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand,#mc-panel-cap-brand,#mc-panel-cap-tech).mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{
   grid-row:1!important;
+  font-family:var(--mc-hero-font,var(--display))!important;
   font-size:clamp(54px,6vw,112px)!important;
   line-height:.94!important;
   margin:0!important;
@@ -1180,13 +1173,13 @@ html body #mc-panel-about.mc-pop[data-mcp] .mcp-body .mcp-hero-copy>p{
 }
 html body #mc-panel-about.mc-pop[data-mcp] .mcp-body .mcp-hero-copy>p:last-child{margin-bottom:0!important}
 @media(min-width:901px){
-  html body #mc-panel-about.mc-pop[data-mcp] .mcp-body .mcp-hero>:is(.mcp-title,.mcp-hero-copy){
+  html body dialog.mc-content-panel.mc-pop[data-mcp] .mcp-body .mcp-hero>:is(.mcp-title,.mcp-hero-copy){
     grid-row:1!important;
     align-self:center;
   }
 }
 @media(max-width:900px){
-  html body #mc-panel-about.mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{
+  html body dialog:is(#mc-panel-about,#mc-panel-how-we-work,#mc-panel-cap-demand,#mc-panel-cap-brand,#mc-panel-cap-tech).mc-pop[data-mcp] .mcp-body .mcp-hero>.mcp-title{
     font-size:clamp(40px,9vw,64px)!important;
   }
 }
@@ -1263,17 +1256,17 @@ html body #capabilities.discipline-system .discipline-panel .mc-cap-brief-head{m
 .mc-cap-preview-list details{border-bottom:1px solid #aeb4bf;transition:background-color .2s ease}
 .mc-cap-preview-list details:has(summary:focus-visible),
 .mc-cap-preview-list details[open]{background:#d5deef}
-.mc-cap-preview-list summary{
+:is(.mc-cap-preview-list,.mc-discipline-results .mcp-phases) summary{
   display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;
-  min-height:56px;padding:12px clamp(12px,2vw,24px);cursor:pointer;
-  font:700 clamp(16px,1.5vw,22px)/1.25 Helvetica,Arial,sans-serif;
+  min-height:64px;padding:14px clamp(12px,2vw,24px);cursor:pointer;
+  font:700 clamp(17px,1.6vw,24px)/1.25 Helvetica,Arial,sans-serif;
 }
 @media(hover:hover){.mc-cap-preview-list details:has(summary:hover){background:#d5deef}}
-.mc-cap-preview-list summary::-webkit-details-marker{display:none}
-.mc-cap-preview-list summary::after{
+:is(.mc-cap-preview-list,.mc-discipline-results .mcp-phases) summary::-webkit-details-marker{display:none}
+:is(.mc-cap-preview-list,.mc-discipline-results .mcp-phases) summary::after{
   content:"+";font-size:21px;line-height:1;flex:none;transition:transform .2s ease;
 }
-.mc-cap-preview-list details[open] summary::after{transform:rotate(45deg)}
+:is(.mc-cap-preview-list,.mc-discipline-results .mcp-phases) details[open] summary::after{transform:rotate(45deg)}
 .mc-cap-preview-list details>p{
   max-width:58ch;margin:0;padding:0 clamp(12px,2vw,24px) 18px;
   font:400 15px/1.55 Helvetica,Arial,sans-serif;
@@ -1317,10 +1310,13 @@ html body dialog[data-mcp].mc-pop .mc-discipline-results .mcp-phases-wrap{
 html body dialog[data-mcp].mc-pop .mc-discipline-results .mcp-phases{
   display:block!important;padding:0!important;margin-top:12px;
 }
-.mc-discipline-results details{border-top:1px solid var(--glass-line);padding:10px 0;font:15px/1.45 Helvetica,Arial,sans-serif}
-.mc-discipline-results summary{cursor:pointer;font-weight:600}
-.mc-discipline-results details p{margin-block:10px}
-.mc-discipline-results ul{padding-left:20px}
+.mc-discipline-results details{border-top:1px solid #b9bac2;font:16px/1.5 Helvetica,Arial,sans-serif}
+.mc-discipline-results details:last-child{border-bottom:1px solid #b9bac2}
+.mc-discipline-results details[open],.mc-discipline-results details:has(summary:hover){background:#d5deef}
+html.mc-dark-mode .mc-discipline-results details{border-color:#62626b}
+html.mc-dark-mode .mc-discipline-results details:is([open],:has(summary:hover)){background:#2c374d}
+.mc-discipline-results details p{margin:0 16px 12px}
+.mc-discipline-results ul{margin:0 16px 16px;padding-left:20px}
 @media(max-width:800px){.mc-discipline-results{grid-template-columns:1fr;gap:0}}
 @media(prefers-reduced-motion:reduce){
   html body #capabilities .discipline-stage>.discipline-panel.is-active :is(.discipline-copy,.mc-cap-brief){animation:none}
@@ -1505,7 +1501,7 @@ html body .mc-mode-switch .mc-cursor-toggle{display:none}
   }
   html.mc-emblem-cursor body,
   html.mc-emblem-cursor body :is(a[href],button,summary,[role="button"],[role="tab"]){
-    cursor:url("assets/brand/mc-emblem-cursor.svg?v=2") 13 2, auto!important;
+    cursor:url("assets/brand/mc-emblem-cursor.svg?v=3") 8 2, auto!important;
   }
   html.mc-emblem-cursor body :is(textarea,input:is([type="text"],[type="email"],[type="tel"],[type="search"]),[contenteditable="true"]){
     cursor:text!important;
@@ -1536,9 +1532,12 @@ html body .site-footer .footer-contact a.mc-footer-reach{
   background:transparent!important;
   min-height:44px!important;
   font-size:12px!important;font-weight:500!important;
-  text-decoration:underline!important;text-decoration-color:transparent!important;
-  text-underline-offset:4px;
-  transition:text-decoration-color .24s ease!important;
+  text-decoration:none!important;
+  background-image:linear-gradient(currentColor,currentColor)!important;
+  background-repeat:no-repeat!important;
+  background-position:left calc(100% - 6px)!important;
+  background-size:0 1px!important;
+  transition:background-size .24s ease!important;
   border-color:transparent!important;
 }
 html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact{color:#1d1d1f!important}
@@ -1547,8 +1546,8 @@ html body .site-footer .footer-contact a.mc-footer-reach{color:#fff!important;-w
 html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact:is(:hover,:focus-visible),
 html body #belief .belief-cta-row>a[data-mc-contact-open]:is(:hover,:focus-visible),
 html body .site-footer .footer-contact a.mc-footer-reach:is(:hover,:focus-visible){
-  background:transparent!important;
-  text-decoration-color:currentColor!important;
+  background-color:transparent!important;
+  background-size:100% 1px!important;
 }
 @media(prefers-reduced-motion:reduce){
   .mc-cap-preview-list summary::after,
