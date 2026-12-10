@@ -1254,27 +1254,30 @@ ready(() => {
     if (n < 2) return;
     sec.classList.add('mc-cap-carousel');
     const active = () => Math.max(0, panels.findIndex((p) => p.classList.contains('is-active')));
+    let lastA = null, tidy = 0;
     const layout = () => {
       const a = active();
+      const changed = lastA !== null && lastA !== a;
       panels.forEach((p, i) => {
         let o = ((i - a) % n + n) % n;
         if (o > n / 2) o -= n;
         const old = p._mcO;
         p._mcO = o;
-        if (old !== undefined && Math.abs(o - old) > 1) {
-          // wrapping round: start just off the far side so it never sweeps across the front card
-          p.style.transition = 'none';
-          p.style.setProperty('--o', o > 0 ? o + 1 : o - 1);
-          p.getBoundingClientRect();
-          p.style.transition = '';
+        if (changed) {
+          // the old front card drops back under the new one; a card going round passes behind everything
+          p.classList.toggle('is-leaving', i === lastA);
+          p.classList.toggle('is-wrap', old !== undefined && Math.abs(o - old) > 1);
         }
         p.style.setProperty('--o', o);
         p.classList.toggle('is-side', o !== 0);
+        p.classList.toggle('is-front', o === 0);
         p.classList.toggle('is-prev', o < 0);
         p.classList.toggle('is-next', o > 0);
         if (o !== 0) { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); }
         else { p.removeAttribute('inert'); p.removeAttribute('aria-hidden'); }
       });
+      if (changed) { clearTimeout(tidy); tidy = setTimeout(() => panels.forEach((p) => p.classList.remove('is-leaving', 'is-wrap')), 900); }
+      lastA = a;
     };
     const go = (step) => tabs[(active() + step + n) % n].click();
     panels.forEach((p) => new MutationObserver(layout).observe(p, { attributes: true, attributeFilter: ['class'] }));
@@ -1334,6 +1337,67 @@ ready(() => {
       acc += e.deltaX;
       if (Math.abs(acc) > 50) { go(acc > 0 ? 1 : -1); acc = 0; lock = performance.now() + 650; }
     }, { passive: false });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* Black mode, "All clarity": after the two circles meet, the opening keeps growing until the whole screen is sky,
+   then the page carries on into the footer on that same sky. */
+(() => {
+  const start = () => {
+    const sec = document.getElementById('clarity');
+    const st = sec?.querySelector('.clarity-fluid-stage');
+    const fa = st?.querySelector('.mc-venn-fill-a'), fb = st?.querySelector('.mc-venn-fill-b');
+    if (!fa || !fb) return;
+    const grow = document.createElement('div');
+    grow.className = 'mc-grow-sky';
+    grow.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('div');
+    box.className = 'mc-grow-sky-in';
+    grow.appendChild(box);
+    st.appendChild(grow);
+    const frameVid = document.querySelector('.mc-sky-frame video');
+    let v = null;
+    if (frameVid) {
+      v = frameVid.cloneNode(true);
+      v.removeAttribute('id'); v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      box.appendChild(v);
+    }
+    const dark = () => document.documentElement.classList.contains('mc-dark-mode');
+    const ease = (t) => t * t * (3 - 2 * t);
+    let on = false, raf = 0, lastSync = 0;
+    const frame = (now) => {
+      raf = 0;
+      if (!on) return;
+      if (!dark()) { grow.style.visibility = 'hidden'; sec.classList.remove('is-growing', 'is-grown'); raf = requestAnimationFrame(frame); return; }
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+      const gp = Math.min(1, Math.max(0, (p - 0.66) / 0.3));
+      const ax = +fa.getAttribute('cx'), ay = +fa.getAttribute('cy'), ar = +fa.getAttribute('r');
+      const bx = +fb.getAttribute('cx'), by = +fb.getAttribute('cy');
+      if (ar > 0 && gp > 0) {
+        const mx = (ax + bx) / 2, my = (ay + by) / 2, d = Math.hypot(bx - ax, by - ay);
+        const W = st.clientWidth, H = st.clientHeight;
+        const r0 = Math.max(0, (2 * ar - d) / 2) * 0.9;
+        const rMax = Math.max(Math.hypot(mx, my), Math.hypot(W - mx, my), Math.hypot(mx, H - my), Math.hypot(W - mx, H - my)) + 24;
+        const e = ease(gp);
+        const R = r0 + (rMax - r0) * e;
+        grow.style.clipPath = grow.style.webkitClipPath = `circle(${R.toFixed(1)}px at ${mx.toFixed(1)}px ${my.toFixed(1)}px)`;
+        grow.style.setProperty('--k', e.toFixed(3));
+        grow.style.visibility = 'visible';
+        if (v) {
+          if (v.paused) { try { if (frameVid) v.currentTime = frameVid.currentTime; } catch (_) {} v.play().catch(() => {}); }
+          if (frameVid && now - lastSync > 500) { lastSync = now; if (Math.abs(v.currentTime - frameVid.currentTime) > 0.06) { try { v.currentTime = frameVid.currentTime; } catch (_) {} } }
+        }
+      } else {
+        grow.style.visibility = 'hidden';
+        if (v && !v.paused) v.pause();
+      }
+      sec.classList.toggle('is-growing', gp > 0);
+      sec.classList.toggle('is-grown', gp >= 1);
+      raf = requestAnimationFrame(frame);
+    };
+    new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(sec);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

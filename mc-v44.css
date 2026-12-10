@@ -1691,7 +1691,7 @@ html body .mc-mode-switch .mc-cursor-toggle{display:none!important}
 
 /* Filled, wider primary actions and lighter contact links. */
 html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button,
-html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore{
+html body #capabilities .discipline-panel .discipline-actions>.discipline-explore{
   display:inline-flex!important;
   align-items:center!important;justify-content:center!important;
   min-height:54px!important;height:auto!important;
@@ -1702,7 +1702,7 @@ html body #capabilities .discipline-panel .discipline-actions>button.discipline-
 html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button{
   background:#fff!important;color:#151515!important;border:1px solid #fff!important;
 }
-html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore{
+html body #capabilities .discipline-panel .discipline-actions>.discipline-explore{
   background:#1d1d1f!important;color:#fff!important;border:1px solid #1d1d1f!important;
   min-width:0;
   padding-inline:clamp(14px,3vw,30px)!important;
@@ -1717,7 +1717,7 @@ html body #capabilities .discipline-panel .discipline-actions>:is(.discipline-ex
   flex-shrink:1!important;
 }
 html body #work.work>.work-head.mc-split-head .mc-side-copy .work-all-button:is(:hover,:focus-visible){background:#e9edf5!important}
-html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore:is(:hover,:focus-visible){background:#383a42!important}
+html body #capabilities .discipline-panel .discipline-actions>.discipline-explore:is(:hover,:focus-visible){background:#383a42!important}
 html body #capabilities .discipline-panel .discipline-actions>a.discipline-contact,
 html body #belief .belief-cta-row>a[data-mc-contact-open],
 html body .site-footer .footer-contact a.mc-footer-reach{
@@ -2383,11 +2383,11 @@ html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .
 @media (min-width:1101px) and (max-width:1500px){html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-logo{max-width:min(150px,88%)!important}}
 html body dialog#mc-panel-cap-demand.mc-content-panel[data-mcp] .mc-dd-results .mc-dd-wordmark{white-space:normal;font-size:clamp(16px,1.3vw,24px)!important;line-height:1.02!important}
 /* Learn more: outline pill that fills on hover, like the other buttons */
-html body .discipline-explore,html body button.discipline-explore{background:transparent!important;color:currentColor!important;border:1px solid currentColor!important;box-shadow:none!important;transition:background-color .22s ease,color .22s ease,border-color .22s ease!important}
+html body .discipline-explore,html body .discipline-explore{background:transparent!important;color:currentColor!important;border:1px solid currentColor!important;box-shadow:none!important;transition:background-color .22s ease,color .22s ease,border-color .22s ease!important}
 html body .discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!important;border-color:#1d1d1f!important;color:#fff!important}
 html.mc-dark-mode body .discipline-explore:is(:hover,:focus-visible){background:#fff!important;border-color:#fff!important;color:#0b0b0a!important}
-html body #capabilities .discipline-panel button.discipline-explore,html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore,html body #capabilities .mc-side-stack button.discipline-explore{background:transparent!important;color:#1d1d1f!important;border:1px solid #1d1d1f!important;box-shadow:none!important}
-html body #capabilities .discipline-panel button.discipline-explore:is(:hover,:focus-visible),html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore:is(:hover,:focus-visible),html body #capabilities .mc-side-stack button.discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}
+html body #capabilities .discipline-panel .discipline-explore,html body #capabilities .discipline-panel .discipline-actions>.discipline-explore,html body #capabilities .mc-side-stack .discipline-explore{background:transparent!important;color:#1d1d1f!important;border:1px solid #1d1d1f!important;box-shadow:none!important}
+html body #capabilities .discipline-panel .discipline-explore:is(:hover,:focus-visible),html body #capabilities .discipline-panel .discipline-actions>.discipline-explore:is(:hover,:focus-visible),html body #capabilities .mc-side-stack .discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}
 
 /* Capabilities carousel: one card in front, the other two peeking at the sides */
 html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage{--gap:clamp(14px,2.4vw,40px);width:min(1080px,74vw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;background:transparent!important;border-radius:0!important;overflow:visible!important;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -2412,3 +2412,32 @@ html body #clarity .mc-ripple i:nth-child(3){animation-delay:2.4s}
 html body #clarity .mc-ripple i:nth-child(4){animation-delay:3.6s}
 @keyframes mc-ripple{0%{transform:scale(.04);opacity:0}12%{opacity:.85}100%{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body #clarity .mc-ripple{display:none!important}}
+
+html body #capabilities a.discipline-explore{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none!important}
+
+/* Capabilities stack v2: the two side cards sit smaller and tucked behind the front card; flipping slides one over the other */
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage{--peek:clamp(26px,4.4vw,84px);width:min(1180px,80vw)!important;perspective:2200px}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel]:is(.is-side,.is-active,.is-side){transform:translate3d(calc(var(--o,0) * (6.5% + var(--peek)) + var(--dx,0px)),0,0) rotateY(calc(var(--o,0) * -5deg)) scale(var(--s,1))!important;transform-origin:50% 50%;transition:transform .85s cubic-bezier(.65,0,.25,1),opacity .6s ease,box-shadow .6s ease!important;box-shadow:0 30px 80px -30px rgba(0,0,0,.55)}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side{--s:.87;z-index:1;box-shadow:none}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-front.is-front{--s:1;z-index:3}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-leaving{z-index:2}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-wrap{z-index:0;--s:.8}
+@media (max-width:800px){html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage{width:86vw!important;--peek:10px}}
+/* side cards stay solid (no see-through while flipping); they're dimmed with a tint instead */
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side,html.mc-dark-mode body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side,html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side:hover,html.mc-dark-mode body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side:hover{opacity:1!important}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel]::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(14,28,72,.42);opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:5}
+html.mc-dark-mode body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel]::after{background:rgba(0,0,0,.6)}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side::after{opacity:1}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side:hover::after{opacity:.75}
+
+/* Black mode "All clarity": no fade at the bottom; the opening grows to fill the screen with sky instead */
+html.mc-dark-mode body section#clarity.clarity-section,html.mc-dark-mode body section#clarity.clarity-section.clarity-section{height:340svh!important;min-height:0!important;background:#080808!important}
+html body #clarity .mc-grow-sky{position:absolute;inset:0;z-index:5;pointer-events:none;visibility:hidden}
+html:not(.mc-dark-mode) body #clarity .mc-grow-sky{display:none}
+html body #clarity .mc-grow-sky-in{position:fixed;inset:0;background:#7da8c8;pointer-events:none}
+html body #clarity .mc-grow-sky-in video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(12px) brightness(.72);transform:scale(1.08)}
+html body #clarity .mc-grow-sky-in::after{content:"";position:absolute;inset:0;background:rgba(18,64,160,.16);opacity:var(--k,0)}
+html.mc-dark-mode body section#clarity.clarity-section,html.mc-dark-mode body section#clarity.clarity-section .clarity-fluid-stage{-webkit-mask-image:none!important;mask-image:none!important}
+/* fully open: the section turns into a clear window onto the page's own sky, so it runs straight into the footer with no seam */
+html.mc-dark-mode body section#clarity.clarity-section.is-grown{background:transparent!important}
+html.mc-dark-mode body #clarity.is-grown :is(.mc-glass-disc,.mc-glass-lens,.mc-glass-lens-edge,.mc-venn,.mc-clarity-lens,.mc-venn-labels,.mc-grow-sky){visibility:hidden!important}
