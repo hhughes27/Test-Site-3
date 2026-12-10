@@ -351,6 +351,8 @@
     const discA = document.createElement('div'), discB = document.createElement('div');
     discA.className = 'mc-glass-disc is-a'; discB.className = 'mc-glass-disc is-b';
     discA.setAttribute('aria-hidden', 'true'); discB.setAttribute('aria-hidden', 'true');
+    // ripples spread out across both circles from where they meet
+    [discA, discB].forEach((d) => { d.innerHTML = '<span class="mc-ripple"><i></i><i></i><i></i><i></i></span>'; });
     st.insertBefore(discB, st.firstChild); st.insertBefore(discA, st.firstChild);
     // the overlap is its own shape: brighter glass with both edges lit, so a third form appears in the middle
     const lensG = document.createElement('div');
@@ -378,7 +380,8 @@
           lensPath.setAttribute('d', d);
           const k = Math.min(1, Math.max(0, (ar + br - dd) / (ar * 0.6)));
           lensG.style.opacity = lensSvg.style.opacity = k.toFixed(3);
-        } else { lensG.style.opacity = lensSvg.style.opacity = '0'; }
+          [[discA, ax, ay, ar], [discB, bx, by, br]].forEach(([el, x, y, r]) => { el.style.setProperty('--rx', (mx - (x - r)).toFixed(1) + 'px'); el.style.setProperty('--ry', (my - (y - r)).toFixed(1) + 'px'); el.style.setProperty('--rr', (r * 2.6).toFixed(0) + 'px'); el.style.setProperty('--rk', k.toFixed(3)); });
+        } else { lensG.style.opacity = lensSvg.style.opacity = '0'; discA.style.setProperty('--rk', '0'); discB.style.setProperty('--rk', '0'); }
         const W = st.clientWidth, m = Math.max(24, W * 0.1), wf = lf.offsetWidth / 2, wd = ld.offsetWidth / 2;
         const xf = Math.min(Math.max(ax - ar * 0.36, m + wf), W / 2 - wf - 110);
         const xd = Math.max(Math.min(bx + br * 0.36, W - m - wd), W / 2 + wd + 110);
@@ -1237,4 +1240,100 @@ ready(() => {
   const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fit2, 60); });
   const hook = () => { const l = document.querySelector('#work-browser .work-list-rows'); if (l) ro.observe(l); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+})();
+
+/* Capabilities carousel: one card in front, the other two peeking at the sides (click, swipe, drag or trackpad to flip). */
+(() => {
+  const start = () => {
+    const sec = document.querySelector('#capabilities');
+    const stage = sec?.querySelector('.discipline-stage');
+    if (!stage) return;
+    const tabs = [...sec.querySelectorAll('.discipline-tab')];
+    const panels = tabs.map((t) => sec.querySelector(`.discipline-panel[data-discipline-panel="${t.dataset.discipline}"]`)).filter(Boolean);
+    const n = panels.length;
+    if (n < 2) return;
+    sec.classList.add('mc-cap-carousel');
+    const active = () => Math.max(0, panels.findIndex((p) => p.classList.contains('is-active')));
+    const layout = () => {
+      const a = active();
+      panels.forEach((p, i) => {
+        let o = ((i - a) % n + n) % n;
+        if (o > n / 2) o -= n;
+        const old = p._mcO;
+        p._mcO = o;
+        if (old !== undefined && Math.abs(o - old) > 1) {
+          // wrapping round: start just off the far side so it never sweeps across the front card
+          p.style.transition = 'none';
+          p.style.setProperty('--o', o > 0 ? o + 1 : o - 1);
+          p.getBoundingClientRect();
+          p.style.transition = '';
+        }
+        p.style.setProperty('--o', o);
+        p.classList.toggle('is-side', o !== 0);
+        p.classList.toggle('is-prev', o < 0);
+        p.classList.toggle('is-next', o > 0);
+        if (o !== 0) { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); }
+        else { p.removeAttribute('inert'); p.removeAttribute('aria-hidden'); }
+      });
+    };
+    const go = (step) => tabs[(active() + step + n) % n].click();
+    panels.forEach((p) => new MutationObserver(layout).observe(p, { attributes: true, attributeFilter: ['class'] }));
+    layout();
+
+    // the older swipe handler doesn't wrap round; this one replaces it
+    sec.addEventListener('touchend', (e) => { if (stage.contains(e.target)) e.stopPropagation(); }, true);
+
+    // click a peeking card to bring it to the front
+    let suppress = false;
+    sec.addEventListener('click', (e) => {
+      if (suppress) { suppress = false; e.preventDefault(); e.stopPropagation(); return; }
+      const r = panels[active()].getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom) return;
+      if (e.clientX < r.left - 4) go(-1);
+      else if (e.clientX > r.right + 4) go(1);
+    }, true);
+
+    // drag / swipe
+    let x0 = null, y0 = 0, dx = 0, dragging = false, pid = null;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = false; pid = e.pointerId;
+    });
+    sec.addEventListener('pointerdown', (e) => { if (!stage.contains(e.target) && e.button === 0) { x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = false; pid = e.pointerId; } });
+    sec.addEventListener('pointermove', (e) => { if (!stage.contains(e.target)) stage.dispatchEvent(new PointerEvent('pointermove', e)); });
+    sec.addEventListener('pointerup', (e) => { if (!stage.contains(e.target)) end(); });
+    stage.addEventListener('pointermove', (e) => {
+      if (x0 === null || e.pointerId !== pid) return;
+      dx = e.clientX - x0;
+      if (!dragging) {
+        if (Math.abs(e.clientY - y0) > Math.abs(dx) && Math.abs(e.clientY - y0) > 8) { x0 = null; return; }
+        if (Math.abs(dx) < 8) return;
+        dragging = true; sec.classList.add('mc-cap-dragging');
+        try { stage.setPointerCapture(pid); } catch (_) {}
+      }
+      stage.style.setProperty('--dx', (dx * 0.9).toFixed(1) + 'px');
+    });
+    const end = () => {
+      if (x0 === null) return;
+      x0 = null;
+      if (!dragging) return;
+      dragging = false; suppress = true; setTimeout(() => { suppress = false; }, 50);
+      sec.classList.remove('mc-cap-dragging');
+      stage.style.setProperty('--dx', '0px');
+      if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+
+    // sideways trackpad scroll
+    let acc = 0, lock = 0;
+    stage.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (performance.now() < lock) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 50) { go(acc > 0 ? 1 : -1); acc = 0; lock = performance.now() + 650; }
+    }, { passive: false });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

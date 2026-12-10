@@ -117,7 +117,8 @@
   const resolve = (choice) => (choice === 'dark' ? 'dark' : (isNight() ? 'night' : 'day'));
   // v44: the sky is the default; solid black is the 'safe mode' option. Older saved choices are
   // re-read under a new key so everyone lands on the sky once.
-  const read = () => { try { const m = localStorage.getItem(KEY); return (m === 'dark' || m === 'black') ? 'dark' : 'sky'; } catch (_) { return 'sky'; } };
+  // Black is the default; the sky is the bright option.
+  const read = () => { try { const m = localStorage.getItem(KEY); return m === 'sky' ? 'sky' : 'dark'; } catch (_) { return 'dark'; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
   const SRC = { day: 'assets/video/clarity-loop.mp4', night: 'assets/video/night-loop.mp4' };
   let sw = null, mode = 'day';

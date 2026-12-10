@@ -9,7 +9,7 @@
   // First visit: follow the homepage (black / safe mode -> black; sky -> light by day, black at night).
   // Default is light (the sky); dark only when the visitor picks it.
   const read = () => {
-    try { const m = localStorage.getItem('mc-mode-v44'); if (m) return m === 'dark' ? 'dark' : 'light'; return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (_) { return 'light'; }
+    try { const m = localStorage.getItem('mc-mode-v44'); if (m) return m === 'sky' ? 'light' : 'dark'; return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (_) { return 'dark'; }
   };
 
   root.classList.add('mc-dark');

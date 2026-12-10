@@ -2388,3 +2388,27 @@ html body .discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!impor
 html.mc-dark-mode body .discipline-explore:is(:hover,:focus-visible){background:#fff!important;border-color:#fff!important;color:#0b0b0a!important}
 html body #capabilities .discipline-panel button.discipline-explore,html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore,html body #capabilities .mc-side-stack button.discipline-explore{background:transparent!important;color:#1d1d1f!important;border:1px solid #1d1d1f!important;box-shadow:none!important}
 html body #capabilities .discipline-panel button.discipline-explore:is(:hover,:focus-visible),html body #capabilities .discipline-panel .discipline-actions>button.discipline-explore:is(:hover,:focus-visible),html body #capabilities .mc-side-stack button.discipline-explore:is(:hover,:focus-visible){background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}
+
+/* Capabilities carousel: one card in front, the other two peeking at the sides */
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage{--gap:clamp(14px,2.4vw,40px);width:min(1080px,74vw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;background:transparent!important;border-radius:0!important;overflow:visible!important;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage::before,html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage::after{display:none!important}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel]:is(.is-side,.is-active,.is-side){display:grid!important;grid-area:1/1!important;visibility:visible!important;background:rgb(230,232,237)!important;border-radius:18px!important;opacity:1;transform:translate3d(calc(var(--o,0) * (100% + var(--gap)) + var(--dx,0px)),0,0)!important;transition:transform .8s cubic-bezier(.22,.8,.2,1),opacity .55s ease!important;will-change:transform;animation:none!important;z-index:2}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side{opacity:.5!important;cursor:pointer;z-index:1}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side:hover{opacity:.72!important}
+html.mc-dark-mode body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side{opacity:.34!important}
+html.mc-dark-mode body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side:hover{opacity:.55!important}
+html body #capabilities.discipline-system.mc-cap-carousel.mc-cap-dragging .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-active,html body #capabilities.discipline-system.mc-cap-carousel.mc-cap-dragging .discipline-stage>.discipline-panel[data-discipline-panel]:is(.is-side,.is-active):is(.is-side,.is-active){transition:none!important}
+html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage>.discipline-panel[data-discipline-panel].is-side.is-side *{pointer-events:none}
+@media (max-width:800px){html body #capabilities.discipline-system.mc-cap-carousel .discipline-stage.discipline-stage{width:84vw!important;--gap:12px}}
+
+/* Black mode: the two circles are flat black with a clean rim (no glass shading), and ripples spread out from where they meet */
+html.mc-dark-mode body #clarity .mc-glass-disc,html.mc-holes-mode body #clarity .mc-glass-disc{background:#0b0b0a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42)!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:hidden}
+html.mc-dark-mode body #clarity .mc-glass-disc::before,html.mc-dark-mode body #clarity .mc-glass-disc::after,html.mc-holes-mode body #clarity .mc-glass-disc::before,html.mc-holes-mode body #clarity .mc-glass-disc::after{display:none!important}
+html body #clarity .mc-ripple{display:none}
+html.mc-dark-mode body #clarity .mc-ripple,html.mc-holes-mode body #clarity .mc-ripple{display:block;position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:0;height:0;opacity:var(--rk,0);pointer-events:none}
+html.mc-dark-mode body #clarity .mc-ripple i,html.mc-holes-mode body #clarity .mc-ripple i{position:absolute;left:0;top:0;width:var(--rr,600px);height:var(--rr,600px);margin:calc(var(--rr,600px) / -2) 0 0 calc(var(--rr,600px) / -2);border-radius:50%;border:1.5px solid rgba(255,255,255,.62);transform:scale(.04);opacity:0;animation:mc-ripple 4.8s cubic-bezier(.2,.55,.35,1) infinite}
+html body #clarity .mc-ripple i:nth-child(2){animation-delay:1.2s}
+html body #clarity .mc-ripple i:nth-child(3){animation-delay:2.4s}
+html body #clarity .mc-ripple i:nth-child(4){animation-delay:3.6s}
+@keyframes mc-ripple{0%{transform:scale(.04);opacity:0}12%{opacity:.85}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body #clarity .mc-ripple{display:none!important}}
